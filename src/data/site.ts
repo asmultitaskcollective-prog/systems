@@ -48,12 +48,16 @@ export const LIBRARY = {
 // in GoHighLevel (see docs/GHL-BUILD-GUIDE.md). Paste each widget URL here when it exists;
 // until then the page shows a plain-email fallback rather than a fake form.
 export const GHL = {
-  contactForm: "", // e.g. https://api.leadconnectorhq.com/widget/form/<form id>
-  contactFormHeight: 760,
-  bookingCalendar: "", // e.g. https://api.leadconnectorhq.com/widget/booking/<calendar id>
-  bookingCalendarHeight: 900,
-  healthCheck: "", // e.g. https://api.leadconnectorhq.com/widget/survey/<survey id>
-  healthCheckHeight: 1100,
+  // "Work with me - Enquiry" form; enquiry_type=Project pre-selects a project enquiry.
+  contactForm: "https://api.leadconnectorhq.com/widget/form/2tJYr6JwlXPGCkuDjx80?enquiry_type=Project",
+  contactFormHeight: 640,
+  // "Discovery call" calendar, 30 minutes.
+  bookingCalendar: "https://api.leadconnectorhq.com/widget/booking/z1slL5R3ttErCpY6rcBN",
+  bookingCalendarHeight: 720,
+  // Stand-in until a health-check survey is built: the form GoHighLevel names "ASMC Pilot
+  // Application" (visitors never see that name). Swap in the survey URL when it exists.
+  healthCheck: "https://api.leadconnectorhq.com/widget/form/kuM1iuvVYNGwc98RGnkJ",
+  healthCheckHeight: 900,
   embedScript: "https://link.msgsndr.com/js/form_embed.js",
 };
 

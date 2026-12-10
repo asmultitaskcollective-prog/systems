@@ -10,7 +10,7 @@ interface Props {
 const { kind, title, subject } = Astro.props;
 const src = kind === "contact" ? GHL.contactForm : kind === "booking" ? GHL.bookingCalendar : GHL.healthCheck;
 const height = kind === "contact" ? GHL.contactFormHeight : kind === "booking" ? GHL.bookingCalendarHeight : GHL.healthCheckHeight;
-const id = src ? src.split("/").filter(Boolean).pop() : "";
+const id = src ? new URL(src).pathname.split("/").filter(Boolean).pop() : "";
 const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 ---
 {src ? (
@@ -19,7 +19,6 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
       src={src}
       id={kind === "booking" ? `${id}_booking` : `inline-${id}`}
       title={title}
-      loading="lazy"
       style={`width:100%;height:${height}px;border:none;border-radius:12px`}
       data-layout="{'id':'INLINE'}"
       data-trigger-type="alwaysShow"

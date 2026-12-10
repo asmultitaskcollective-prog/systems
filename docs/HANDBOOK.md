@@ -126,6 +126,18 @@ scripts/
 - If the widget URL in `GHL` (in `src/data/site.ts`) is set, it shows the GoHighLevel iframe.
 - If it is empty, it shows a plain email fallback (asmultitaskcollective@gmail.com).
 
+Since eleven December 2026, all three are set:
+
+| Spot | GoHighLevel widget | Notes |
+|---|---|---|
+| Contact form (`/contact/`) | "Work with me - Enquiry" form, `2tJYr6JwlXPGCkuDjx80` | `?enquiry_type=Project` pre-selects a project enquiry. |
+| Booking (`/contact/`) | "Discovery call" calendar, `z1slL5R3ttErCpY6rcBN`, 30 minutes | Public page: `https://api.leadconnectorhq.com/widget/bookings/asmc-discovery-call` |
+| Health check (`/health-check/`) | Stand-in: the form GoHighLevel names "ASMC Pilot Application", `kuM1iuvVYNGwc98RGnkJ` | Visitors don't see that name. Replace it with a real health-check survey when Aaron approves one. |
+
+All three are in ASMC's sub-account (location `ylbc9N3Zo3kD0ouugIKV`). A published workflow, "[Enquiry] Work with me and pilot applications", runs on both forms. It creates an opportunity in "Commercial Acquisition", tags the contact, and sends an acknowledgement and a notification to Aaron. The GoHighLevel set-up session's full record is `docs/GHL-SETUP.md` on branch `feat/ghl-crm-embeds` of the library repository.
+
+Don't add `loading="lazy"` to these iframes. GoHighLevel's `form_embed.js` moves each iframe off-screen until it has loaded, so a lazy iframe never loads and the form stays invisible.
+
 There is no other form backend.
 
 ## 3. How it is hosted and deployed
@@ -222,7 +234,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 |---|---|---|
 | 1 | Aaron | Review PR #5 and merge it when happy. Merging deploys nothing. |
 | 2 | Aaron | Choose and buy the domain, then set the `SITE_URL` repository variable. The options and prices are in `docs/DECISIONS.md`. |
-| 3 | GoHighLevel setup session | Create the contact form, booking calendar and health-check survey in ASMC's sub-account, and put their widget URLs in `GHL` in `src/data/site.ts`. |
+| 3 | Aaron, then the GoHighLevel set-up session | The contact form and calendar are wired in (eleven December 2026). Still open: approve and build a real health-check survey (the stand-in is the "ASMC Pilot Application" form; rename it, since ASMC is no longer a pilot); decide whether the contact form's "Is this about hiring me or a project?" question should be hidden or reworded on the agency site; add the domain to GoHighLevel's allow-list once it's chosen; point the forms' thank-you at a page once the site lives in GoHighLevel; load the external tracking script (`tk_…`) only after cookie consent. |
 | 4 | Aaron | Build the live site in GoHighLevel (`docs/GHL-BUILD-GUIDE.md`). Check that page text is in the server-rendered HTML and that each page's canonical is set. |
 | 5 | Aaron | Review the privacy policy (`/privacy/`). It is a plain draft, not legal advice. |
 | 6 | Aaron | Retire the old GitHub Pages site (redirect it or turn Pages off) as soon as the GoHighLevel site is live. It still says "pilot". |
@@ -235,4 +247,5 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | GoHighLevel contact form, calendar and stand-in health-check form wired in; lazy loading removed from the embeds. |
 | ten December 2026 | PR #5: agency rebuild (commit `331c0de`); ASMC described as open to clients rather than a pilot (commit `867604d`); this handbook added. |

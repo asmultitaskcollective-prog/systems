@@ -61,6 +61,8 @@ The old product page offered "founding partner" terms (a named discount for twel
 
 ## Forms and booking
 
+Update, eleven December 2026: the contact form and the discovery-call calendar are wired in, and the health check uses a stand-in form until a survey is approved. The IDs and remaining items are in `docs/HANDBOOK.md` (sections 2 and 6).
+
 The contact form, the discovery-call calendar and the health-check survey are GoHighLevel widgets from ASMC's sub-account. The "Set up ASMC in GoHighLevel" session creates them. When their widget URLs exist, paste them into `GHL` in `src/data/site.ts`. Until then, each spot shows a plain-email fallback rather than a fake form. There's no separate form backend.
 
 ## Cross-links with The Working Library
