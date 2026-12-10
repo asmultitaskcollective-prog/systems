@@ -1,6 +1,10 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import sharp from "sharp";
+import { readFileSync } from "node:fs";
 import { PAGES, ogKey } from "../../data/pages";
+
+// The logo drawn by scripts/make-icons.mjs (npm run icons).
+const LOGO = readFileSync("public/favicon.svg", "utf8");
 
 // 1200 x 630 share images, one per page, rendered from the page registry at build time.
 export const getStaticPaths: GetStaticPaths = () =>
@@ -27,27 +31,36 @@ export const GET: APIRoute = async ({ props }) => {
   if (lines.length > 4) lines = [...lines.slice(0, 3), lines.slice(3).join(" ")];
   const font = "Inter, 'Segoe UI', 'Helvetica Neue', 'DejaVu Sans', Arial, sans-serif";
   const lh = Math.round(size * 1.12);
-  const top = 300 - ((lines.length - 1) * lh) / 2;
+  const top = Math.max(290 - ((lines.length - 1) * lh) / 2, 176 + lh);
+  // The ASMC brand, as on the Facebook cover: dark slate gradient, faint 40px grid, teal,
+  // the logo from public/favicon.svg, and the four-stop path from enquiry to paid.
+  const mark = LOGO.replace(/<svg[^>]*>/, '<svg x="80" y="64" width="64" height="64" viewBox="0 0 64 64">');
+  const stops = ["Enquiry", "Follow-up", "Booked", "Paid"];
+  const x0 = 140, span = 920, py = 540;
+  const grid = [
+    ...Array.from({ length: 31 }, (_, i) => `<path d="M${i * 40} 0 V630"/>`),
+    ...Array.from({ length: 16 }, (_, i) => `<path d="M0 ${i * 40} H1200"/>`),
+  ].join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <radialGradient id="g" cx="0.9" cy="0" r="0.9"><stop offset="0" stop-color="#2070d8" stop-opacity="0.45"/><stop offset="1" stop-color="#0a1120" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#11243a"/></linearGradient>
+    <radialGradient id="glow" cx="0.92" cy="0" r="0.8"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.18"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="#0a1120"/>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <g stroke="#7fb2ee" stroke-opacity="0.35" stroke-width="2" fill="none">
-    <path d="M80 560 H1120"/>
-  </g>
-  ${[0, 1, 2, 3, 4, 5, 6].map((i) => `<circle cx="${80 + i * 173.3}" cy="560" r="${i === 6 ? 9 : 6}" fill="${i === 6 ? "#4ade80" : "#7fb2ee"}"/>`).join("")}
-  <rect x="80" y="70" width="56" height="56" rx="12" fill="#111111"/>
-  <text x="88" y="104" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#2f6de0">A</text>
-  <text x="86" y="122" font-family="Georgia, serif" font-weight="700" font-size="26" fill="#2f6de0">S</text>
-  <text x="106" y="112" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#2f6de0">M</text>
-  <text x="114" y="124" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#2f6de0">C</text>
-  <text x="156" y="96" font-family="${font}" font-weight="700" font-size="26" fill="#e2ebf4">AS Multi-task Collective</text>
-  <text x="156" y="124" font-family="${font}" font-size="19" fill="#8ea3b8">CRM · GoHighLevel · automation</text>
-  <text x="80" y="${top - lh}" font-family="${font}" font-weight="600" font-size="24" fill="#7fb2ee" letter-spacing="1">${esc(kicker.toUpperCase())}</text>
-  ${lines.map((l, i) => `<text x="80" y="${top + i * lh}" font-family="${font}" font-weight="800" font-size="${size}" fill="#ffffff">${esc(l)}</text>`).join("\n  ")}
-  <text x="80" y="520" font-family="${font}" font-size="22" fill="#8ea3b8">Enquiry → quote → survey → order → fitting → invoice → paid</text>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.055" stroke-width="1">${grid}</g>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  ${mark}
+  <text x="162" y="94" font-family="${font}" font-weight="700" font-size="26" fill="#f1f5f9">AS Multi-Task Collective</text>
+  <text x="162" y="122" font-family="${font}" font-weight="600" font-size="16" fill="#2dd4bf" letter-spacing="1.5">CRM · AUTOMATION · MARKETING AND SALES OPERATIONS</text>
+  <text x="80" y="${top - lh}" font-family="${font}" font-weight="600" font-size="24" fill="#2dd4bf" letter-spacing="1">${esc(kicker.toUpperCase())}</text>
+  ${lines.map((l, i) => `<text x="80" y="${top + i * lh}" font-family="${font}" font-weight="800" font-size="${size}" fill="#f1f5f9">${esc(l)}</text>`).join("\n  ")}
+  <path d="M${x0} ${py} H${x0 + span}" stroke="#2dd4bf" stroke-opacity="0.65" stroke-width="3"/>
+  ${stops.map((label, i) => {
+    const cx = x0 + (span / 3) * i;
+    const last = i === stops.length - 1;
+    return `<circle cx="${cx}" cy="${py}" r="11" fill="${last ? "#2dd4bf" : "#0b1220"}" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="${cx}" y="${py + 40}" text-anchor="middle" font-family="${font}" font-weight="600" font-size="20" fill="#cbd5e1">${label}</text>`;
+  }).join("\n  ")}
 </svg>`;
   const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
   return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });

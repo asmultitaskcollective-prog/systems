@@ -9,8 +9,10 @@ interface Props {
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
   compact?: boolean;
+  /** The brand's four-stop path under the actions (home page): enquiry to paid. */
+  journey?: string[];
 }
-const { eyebrow, title, accent, lede, primary, secondary, compact = false } = Astro.props;
+const { eyebrow, title, accent, lede, primary, secondary, compact = false, journey } = Astro.props;
 const hasPicture = Astro.slots.has("default");
 ---
 <section class:list={["hero", { "hero-compact": compact, "hero-solo": !hasPicture }]}>
@@ -24,6 +26,11 @@ const hasPicture = Astro.slots.has("default");
           {primary && <a class="btn btn-primary" href={primary.href}>{primary.label}</a>}
           {secondary && <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>}
         </div>
+      )}
+      {journey && (
+        <ol class="journey" aria-label="From first enquiry to paid job">
+          {journey.map((stage) => <li>{stage}</li>)}
+        </ol>
       )}
     </div>
     {hasPicture && <div class="hero-picture"><slot /></div>}

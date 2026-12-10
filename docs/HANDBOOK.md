@@ -106,9 +106,10 @@ src/
   pages/                one file per page; [slug].astro files generate services, industries, cases, insights
     og/[key].png.ts     renders each page's share image with sharp at build time
     sitemap.xml.ts, robots.txt.ts, llms.txt.ts
-  styles/global.css     the whole design (navy #0a1120, blue #1762c0, Inter)
-public/                 favicons and three product screenshots (screens/)
+  styles/global.css     the whole design (the ASMC brand: slate, teal, Inter)
+public/                 logo and icons (made by scripts/make-icons.mjs) and three product screenshots (screens/)
 scripts/
+  make-icons.mjs        draws the ASMC mark; writes favicon.svg/.png/.ico, apple-touch-icon.png, logo-512.png
   check-seo.mjs         the SEO checks (run after a build)
   ghl-export.mjs        writes ghl-export/ from dist/
 .github/workflows/deploy.yml   "Build and check" (no deploy)
@@ -141,6 +142,18 @@ The contact page is the calendar alone, about 1,100px wide. At that width GoHigh
 Don't add `loading="lazy"` to these iframes. GoHighLevel's `form_embed.js` moves each iframe off-screen until it has loaded, so a lazy iframe never loads and the form stays invisible.
 
 There is no other form backend.
+
+**Brand.** The site uses the ASMC branding from the Facebook Page (eleven December 2026, at Aaron's request):
+
+- **Name:** "AS Multi-Task Collective". The Facebook Page itself is "ASMultiTask Collective", because Meta refuses a capital inside a word. The structured data lists it as an alternate name, and the footer links the Page.
+- **Line:** "CRM · Automation · Marketing and sales operations" (`SITE.disciplines`). It appears in the header and as the home page eyebrow.
+- **Tagline:** "CRM and automation systems that carry a lead from first enquiry to paid job, for service businesses." (`SITE.tagline`, in the footer).
+- **Colours:**
+  - Dark slate gradient `#0b1220` to `#11243a`, with a faint 40px grid (`--grid`) on the hero, the dark bands, the article heads and the closing call-to-action.
+  - Brand teal `#2dd4bf` for buttons and for accents on dark backgrounds.
+  - Deep teal `#0f766e` for links and accents on light backgrounds. Brand teal on white fails contrast (1.8:1); deep teal passes (5.5:1).
+- **Logo:** "AS" in a teal ring, with the four-stop path underneath. It is drawn by `scripts/make-icons.mjs` (`npm run icons`), and the share images reuse `public/favicon.svg`.
+- **Motif:** the four-stop path Enquiry → Follow-up → Booked → Paid, with the last stop filled. It appears under the home page buttons (`journey` prop on `PageHero`) and on every share image.
 
 ## 3. How it is hosted and deployed
 
@@ -186,6 +199,7 @@ npm run preview      # serve dist/
 npm run check        # Astro and TypeScript check
 npm run check:seo    # after a build
 npm run ghl          # build, then write ghl-export/
+npm run icons        # redraw the logo and icons into public/ (only when the mark changes)
 ```
 
 Before running a real export, set `SITE_URL` to the chosen domain:
@@ -249,5 +263,6 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | ASMC branding from the Facebook Page: teal on slate, the AS logo and icons, the four-stop path, "AS Multi-Task Collective", restyled share images. |
 | eleven December 2026 | GoHighLevel contact form, calendar and stand-in health-check form wired in; lazy loading removed from the embeds. Contact page simplified to the calendar at full width, with email and the health check on one line; the sidebar and message form removed. |
 | ten December 2026 | PR #5: agency rebuild (commit `331c0de`); ASMC described as open to clients rather than a pilot (commit `867604d`); this handbook added. |

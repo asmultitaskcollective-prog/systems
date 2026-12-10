@@ -1,4 +1,4 @@
-# AS Multi-task Collective (ASMC): agency website
+# AS Multi-Task Collective (ASMC): agency website
 
 The source for ASMC's website: CRM, GoHighLevel and automation for trade, home-improvement and home-service businesses. Built with [Astro](https://astro.build).
 
@@ -11,6 +11,7 @@ npm run build        # static prototype in dist/
 npm run check        # type check
 npm run check:seo    # after a build: titles, H1s, canonicals, JSON-LD, FAQ match, links, sitemap
 npm run ghl          # build, then write the GoHighLevel export to ghl-export/
+npm run icons        # redraw the ASMC logo and icons into public/
 ```
 
 Set `SITE_URL` to the real domain before running the export (the default is a placeholder). You need Node 22.12 or later.

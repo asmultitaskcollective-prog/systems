@@ -3,9 +3,15 @@
 // no unverified figures, no certificates, never "expert", no prices until Aaron sets them.
 
 export const SITE = {
-  name: "AS Multi-task Collective",
+  name: "AS Multi-Task Collective",
+  /** The Facebook Page's name: Meta refuses a capital inside a word, so it reads "ASMultiTask". */
+  facebookName: "ASMultiTask Collective",
+  facebook: "https://www.facebook.com/profile.php?id=61578736109932",
+  /** The brand line, as on the Facebook Page. */
+  tagline: "CRM and automation systems that carry a lead from first enquiry to paid job, for service businesses.",
+  /** The brand's eyebrow line, as on the Facebook cover. */
+  disciplines: "CRM · Automation · Marketing and sales operations",
   short: "ASMC",
-  tagline: "CRM and automation for trade and home-service businesses",
   email: "asmultitaskcollective@gmail.com",
   founder: "Aaron Suarez",
   location: "Valencia City, Philippines",

@@ -21,7 +21,7 @@ const core: PageMeta[] = [
     title: "CRM & GoHighLevel Automation for Trade Businesses",
     description:
       "ASMC builds the CRM, GoHighLevel and automation systems that carry a lead from first enquiry to paid job, for trade, home-improvement and home-service businesses.",
-    og: { kicker: "AS Multi-task Collective", title: "Every enquiry answered. Every job followed through." },
+    og: { kicker: "For trade and home-service businesses", title: "Every enquiry answered. Every job followed through." },
     section: "core",
     priority: 1,
   },
@@ -118,7 +118,7 @@ const core: PageMeta[] = [
   {
     path: "/privacy/",
     title: "Privacy Policy",
-    description: "How AS Multi-task Collective (ASMC) collects, uses and protects the information you send through this website.",
+    description: "How AS Multi-Task Collective (ASMC) collects, uses and protects the information you send through this website.",
     og: { kicker: "Privacy", title: "Privacy policy" },
     section: "legal",
     priority: 0.2,
