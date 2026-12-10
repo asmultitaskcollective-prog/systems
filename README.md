@@ -36,4 +36,4 @@ Start with **`docs/HANDBOOK.md`**. It covers what was built (PR #5), the structu
 - `docs/SEO.md`: what's built in, the tactics we don't use and why, and the launch to-do list.
 - `docs/GHL-BUILD-GUIDE.md`: how to build the live site in GoHighLevel from the export.
 
-**Live at https://asmc.pages.dev.** Cloudflare Pages (project `asmc`, in ASMC's Cloudflare account) builds and publishes the production branch on every push. CI (`.github/workflows/deploy.yml`) builds and checks every push and pull request.
+**Live at https://asmc.pages.dev.** Cloudflare Pages (project `asmc`, in ASMC's Cloudflare account) builds and publishes `main` on every push. The old GitHub Pages address only redirects there (`old-site-redirect/`). CI (`.github/workflows/deploy.yml`) builds and checks every push and pull request.

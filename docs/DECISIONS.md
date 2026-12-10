@@ -21,7 +21,7 @@ Other options offered were Cloudflare (free, already wired into the repo), Verce
 2. **The live site.** Cloudflare Pages builds it with `npm run build` and publishes `dist/` to https://asmc.pages.dev. See `docs/HANDBOOK.md`, section 3.
 3. **The GoHighLevel export** (`npm run ghl`): paste-ready blocks, scoped CSS, structured data and an SEO sheet for each page, kept in case the site ever moves into GoHighLevel. See `docs/GHL-BUILD-GUIDE.md`.
 
-The GitHub Pages deploy was removed. `asmultitaskcollective-prog.github.io/systems/` keeps serving the old one-page site from its last deployment until Aaron replaces it with a redirect or turns Pages off (Settings → Pages). Now that the new site is live, do one of those soon, so the two don't compete in search.
+The GitHub Pages site build was removed. Since eleven December 2026, `asmultitaskcollective-prog.github.io/systems/` serves only a redirect to https://asmc.pages.dev (`old-site-redirect/`), so the old pilot page doesn't compete in search.
 
 ## Sitemap
 

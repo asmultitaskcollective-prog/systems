@@ -19,7 +19,7 @@ Written ten December 2026.
 
 ## 1. What was built (PR #5)
 
-[PR #5](https://github.com/asmultitaskcollective-prog/systems/pull/5), branch `agency/full-site`, rebuilt the one-page ASMC site as a full agency site.
+[PR #5](https://github.com/asmultitaskcollective-prog/systems/pull/5), branch `agency/full-site`, rebuilt the one-page ASMC site as a full agency site. It was merged on ten December 2026 at its first commit; everything after that reached `main` through [PR #6](https://github.com/asmultitaskcollective-prog/systems/pull/6).
 
 **Pages.** There are 28 pages; 27 are indexable and the 404 is not.
 
@@ -164,7 +164,7 @@ There is no other form backend.
 | Cloudflare account | ASMC's own (asmultitaskcollective@gmail.com), "Default account" |
 | Project | `asmc` (Workers & Pages → asmc) |
 | Repository | `asmultitaskcollective-prog/systems`, through the "Cloudflare Workers and Pages" GitHub app, which can see this repository only |
-| Production branch | `agency/full-site` for now. Change it to `main` after PR #5 is merged (project → Settings → Builds → Branch control). |
+| Production branch | `main` (project → Settings → Builds → Branch control). It was `agency/full-site` until PR #6 was merged. |
 | Build | Framework preset Astro, `npm run build`, output `dist` |
 | Environment variables | `NODE_VERSION=22`, `SITE_URL=https://asmc.pages.dev` |
 
@@ -200,7 +200,7 @@ It then uploads two artifacts: `asmc-site` (the prototype, `dist/`) and `asmc-gh
 - connect the domain
 - run the pre-launch checks
 
-**The old site.** `asmultitaskcollective-prog.github.io/systems/` still serves the old one-page site, which still says "pilot" and uses the old blue look. It stays up until Aaron redirects it to https://asmc.pages.dev or turns Pages off. Merging PR #5 does not change it.
+**The old site.** `asmultitaskcollective-prog.github.io/systems/` only redirects now. `.github/workflows/old-site-redirect.yml` publishes `old-site-redirect/` to GitHub Pages whenever those files change on `main`: every path goes to the same path on https://asmc.pages.dev (minus `/systems`), marked noindex with the live site as canonical. When the domain changes, change the address in both HTML files there.
 
 ## 4. How to run it
 
@@ -247,7 +247,7 @@ Then commit and push. Cloudflare rebuilds and publishes the production branch by
 | Company facts or the status line | `src/data/site.ts` (`SITE`) |
 | Navigation | `NAV` in `src/data/site.ts` |
 | Form, calendar or survey | The `GHL` widget URLs in `src/data/site.ts` |
-| Domain | Cloudflare: add the custom domain, change `SITE_URL` in the project's environment variables, retry the latest deployment. Also set the `SITE_URL` repository variable so CI checks the same address. |
+| Domain | Cloudflare: add the custom domain, change `SITE_URL` in the project's environment variables, retry the latest deployment. Also set the `SITE_URL` repository variable so CI checks the same address, and change the address in `old-site-redirect/`. |
 | Named testimonials (with written permission only) | `src/data/testimonials.ts`. Never add star ratings. |
 
 The content rules in `docs/DECISIONS.md` apply to every edit:
@@ -263,12 +263,12 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | # | Who | What |
 |---|---|---|
-| 1 | Aaron | Review PR #5 and merge it when happy, then switch the Cloudflare production branch from `agency/full-site` to `main`. Until then, every push to `agency/full-site` goes live. |
+| 1 | Done | PR #6 merged and Cloudflare publishing from `main` (eleven December 2026). |
 | 2 | Aaron | Choose and buy the domain, then connect it in Cloudflare and change `SITE_URL` (section 3). The options and prices are in `docs/DECISIONS.md`. |
 | 3 | Aaron, then the GoHighLevel set-up session | The contact form and calendar are wired in (eleven December 2026). Still open: approve and build a real health-check survey (the stand-in is the "ASMC Pilot Application" form; rename it, since ASMC is no longer a pilot); reword the Discovery call calendar's description, which says the call is "about a role or a scoped piece of CRM and operations work" (written for Aaron's personal site); if the contact form returns, reword its "Is this about hiring me or a project?" question; add the domain to GoHighLevel's allow-list once it's chosen; point the forms' thank-you at a page once the site lives in GoHighLevel; load the external tracking script (`tk_…`) only after cookie consent. |
 | 4 | Done | The site is live on Cloudflare Pages (eleven December 2026). A GoHighLevel rebuild is no longer planned. |
 | 5 | Aaron | Review the privacy policy (`/privacy/`). It is a plain draft, not legal advice. |
-| 6 | Aaron | Retire the old GitHub Pages site now (redirect it to https://asmc.pages.dev or turn Pages off). It still says "pilot". |
+| 6 | Done | The old GitHub Pages site redirects to https://asmc.pages.dev (eleven December 2026). |
 | 7 | Library repo | Link the Work with me section and footer to https://asmc.pages.dev now, and to the domain once it's bought. Link `/work/trades-home-improvement/` from here once it is live (it returned 404 on ten December 2026). |
 | 8 | Aaron | Ask both testimonial owners for written permission to be named. |
 | 9 | Aaron | Do the SEO launch steps in `docs/SEO.md`: Search Console, Bing, honest profiles, monthly insights, measurement. |
@@ -278,6 +278,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | PR #6 brought `main` up to the live site; the old GitHub Pages site now redirects to asmc.pages.dev; Cloudflare's production branch switched to `main`. |
 | eleven December 2026 | Live on Cloudflare Pages at https://asmc.pages.dev (project `asmc`, production branch `agency/full-site`). Replaces the plan to rebuild the site in GoHighLevel's builder. |
 | eleven December 2026 | ASMC branding from the Facebook Page: teal on slate, the AS logo and icons, the four-stop path, "AS Multi-Task Collective", restyled share images. |
 | eleven December 2026 | GoHighLevel contact form, calendar and stand-in health-check form wired in; lazy loading removed from the embeds. Contact page simplified to the calendar at full width, with email and the health check on one line; the sidebar and message form removed. |
