@@ -1,0 +1,14 @@
+---
+// A horizontal path of stages, each with the way it usually goes wrong.
+interface Props { stages: { stage: string; risk: string }[]; label: string; }
+const { stages, label } = Astro.props;
+---
+<ol class="jobpath" aria-label={label}>
+  {stages.map((s, i) => (
+    <li>
+      <span class="jp-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+      <b>{s.stage}</b>
+      <span>{s.risk}</span>
+    </li>
+  ))}
+</ol>

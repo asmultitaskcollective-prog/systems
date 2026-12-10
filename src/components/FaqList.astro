@@ -1,0 +1,15 @@
+---
+// Visible questions and answers. Pages that use this also pass the same items to
+// faqPage() so the FAQPage markup matches the page word for word.
+import type { QA } from "../data/services";
+interface Props { items: QA[]; open?: boolean; }
+const { items, open = false } = Astro.props;
+---
+<div class="faq">
+  {items.map((x, i) => (
+    <details open={open && i === 0}>
+      <summary><h3>{x.q}</h3></summary>
+      <p>{x.a}</p>
+    </details>
+  ))}
+</div>

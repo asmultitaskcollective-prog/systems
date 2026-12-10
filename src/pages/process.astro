@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import FaqList from "../components/FaqList.astro";
+import { FAQ_GROUPS } from "../data/faq";
+import { faqPage } from "../lib/seo";
+
+const steps = [
+  { name: "Free discovery call", time: "A short video call", detail: "We ask what you sell, how enquiries arrive, who handles them, what happens after the sale, and where things slip. You don't need to prepare anything. If we're not the right fit, we'll say so on the call.", you: "Your time and an honest picture of how things run today." },
+  { name: "Scope and quote", time: "After the call", detail: "You get a written scope: what we'll build or fix, what's deliberately out of scope, what we need from you, and the price. Nothing starts until you've agreed it.", you: "A yes, a no, or changes to the scope." },
+  { name: "Access and discovery", time: "Start of the project", detail: "We ask for the least access the work needs. For audits that's read-only. We map how a real lead or job moves through your systems before changing anything.", you: "Access to the systems in scope, and a contact for questions." },
+  { name: "Build and test", time: "The bulk of the project", detail: "Agreed changes only. Everything is tested with sample records before it touches a real customer, and you see it working before it goes live.", you: "A short review of the test runs before we switch on." },
+  { name: "Handover", time: "End of the project", detail: "Written documentation: what each stage, field and workflow is for, what to do when something fails, and SOPs your team can follow. We walk your team through it.", you: "The people who'll run it day to day, for the walkthrough." },
+  { name: "Managed support (optional)", time: "Monthly, if you want it", detail: "An agreed monthly scope for maintenance, small changes, data checks and reporting, with a written summary of what changed.", you: "A monthly check-in, if you'd like one." },
+];
+const qa = FAQ_GROUPS[1].items;
+---
+<Base path="/process/" crumbs={[{ name: "Process", path: "/process/" }]} schema={[faqPage(Astro.site, "/process/", qa)]}>
+<PageHero
+  compact
+  eyebrow="How we work"
+  title="Call, scope, build, handover."
+  lede="A clear order of work, so you always know what's happening, what it costs and what you'll get. Nothing changes in your systems without your agreement, and nothing goes live untested."
+  primary={{ label: "Book a free call", href: "/contact/" }}
+/>
+<section class="section">
+  <div class="wrap">
+    <ol class="timeline">
+      {steps.map((s, i) => (
+        <li>
+          <span class="tl-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h2 class="h3">{s.name}</h2>
+            <p class="tl-time">{s.time}</p>
+            <p>{s.detail}</p>
+            <p class="tl-you"><b>From you:</b> {s.you}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Ground rules</span><h2>How we treat your systems.</h2></div>
+    <div class="inc-grid">
+      <div class="inc"><h3>Least access</h3><p>Only the access the work needs, removable by you at any time.</p></div>
+      <div class="inc"><h3>Backups first</h3><p>No bulk change, migration or deletion without a backup, a sample check and your written approval.</p></div>
+      <div class="inc"><h3>Sample records</h3><p>Everything is tested on sample data before it touches a real customer.</p></div>
+      <div class="inc"><h3>People approve AI</h3><p>Any AI step drafts or checks; a person approves anything that is sent or changed.</p></div>
+      <div class="inc"><h3>Written down</h3><p>Every workflow, field and stage documented, so you're never dependent on us.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>About how projects run.</h2></div>
+    <FaqList items={qa} />
+  </div>
+</section>
+<CtaBand />
+</Base>

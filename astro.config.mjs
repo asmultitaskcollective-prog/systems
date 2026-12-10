@@ -1,18 +1,16 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-// One build, two hosts:
-//   GitHub Pages (default)  https://asmultitaskcollective-prog.github.io/systems/
-//   Cloudflare Workers      root path; detected in Workers Builds (WORKERS_CI)
-//                           or forced with DEPLOY_TARGET=cloudflare
-// SITE_URL sets the canonical origin; BASE_PATH overrides the path prefix.
-const cloudflare = process.env.WORKERS_CI === "1" || process.env.DEPLOY_TARGET === "cloudflare";
-const site = process.env.SITE_URL || "https://asmultitaskcollective-prog.github.io";
-const base = process.env.BASE_PATH || (cloudflare ? "/" : "/systems/");
+// The live ASMC site is built in GoHighLevel's site builder (docs/DECISIONS.md). This Astro
+// build is the reviewable prototype and the source for the GoHighLevel export (npm run ghl).
+// SITE_URL sets canonical URLs, sitemap entries and share-image links. The domain isn't
+// chosen yet: the default below is a placeholder until Aaron picks one.
+const site = process.env.SITE_URL || "https://asmcsystems.com";
 
 export default defineConfig({
   site,
-  base,
-  trailingSlash: "ignore",
-  build: { format: "directory" },
+  base: "/",
+  trailingSlash: "always",
+  build: { format: "directory", inlineStylesheets: "always" },
+  compressHTML: true,
 });

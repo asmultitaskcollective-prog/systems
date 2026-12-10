@@ -1,0 +1,19 @@
+---
+interface Props { title?: string; text?: string; }
+const {
+  title = "Tell us where leads or jobs are slipping.",
+  text = "A free, no-pressure call. We'll ask how enquiries and jobs move through your business, and say honestly whether we can help. Every project is scoped and quoted after the call.",
+} = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="/contact/">Book a free call</a>
+      <a class="btn btn-ghost" href="/health-check/">Get the free health check</a>
+    </div>
+  </div>
+</section>

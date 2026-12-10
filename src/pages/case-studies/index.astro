@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Testimonials from "../../components/Testimonials.astro";
+import { CASES } from "../../data/cases";
+import { itemList } from "../../lib/seo";
+
+const schema = [itemList(Astro.site, "/case-studies/", CASES.map((c) => ({ name: c.title, path: `/case-studies/${c.slug}/` })))];
+---
+<Base path="/case-studies/" crumbs={[{ name: "Case studies", path: "/case-studies/" }]} schema={schema}>
+<PageHero
+  compact
+  eyebrow="Case studies"
+  title="What we built, and what's true today."
+  lede="Two client engagements, a working demo and a supervised AI pilot. Clients stay unnamed, and we don't publish their customers, prices or figures, so you get what was built and its status, stated plainly."
+  primary={{ label: "Book a free call", href: "/contact/" }}
+/>
+<section class="section">
+  <div class="wrap case-grid case-grid-2">
+    {CASES.map((c) => (
+      <a class="case-card" href={`/case-studies/${c.slug}/`}>
+        <span class="kicker">{c.kicker}</span>
+        <h2 class="h3">{c.title}</h2>
+        <p>{c.summary}</p>
+        <p class="tags">{c.tools.slice(0, 4).map((t) => <span>{t}</span>)}</p>
+        <span class="status">{c.status}</span>
+      </a>
+    ))}
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">In their words</span><h2>What owners have said.</h2></div>
+    <Testimonials />
+  </div>
+</section>
+<CtaBand />
+</Base>

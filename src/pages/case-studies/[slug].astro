@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { CASES, type CaseStudy } from "../../data/cases";
+import { serviceBySlug } from "../../data/services";
+import { INDUSTRIES } from "../../data/industries";
+
+export function getStaticPaths() {
+  return CASES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: CaseStudy };
+const path = `/case-studies/${c.slug}/`;
+const industry = INDUSTRIES.find((i) => i.slug === c.industry)!;
+const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
+---
+<Base path={path} crumbs={[{ name: "Case studies", path: "/case-studies/" }, { name: c.client, path }]} ogType="article">
+<PageHero eyebrow={c.kicker} title={c.title} lede={c.summary}>
+  <dl class="case-facts">
+    <div><dt>Client</dt><dd>{c.client}</dd></div>
+    <div><dt>Role</dt><dd>{c.role}</dd></div>
+    <div><dt>Status</dt><dd>{c.status}</dd></div>
+    <div><dt>Systems</dt><dd>{c.tools.join(" · ")}</dd></div>
+  </dl>
+</PageHero>
+<article class="section">
+  <div class="wrap prose-grid">
+    <div class="prose">
+      <h2>The challenge</h2>
+      {c.challenge.map((p) => <p>{p}</p>)}
+      <h2>What we built</h2>
+      <ul>{c.built.map((b) => <li>{b}</li>)}</ul>
+      <h2>How we approached it</h2>
+      <ul>{c.how.map((b) => <li>{b}</li>)}</ul>
+      <h2>Where it stands</h2>
+      <ul>{c.outcome.map((b) => <li>{b}</li>)}</ul>
+    </div>
+    <aside class="side">
+      <div class="side-box">
+        <h2 class="h3">Services used</h2>
+        <ul>{c.services.map((s) => { const x = serviceBySlug(s); return <li><a href={`/services/${x.slug}/`}>{x.name}</a></li>; })}</ul>
+        <h2 class="h3">Industry</h2>
+        <ul><li><a href={`/industries/${industry.slug}/`}>{industry.name}</a></li></ul>
+        <h2 class="h3">Further reading</h2>
+        <ul>{c.further.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <a class="btn btn-primary" href="/contact/">Talk about a similar project</a>
+    </aside>
+  </div>
+</article>
+<section class="section tint">
+  <div class="wrap next-case">
+    <span class="eyebrow">Next case study</span>
+    <a href={`/case-studies/${next.slug}/`}><b>{next.title}</b><span>{next.kicker}</span></a>
+  </div>
+</section>
+<CtaBand />
+</Base>

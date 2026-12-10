@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import GhlEmbed from "../components/GhlEmbed.astro";
+import { SITE } from "../data/site";
+---
+<Base path="/contact/" crumbs={[{ name: "Contact", path: "/contact/" }]}>
+<PageHero
+  compact
+  eyebrow="Contact"
+  title="Book a free call."
+  lede="Pick a time that suits you, or send a message. A short, no-pressure conversation about how enquiries and jobs move through your business, and an honest answer on whether we can help."
+/>
+<section class="section" id="book">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="h2">Book a discovery call</h2>
+      <p class="body">Times are shown in your own time zone. We work UK or US business hours by arrangement.</p>
+      <GhlEmbed kind="booking" title="Book a discovery call with ASMC" subject="Discovery call request" />
+    </div>
+    <aside class="side">
+      <div class="side-box">
+        <h2 class="h3">What happens next</h2>
+        <ol class="numbered">
+          <li>We talk about what you sell, how leads arrive and where they slip.</li>
+          <li>If we can help, you get a written scope and quote.</li>
+          <li>Nothing starts until you've agreed it.</li>
+        </ol>
+        <h2 class="h3">Prefer email?</h2>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p class="fine">{SITE.location} · {SITE.timezone}</p>
+      </div>
+      <a class="btn btn-outline" href="/health-check/">Or take the free health check</a>
+    </aside>
+  </div>
+</section>
+<section class="section tint" id="message">
+  <div class="wrap narrow">
+    <div class="section-head"><h2>Send a message</h2><p>Tell us a little about your business and what you'd like help with. Aaron replies personally.</p></div>
+    <GhlEmbed kind="contact" title="Contact ASMC" subject="Website enquiry" />
+  </div>
+</section>
+</Base>

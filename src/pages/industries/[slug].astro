@@ -1,0 +1,82 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import FaqList from "../../components/FaqList.astro";
+import JobPath from "../../components/JobPath.astro";
+import { INDUSTRIES, type Industry } from "../../data/industries";
+import { serviceBySlug } from "../../data/services";
+import { caseBySlug } from "../../data/cases";
+import { faqPage, service } from "../../lib/seo";
+
+export function getStaticPaths() {
+  return INDUSTRIES.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
+}
+const { ind } = Astro.props as { ind: Industry };
+const path = `/industries/${ind.slug}/`;
+const schema = [
+  service(Astro.site, path, `CRM and automation for ${ind.name.toLowerCase()} businesses`, ind.description, "CRM and workflow automation", `${ind.name} businesses`),
+  faqPage(Astro.site, path, ind.faq),
+];
+---
+<Base path={path} crumbs={[{ name: "Industries", path: "/industries/" }, { name: ind.name, path }]} schema={schema}>
+<PageHero eyebrow={ind.name} title={ind.h1} lede={ind.lede[0]} primary={{ label: "Book a free call", href: "/contact/" }} secondary={{ label: "Free health check", href: "/health-check/" }}>
+  <div class="pattern-card">
+    <span class="eyebrow">Who this is for</span>
+    <ul class="pattern-list">{ind.trades.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</PageHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The job, stage by stage</span>
+      <h2>Where work goes quiet.</h2>
+      <p>{ind.lede[1]}</p>
+    </div>
+    <JobPath stages={ind.path} label={`The ${ind.name.toLowerCase()} job path and where it slips`} />
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">What we build</span>
+      <h2 class="h2">Systems that hold each stage.</h2>
+      <ul class="check">{ind.builds.map((b) => <li>{b}</li>)}</ul>
+    </div>
+    <div>
+      <span class="eyebrow">Our experience</span>
+      <h2 class="h2">What we know, and what's new.</h2>
+      <p class="body">{ind.evidence}</p>
+      <div class="mini-cases">
+        {ind.cases.map((slug) => {
+          const c = caseBySlug(slug);
+          return <a class="mini-case" href={`/case-studies/${c.slug}/`}><span class="kicker">{c.kicker}</span><b>{c.title}</b><span>{c.status}</span></a>;
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Services</span><h2>The services that fit {ind.name.toLowerCase()}.</h2></div>
+    <div class="card-grid card-grid-4">
+      {ind.services.map((slug) => { const s = serviceBySlug(slug); return <a class="card" href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.short}</p></a>; })}
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>{ind.name}: common questions.</h2></div>
+    <FaqList items={ind.faq} />
+    <div class="further">
+      <h2 class="h3">Go deeper in The Working Library</h2>
+      <ul>{ind.further.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+  </div>
+</section>
+<CtaBand />
+</Base>

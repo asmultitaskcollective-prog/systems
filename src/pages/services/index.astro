@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { SERVICES } from "../../data/services";
+import { itemList } from "../../lib/seo";
+
+const schema = [itemList(Astro.site, "/services/", SERVICES.map((s) => ({ name: s.name, path: `/services/${s.slug}/` })))];
+---
+<Base path="/services/" crumbs={[{ name: "Services", path: "/services/" }]} schema={schema}>
+<PageHero
+  compact
+  eyebrow="Services"
+  title="Systems from first enquiry to paid job."
+  lede="Five services that fit together: the CRM underneath, GoHighLevel on top, automation between your tools, the marketing systems that answer every lead, and the operations systems that carry the job after the sale."
+  primary={{ label: "Book a free call", href: "/contact/" }}
+  secondary={{ label: "Free health check", href: "/health-check/" }}
+/>
+<section class="section">
+  <div class="wrap">
+    <div class="svc-list">
+      {SERVICES.map((s, i) => (
+        <article class="svc">
+          <span class="svc-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h2><a href={`/services/${s.slug}/`}>{s.name}</a></h2>
+            <p>{s.short}</p>
+            <p class="svc-pattern">“{s.pattern}”</p>
+          </div>
+          <ul>{s.includes.slice(0, 4).map((x) => <li>{x.title}</li>)}</ul>
+          <a class="btn btn-outline" href={`/services/${s.slug}/`}>Details <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap two-col">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Quoted after a free call, in writing.</h2>
+      <p>Every business starts from a different place, so we don't publish a price list. After the call you get a written scope listing deliverables, boundaries and the price, before any work starts.</p>
+    </div>
+    <div class="section-head">
+      <span class="eyebrow">What we don't do</span>
+      <h2>Clear boundaries.</h2>
+      <p>We don't run ads or social media, we don't resell software, and we don't promise lead volume. We build and look after the systems that handle your leads and jobs.</p>
+    </div>
+  </div>
+</section>
+<CtaBand />
+</Base>

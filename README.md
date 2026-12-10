@@ -1,39 +1,36 @@
-# AS Multi-task Collective — website
+# AS Multi-task Collective (ASMC): agency website
 
-The ASMC studio site: managed operations for trade businesses, built on
-D'Workbench. One page plus a 404, built with [Astro](https://astro.build).
+The source for ASMC's website: CRM, GoHighLevel and automation for trade, home-improvement and home-service businesses. Built with [Astro](https://astro.build).
+
+The live site is built in **GoHighLevel's site builder**, in ASMC's own sub-account. This repository is the source of truth for every page's words and SEO, a static prototype for review, and the generator of paste-ready blocks for GoHighLevel.
 
 ```sh
 npm install
-npm run dev     # http://localhost:4321/systems/
-npm run build   # static output in dist/
+npm run dev          # prototype at http://localhost:4321/
+npm run build        # static prototype in dist/
+npm run check        # type check
+npm run check:seo    # after a build: titles, H1s, canonicals, JSON-LD, FAQ match, links, sitemap
+npm run ghl          # build, then write the GoHighLevel export to ghl-export/
 ```
 
-## Hosting
+Set `SITE_URL` to the real domain before running the export (the default is a placeholder).
 
-The same build serves two hosts. `.github/workflows/deploy.yml` deploys to
-GitHub Pages on every push to `main` (served under `/systems/`).
+## Where things are
 
-**Cloudflare Workers (static assets)** uses `wrangler.jsonc` and serves from the
-root path. Any one of these works:
+| What | Where |
+|---|---|
+| Company facts, navigation, GoHighLevel widget URLs | `src/data/site.ts` |
+| Services, industries, case studies, insights, FAQ, testimonials | `src/data/*.ts` |
+| Every page's title, description and share-image text | `src/data/pages.ts` |
+| Structured data (JSON-LD) | `src/lib/seo.ts` |
+| Layout, header, footer, meta tags | `src/layouts/Base.astro` |
+| Styles | `src/styles/global.css` |
+| GoHighLevel export | `scripts/ghl-export.mjs` |
 
-1. **Dashboard, no tokens:** Workers & Pages → Create → Import a repository →
-   `asmultitaskcollective-prog/systems`. Build command `npm run build`, deploy
-   command `npx wrangler deploy`. Workers Builds is detected automatically, so
-   the site builds for the root path. Add a `SITE_URL` build variable with the
-   final origin (e.g. `https://asmc-site.<subdomain>.workers.dev`).
-2. **GitHub Actions:** add repository secrets `CLOUDFLARE_API_TOKEN` (template
-   "Edit Cloudflare Workers") and `CLOUDFLARE_ACCOUNT_ID`, and a repository
-   variable `CLOUDFLARE_SITE_URL`. The `cloudflare` job then deploys on every
-   push to `main`.
-3. **From this machine:** `npx wrangler login`, then build with
-   `DEPLOY_TARGET=cloudflare` and run `npx wrangler deploy`.
+## Docs
 
-`SITE_URL` sets canonical URLs; `BASE_PATH` overrides the path prefix.
+- `docs/DECISIONS.md`: what was decided, the content rules, and what's still to do.
+- `docs/SEO.md`: what's built in, the tactics we don't use and why, and the launch to-do list.
+- `docs/GHL-BUILD-GUIDE.md`: how to build the live site in GoHighLevel from the export.
 
-## Editing
-
-- Page copy: `src/pages/index.astro` (FAQ entries are the `faqs` list at the top).
-- Styles and brand tokens: `src/styles/global.css`.
-- The pilot form composes an email to asmultitaskcollective@gmail.com; there
-  is no backend yet.
+CI (`.github/workflows/deploy.yml`) builds and checks every push and pull request and uploads the prototype and the GoHighLevel export as artifacts. Nothing deploys from this repository.

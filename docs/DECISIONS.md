@@ -1,0 +1,79 @@
+# Decisions: the ASMC agency site
+
+Written ten December 2026, when the one-page studio site was rebuilt as a full agency site.
+
+## What Aaron decided
+
+| Question | Decision | Why it matters |
+|---|---|---|
+| Hosting | **GoHighLevel's site builder**, in ASMC's own sub-account | Forms, calendar and CRM in one place, and allowed for commercial use. GitHub Pages and Vercel Hobby both bar mainly commercial sites, so the site no longer deploys from here. |
+| Domain | **Decide later** | Canonical URLs, the sitemap, JSON-LD and llms.txt all come from one setting, `SITE_URL`. The default, `https://asmcsystems.com`, is a placeholder: it was available on ten December 2026 for $11.90 a year, but it isn't bought. |
+| Headline | **"Every enquiry answered. Every job followed through."** | Positions ASMC on the whole path from enquiry to paid job, including the part after "Won" that most GoHighLevel agencies skip. |
+| Extras | Free health check, the D'Workbench page, an Insights hub, and plain "small practice" wording | See below. |
+
+Other options offered were Cloudflare (free, already wired into the repo), Vercel Pro ($20 a month per member) and Netlify. The domains checked were `asmcsystems.com`, `asmultitaskcollective.com`, `asmultitask.com`, `asmcops.com` (all $11.90), `asmc.agency` ($5.99, then $27) and `asmc.co` ($123.20). `asmcollective.com`, `asmc.io` and `asmc.co.uk` were taken.
+
+## What this repository is now
+
+1. **The source of truth** for every word, page, title, description and piece of structured data on the ASMC site (`src/data/`).
+2. **A static prototype** (`npm run build`), for reviewing the site before it's rebuilt in GoHighLevel. It is never the live site.
+3. **The GoHighLevel export** (`npm run ghl`): paste-ready blocks, scoped CSS, structured data and an SEO sheet for each page. See `docs/GHL-BUILD-GUIDE.md`.
+
+The GitHub Pages and Cloudflare deploys were removed. `asmultitaskcollective-prog.github.io/systems/` keeps serving the old one-page site from its last deployment until Aaron replaces it with a redirect to the new domain or turns Pages off (Settings → Pages). Do one of those as soon as the GoHighLevel site is live, so the two don't compete in search.
+
+## Sitemap
+
+| Page | Prototype path | GoHighLevel path |
+|---|---|---|
+| Home | `/` | `/` |
+| Services hub, and five services | `/services/`, `/services/<slug>/` | `/services`, `/services-<slug>` |
+| Industries hub, and two industries | `/industries/`, `/industries/<slug>/` | `/industries`, `/industries-<slug>` |
+| Case studies hub, and four case studies | `/case-studies/`, `/case-studies/<slug>/` | `/case-studies`, `/case-studies-<slug>` |
+| Insights hub, and four articles | `/insights/`, `/insights/<slug>/` | `/insights`, `/insights-<slug>` |
+| Process, About, FAQ, Health check, Contact, D'Workbench, Privacy | `/<page>/` | `/<page>` |
+
+GoHighLevel website pages may not support nested paths, so the export flattens them. Run `GHL_PATHS=nested npm run ghl` if the builder accepts nested paths.
+
+Services: CRM implementation and migration, GoHighLevel setup and management, workflow automation, marketing systems and speed to lead, operations systems and managed support. Industries: trades and home improvement first, then home services.
+
+## Content rules (from Aaron's evidence bank)
+
+Every line on the site must be true today.
+
+- **Clients are never named.** They appear as "a UK glazing installer" and "a US home-improvement company". The glazing client is never presented as Aaron's employer.
+- **No unverified numbers.** No percentages, hour savings, field counts or job counts. Case studies state what was built and its status, nothing more.
+- **No certificates** Aaron doesn't hold, the word "expert" is never used, and "uses ChatGPT" is never a selling point.
+- **Status is stated plainly:** a small practice led by Aaron Suarez, one UK trades engagement running, and D'Workbench an alpha in a shadow pilot. ASMC has no signed client agreement yet, so the site never implies a client list or a team.
+- **No prices.** "Every project is scoped and quoted after a free call." The earlier proposal (£149 audit, £750 build, £349 a month managed) was not approved and doesn't appear anywhere.
+- **Testimonials** are the two owner quotes, anonymised (role and sector only), shown as plain quotes with no star ratings or Review markup.
+- **Home services** are newer ground, and the page says so: it explains how the methods apply rather than inventing a case study.
+
+### The D'Workbench honesty pass
+
+The old product page offered "founding partner" terms (a named discount for twelve months, paying from day one), said the product was hosted in London, and listed ChatGPT as a way to connect. All three are gone: there are no published terms or prices, the hosting claim couldn't be checked, and naming ChatGPT broke the evidence-bank rule. The page now says D'Workbench is an alpha in a shadow pilot, isn't for sale, and isn't what ASMC recommends to clients yet.
+
+### Wording that was checked and kept
+
+- "More than ten years in customer support, technical support and payments operations": from the evidence bank's work history (2013 to now).
+- Testimonial wording is verbatim from the résumés.
+- Case-study build lists come from `src/lib/career.ts` in the Library repo, which is held to the same rules.
+
+## Forms and booking
+
+The contact form, the discovery-call calendar and the health-check survey are GoHighLevel widgets from ASMC's sub-account. The "Set up ASMC in GoHighLevel" session creates them. When their widget URLs exist, paste them into `GHL` in `src/data/site.ts`. Until then, each spot shows a plain-email fallback rather than a fake form. There's no separate form backend.
+
+## Cross-links with The Working Library
+
+- This site links to Aaron's personal site in the footer, on About, from every service, industry and case study ("Go deeper in The Working Library"), and in the Organization's `sameAs`.
+- The Library's `/work/` section should link back to the agency site once the domain exists (a small change in the `library` repo: its services page and footer).
+- The Library's `/work/trades-home-improvement/` field guide isn't live yet, so this site links to the trades lab and the glazing note instead.
+
+## Still to do (Aaron)
+
+1. Choose and buy the domain; connect it in GoHighLevel. Then set `SITE_URL` (a repository variable of the same name) and rerun the export.
+2. Finish the GoHighLevel form, survey and calendar, and paste their widget URLs into `src/data/site.ts`.
+3. Review the privacy policy (`/privacy/`). It is written for how the site actually works, but it isn't legal advice.
+4. Build the site in GoHighLevel by following `docs/GHL-BUILD-GUIDE.md`.
+5. Redirect or turn off the old GitHub Pages site.
+6. Link the Library's Work with me section to the new domain.
+7. Ask both testimonial owners for written permission to use their names.

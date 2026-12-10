@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import FaqList from "../components/FaqList.astro";
+import { FAQ_GROUPS } from "../data/faq";
+import { faqPage } from "../lib/seo";
+
+const all = FAQ_GROUPS.flatMap((g) => g.items);
+---
+<Base path="/faq/" crumbs={[{ name: "FAQ", path: "/faq/" }]} schema={[faqPage(Astro.site, "/faq/", all)]}>
+<PageHero compact eyebrow="FAQ" title="Straight answers before you book." lede="Who does the work, what it costs, what we need from you, and what we won't promise. Service-specific questions are on each service page." />
+{FAQ_GROUPS.map((g, i) => (
+  <section class:list={["section", { tint: i % 2 === 1 }]}>
+    <div class="wrap">
+      <div class="section-head"><h2>{g.title}</h2></div>
+      <FaqList items={g.items} />
+    </div>
+  </section>
+))}
+<CtaBand title="Still have a question?" text="Ask it on a free call, or email us. Aaron replies personally." />
+</Base>

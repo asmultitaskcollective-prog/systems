@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { INSIGHTS, type Insight } from "../../data/insights";
+import { serviceBySlug } from "../../data/services";
+import { LIBRARY } from "../../data/site";
+import { article } from "../../lib/seo";
+
+export function getStaticPaths() {
+  return INSIGHTS.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+const { n } = Astro.props as { n: Insight };
+const path = `/insights/${n.slug}/`;
+const s = serviceBySlug(n.service);
+const date = new Date(`${n.published}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const schema = [article(Astro.site, path, n.title, n.description, n.published)];
+---
+<Base path={path} crumbs={[{ name: "Insights", path: "/insights/" }, { name: n.title, path }]} schema={schema} ogType="article">
+<article>
+  <header class="article-head">
+    <div class="wrap narrow">
+      <span class="eyebrow">Insight · {n.readMinutes} minute read</span>
+      <h1>{n.title}</h1>
+      <p class="byline">By <a href={LIBRARY.about}>Aaron Suarez</a>, ASMC · <time datetime={n.published}>{date}</time></p>
+      <p class="lede">{n.lede}</p>
+    </div>
+  </header>
+  <div class="section">
+    <div class="wrap narrow prose">
+      {n.sections.map((sec) => (
+        <>
+          <h2>{sec.h}</h2>
+          {sec.p.map((p) => <p>{p}</p>)}
+          {sec.list && <ul>{sec.list.map((li) => <li>{li}</li>)}</ul>}
+        </>
+      ))}
+      <aside class="further">
+        <h2 class="h3">Read more in The Working Library</h2>
+        <ul>{n.further.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        <p>Want this built for you? See <a href={`/services/${s.slug}/`}>{s.name}</a>.</p>
+      </aside>
+    </div>
+  </div>
+</article>
+<CtaBand />
+</Base>
