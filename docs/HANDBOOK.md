@@ -157,13 +157,28 @@ There is no other form backend.
 
 ## 3. How it is hosted and deployed
 
-**Live site.** The live site runs on GoHighLevel's site builder, in ASMC's own sub-account. Aaron chose this on ten December 2026, because GitHub Pages and Vercel Hobby both bar mainly commercial sites.
+**Live site.** https://asmc.pages.dev, on Cloudflare Pages, since eleven December 2026.
 
-**This repository** does not deploy anything. It is three things:
+| Setting | Value |
+|---|---|
+| Cloudflare account | ASMC's own (asmultitaskcollective@gmail.com), "Default account" |
+| Project | `asmc` (Workers & Pages → asmc) |
+| Repository | `asmultitaskcollective-prog/systems`, through the "Cloudflare Workers and Pages" GitHub app, which can see this repository only |
+| Production branch | `agency/full-site` for now. Change it to `main` after PR #5 is merged (project → Settings → Builds → Branch control). |
+| Build | Framework preset Astro, `npm run build`, output `dist` |
+| Environment variables | `NODE_VERSION=22`, `SITE_URL=https://asmc.pages.dev` |
+
+Every push to the production branch goes live within about a minute. Pushes to other branches get their own preview address (`<branch>.asmc.pages.dev`), which isn't the live site.
+
+The build has no `404/` route of its own: Cloudflare serves `404.html` for unknown paths with a real 404 status.
+
+**When the domain is bought:** add it under the project's Custom domains, change `SITE_URL` in the project's environment variables to the new address, and retry the latest deployment so canonical URLs, the sitemap and the structured data pick it up.
+
+**This repository** is three things:
 
 1. the record of what the site says
-2. a static prototype for review
-3. the generator of the GoHighLevel export
+2. the source Cloudflare builds the live site from
+3. the generator of the GoHighLevel export, kept in case the site ever moves into GoHighLevel
 
 **CI.** `.github/workflows/deploy.yml` ("Build and check") runs on every push to `main`, on every pull request, and when started by hand. It runs these steps:
 
@@ -174,7 +189,7 @@ There is no other form backend.
 
 It then uploads two artifacts: `asmc-site` (the prototype, `dist/`) and `asmc-ghl-export` (`ghl-export/`). The build takes `SITE_URL` from the repository variable of the same name, and falls back to the placeholder if it isn't set.
 
-**Going live.** Follow `docs/GHL-BUILD-GUIDE.md`:
+**If the site ever moves into GoHighLevel.** Follow `docs/GHL-BUILD-GUIDE.md`:
 
 - export
 - upload the media
@@ -185,7 +200,7 @@ It then uploads two artifacts: `asmc-site` (the prototype, `dist/`) and `asmc-gh
 - connect the domain
 - run the pre-launch checks
 
-**The old site.** `asmultitaskcollective-prog.github.io/systems/` still serves the old one-page site, which still says "pilot". It stays up until Aaron redirects it or turns Pages off. Merging PR #5 does not change it.
+**The old site.** `asmultitaskcollective-prog.github.io/systems/` still serves the old one-page site, which still says "pilot" and uses the old blue look. It stays up until Aaron redirects it to https://asmc.pages.dev or turns Pages off. Merging PR #5 does not change it.
 
 ## 4. How to run it
 
@@ -220,7 +235,7 @@ After any change, run:
 npm run build && npm run check:seo
 ```
 
-Then run `npm run ghl`, and paste the changed page's `body.html` into its Custom HTML element in GoHighLevel and its `head.html` into its head code.
+Then commit and push. Cloudflare rebuilds and publishes the production branch by itself.
 
 | To change | Edit |
 |---|---|
@@ -232,7 +247,7 @@ Then run `npm run ghl`, and paste the changed page's `body.html` into its Custom
 | Company facts or the status line | `src/data/site.ts` (`SITE`) |
 | Navigation | `NAV` in `src/data/site.ts` |
 | Form, calendar or survey | The `GHL` widget URLs in `src/data/site.ts` |
-| Domain | The `SITE_URL` repository variable, then rerun the export and update GoHighLevel's head code |
+| Domain | Cloudflare: add the custom domain, change `SITE_URL` in the project's environment variables, retry the latest deployment. Also set the `SITE_URL` repository variable so CI checks the same address. |
 | Named testimonials (with written permission only) | `src/data/testimonials.ts`. Never add star ratings. |
 
 The content rules in `docs/DECISIONS.md` apply to every edit:
@@ -248,13 +263,13 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | # | Who | What |
 |---|---|---|
-| 1 | Aaron | Review PR #5 and merge it when happy. Merging deploys nothing. |
-| 2 | Aaron | Choose and buy the domain, then set the `SITE_URL` repository variable. The options and prices are in `docs/DECISIONS.md`. |
+| 1 | Aaron | Review PR #5 and merge it when happy, then switch the Cloudflare production branch from `agency/full-site` to `main`. Until then, every push to `agency/full-site` goes live. |
+| 2 | Aaron | Choose and buy the domain, then connect it in Cloudflare and change `SITE_URL` (section 3). The options and prices are in `docs/DECISIONS.md`. |
 | 3 | Aaron, then the GoHighLevel set-up session | The contact form and calendar are wired in (eleven December 2026). Still open: approve and build a real health-check survey (the stand-in is the "ASMC Pilot Application" form; rename it, since ASMC is no longer a pilot); reword the Discovery call calendar's description, which says the call is "about a role or a scoped piece of CRM and operations work" (written for Aaron's personal site); if the contact form returns, reword its "Is this about hiring me or a project?" question; add the domain to GoHighLevel's allow-list once it's chosen; point the forms' thank-you at a page once the site lives in GoHighLevel; load the external tracking script (`tk_…`) only after cookie consent. |
-| 4 | Aaron | Build the live site in GoHighLevel (`docs/GHL-BUILD-GUIDE.md`). Check that page text is in the server-rendered HTML and that each page's canonical is set. |
+| 4 | Done | The site is live on Cloudflare Pages (eleven December 2026). A GoHighLevel rebuild is no longer planned. |
 | 5 | Aaron | Review the privacy policy (`/privacy/`). It is a plain draft, not legal advice. |
-| 6 | Aaron | Retire the old GitHub Pages site (redirect it or turn Pages off) as soon as the GoHighLevel site is live. It still says "pilot". |
-| 7 | Library repo | Link the Work with me section and footer to the new domain. Link `/work/trades-home-improvement/` from here once it is live (it returned 404 on ten December 2026). |
+| 6 | Aaron | Retire the old GitHub Pages site now (redirect it to https://asmc.pages.dev or turn Pages off). It still says "pilot". |
+| 7 | Library repo | Link the Work with me section and footer to https://asmc.pages.dev now, and to the domain once it's bought. Link `/work/trades-home-improvement/` from here once it is live (it returned 404 on ten December 2026). |
 | 8 | Aaron | Ask both testimonial owners for written permission to be named. |
 | 9 | Aaron | Do the SEO launch steps in `docs/SEO.md`: Search Console, Bing, honest profiles, monthly insights, measurement. |
 | 10 | Aaron | Say when D'Workbench or the AI operations work stops being a pilot, so their pages can be updated. Both still say pilot. |
@@ -263,6 +278,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | Live on Cloudflare Pages at https://asmc.pages.dev (project `asmc`, production branch `agency/full-site`). Replaces the plan to rebuild the site in GoHighLevel's builder. |
 | eleven December 2026 | ASMC branding from the Facebook Page: teal on slate, the AS logo and icons, the four-stop path, "AS Multi-Task Collective", restyled share images. |
 | eleven December 2026 | GoHighLevel contact form, calendar and stand-in health-check form wired in; lazy loading removed from the embeds. Contact page simplified to the calendar at full width, with email and the health check on one line; the sidebar and message form removed. |
 | ten December 2026 | PR #5: agency rebuild (commit `331c0de`); ASMC described as open to clients rather than a pilot (commit `867604d`); this handbook added. |

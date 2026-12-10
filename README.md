@@ -14,7 +14,7 @@ npm run ghl          # build, then write the GoHighLevel export to ghl-export/
 npm run icons        # redraw the ASMC logo and icons into public/
 ```
 
-Set `SITE_URL` to the real domain before running the export (the default is a placeholder). You need Node 22.12 or later.
+`SITE_URL` sets the canonical address. Cloudflare sets it to `https://asmc.pages.dev`; locally it falls back to a placeholder. You need Node 22.12 or later.
 
 ## Where things are
 
@@ -36,4 +36,4 @@ Start with **`docs/HANDBOOK.md`**. It covers what was built (PR #5), the structu
 - `docs/SEO.md`: what's built in, the tactics we don't use and why, and the launch to-do list.
 - `docs/GHL-BUILD-GUIDE.md`: how to build the live site in GoHighLevel from the export.
 
-CI (`.github/workflows/deploy.yml`) builds and checks every push and pull request and uploads the prototype and the GoHighLevel export as artifacts. Nothing deploys from this repository.
+**Live at https://asmc.pages.dev.** Cloudflare Pages (project `asmc`, in ASMC's Cloudflare account) builds and publishes the production branch on every push. CI (`.github/workflows/deploy.yml`) builds and checks every push and pull request.

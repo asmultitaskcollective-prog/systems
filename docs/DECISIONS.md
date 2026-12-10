@@ -6,7 +6,7 @@ Written ten December 2026, when the one-page studio site was rebuilt as a full a
 
 | Question | Decision | Why it matters |
 |---|---|---|
-| Hosting | **GoHighLevel's site builder**, in ASMC's own sub-account | Forms, calendar and CRM in one place, and allowed for commercial use. GitHub Pages and Vercel Hobby both bar mainly commercial sites, so the site no longer deploys from here. |
+| Hosting | **Cloudflare Pages** (eleven December 2026), project `asmc` in ASMC's own Cloudflare account, live at https://asmc.pages.dev | Free, allowed for commercial use, and it publishes this repository on every push, so the site went live the same day instead of being rebuilt page by page. The GoHighLevel form and calendar embed on it unchanged. Aaron first chose GoHighLevel's site builder (ten December 2026), then switched once he saw the site still wasn't live. GitHub Pages and Vercel Hobby both bar mainly commercial sites. |
 | Domain | **Decide later** | Canonical URLs, the sitemap, JSON-LD and llms.txt all come from one setting, `SITE_URL`. The default, `https://asmcsystems.com`, is a placeholder: it was available on ten December 2026 for $11.90 a year, but it isn't bought. |
 | Headline | **"Every enquiry answered. Every job followed through."** | Positions ASMC on the whole path from enquiry to paid job, including the part after "Won" that most GoHighLevel agencies skip. |
 | Status | **Open to clients**, no longer a pilot (ten December 2026) | The status line reads "a small practice led by Aaron Suarez, open to clients in the UK and the US". D'Workbench and the AI operations case are still described as pilots. |
@@ -18,10 +18,10 @@ Other options offered were Cloudflare (free, already wired into the repo), Verce
 ## What this repository is now
 
 1. **The source of truth** for every word, page, title, description and piece of structured data on the ASMC site (`src/data/`).
-2. **A static prototype** (`npm run build`), for reviewing the site before it's rebuilt in GoHighLevel. It is never the live site.
-3. **The GoHighLevel export** (`npm run ghl`): paste-ready blocks, scoped CSS, structured data and an SEO sheet for each page. See `docs/GHL-BUILD-GUIDE.md`.
+2. **The live site.** Cloudflare Pages builds it with `npm run build` and publishes `dist/` to https://asmc.pages.dev. See `docs/HANDBOOK.md`, section 3.
+3. **The GoHighLevel export** (`npm run ghl`): paste-ready blocks, scoped CSS, structured data and an SEO sheet for each page, kept in case the site ever moves into GoHighLevel. See `docs/GHL-BUILD-GUIDE.md`.
 
-The GitHub Pages and Cloudflare deploys were removed. `asmultitaskcollective-prog.github.io/systems/` keeps serving the old one-page site from its last deployment until Aaron replaces it with a redirect to the new domain or turns Pages off (Settings → Pages). Do one of those as soon as the GoHighLevel site is live, so the two don't compete in search.
+The GitHub Pages deploy was removed. `asmultitaskcollective-prog.github.io/systems/` keeps serving the old one-page site from its last deployment until Aaron replaces it with a redirect or turns Pages off (Settings → Pages). Now that the new site is live, do one of those soon, so the two don't compete in search.
 
 ## Sitemap
 
