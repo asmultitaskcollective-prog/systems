@@ -1,0 +1,31 @@
+name: Redirect the old GitHub Pages site
+# The live site is on Cloudflare Pages (https://asmc.pages.dev). This keeps
+# asmultitaskcollective-prog.github.io/systems/ serving only a redirect to it,
+# so the old one-page site no longer competes in search.
+on:
+  push:
+    branches: [main]
+    paths:
+      - old-site-redirect/**
+      - .github/workflows/old-site-redirect.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: old-site-redirect
+      - id: deployment
+        uses: actions/deploy-pages@v4
