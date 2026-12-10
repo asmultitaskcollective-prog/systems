@@ -1,4 +1,4 @@
-# AS Multi-task Collective (ASMC): agency website
+# AS Multi-Task Collective (ASMC): agency website
 
 The source for ASMC's website: CRM, GoHighLevel and automation for trade, home-improvement and home-service businesses. Built with [Astro](https://astro.build).
 
@@ -11,9 +11,10 @@ npm run build        # static prototype in dist/
 npm run check        # type check
 npm run check:seo    # after a build: titles, H1s, canonicals, JSON-LD, FAQ match, links, sitemap
 npm run ghl          # build, then write the GoHighLevel export to ghl-export/
+npm run icons        # redraw the ASMC logo and icons into public/
 ```
 
-Set `SITE_URL` to the real domain before running the export (the default is a placeholder).
+`SITE_URL` sets the canonical address. Cloudflare sets it to `https://asmc.pages.dev`; locally it falls back to a placeholder. You need Node 22.12 or later.
 
 ## Where things are
 
@@ -29,8 +30,10 @@ Set `SITE_URL` to the real domain before running the export (the default is a pl
 
 ## Docs
 
+Start with **`docs/HANDBOOK.md`**. It covers what was built (PR #5), the structure, how the site is hosted and deployed, how to run and update it, and every open follow-up.
+
 - `docs/DECISIONS.md`: what was decided, the content rules, and what's still to do.
 - `docs/SEO.md`: what's built in, the tactics we don't use and why, and the launch to-do list.
 - `docs/GHL-BUILD-GUIDE.md`: how to build the live site in GoHighLevel from the export.
 
-CI (`.github/workflows/deploy.yml`) builds and checks every push and pull request and uploads the prototype and the GoHighLevel export as artifacts. Nothing deploys from this repository.
+**Live at https://asmc.pages.dev.** Cloudflare Pages (project `asmc`, in ASMC's Cloudflare account) builds and publishes `main` on every push. The old GitHub Pages address only redirects there (`old-site-redirect/`). CI (`.github/workflows/deploy.yml`) builds and checks every push and pull request.

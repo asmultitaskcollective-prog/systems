@@ -99,7 +99,7 @@ For the home page, a service page and the contact page:
 - [ ] Share the home page link in a private LinkedIn or WhatsApp message and check the preview image.
 - [ ] Run PageSpeed Insights on mobile and note the scores in `docs/DECISIONS.md`.
 
-Then do the launch steps in `docs/SEO.md` (Search Console, Bing, profiles) and retire the old GitHub Pages site (`docs/DECISIONS.md`).
+Then do the launch steps in `docs/SEO.md` (Search Console, Bing, profiles) and point `old-site-redirect/` at the new address (`docs/HANDBOOK.md`, section 3).
 
 ## When the content changes
 

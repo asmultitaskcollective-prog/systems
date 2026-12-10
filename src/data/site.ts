@@ -3,9 +3,15 @@
 // no unverified figures, no certificates, never "expert", no prices until Aaron sets them.
 
 export const SITE = {
-  name: "AS Multi-task Collective",
+  name: "AS Multi-Task Collective",
+  /** The Facebook Page's name: Meta refuses a capital inside a word, so it reads "ASMultiTask". */
+  facebookName: "ASMultiTask Collective",
+  facebook: "https://www.facebook.com/profile.php?id=61578736109932",
+  /** The brand line, as on the Facebook Page. */
+  tagline: "CRM and automation systems that carry a lead from first enquiry to paid job, for service businesses.",
+  /** The brand's eyebrow line, as on the Facebook cover. */
+  disciplines: "CRM · Automation · Marketing and sales operations",
   short: "ASMC",
-  tagline: "CRM and automation for trade and home-service businesses",
   email: "asmultitaskcollective@gmail.com",
   founder: "Aaron Suarez",
   location: "Valencia City, Philippines",
@@ -15,7 +21,7 @@ export const SITE = {
   areaServed: ["United Kingdom", "United States"],
   pricing: "Every project is scoped and quoted after a free call.",
   status:
-    "ASMC is a small practice led by Aaron Suarez. One UK trades engagement is running now, and D'Workbench, our job-centred system for trades, is an alpha in a shadow pilot.",
+    "ASMC is a small practice led by Aaron Suarez, open to clients in the UK and the US. Our client work so far is with trade and home-improvement businesses, and D'Workbench, our job-centred system for trades, is an alpha in a shadow pilot.",
 };
 
 // Aaron's personal site, The Working Library. Its "Work with me" section is ASMC's
@@ -48,12 +54,16 @@ export const LIBRARY = {
 // in GoHighLevel (see docs/GHL-BUILD-GUIDE.md). Paste each widget URL here when it exists;
 // until then the page shows a plain-email fallback rather than a fake form.
 export const GHL = {
-  contactForm: "", // e.g. https://api.leadconnectorhq.com/widget/form/<form id>
-  contactFormHeight: 760,
-  bookingCalendar: "", // e.g. https://api.leadconnectorhq.com/widget/booking/<calendar id>
-  bookingCalendarHeight: 900,
-  healthCheck: "", // e.g. https://api.leadconnectorhq.com/widget/survey/<survey id>
-  healthCheckHeight: 1100,
+  // "Work with me - Enquiry" form; enquiry_type=Project pre-selects a project enquiry.
+  contactForm: "https://api.leadconnectorhq.com/widget/form/2tJYr6JwlXPGCkuDjx80?enquiry_type=Project",
+  contactFormHeight: 640,
+  // "Discovery call" calendar, 30 minutes.
+  bookingCalendar: "https://api.leadconnectorhq.com/widget/booking/z1slL5R3ttErCpY6rcBN",
+  bookingCalendarHeight: 720,
+  // Stand-in until a health-check survey is built: the form GoHighLevel names "ASMC Pilot
+  // Application" (visitors never see that name). Swap in the survey URL when it exists.
+  healthCheck: "https://api.leadconnectorhq.com/widget/form/kuM1iuvVYNGwc98RGnkJ",
+  healthCheckHeight: 900,
   embedScript: "https://link.msgsndr.com/js/form_embed.js",
 };
 

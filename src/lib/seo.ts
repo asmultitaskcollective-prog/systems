@@ -13,9 +13,9 @@ export function baseGraph(site: URL | undefined) {
       "@type": ["Organization", "ProfessionalService"],
       "@id": `${origin}#organization`,
       name: SITE.name,
-      alternateName: SITE.short,
+      alternateName: [SITE.short, SITE.facebookName],
       url: origin,
-      logo: abs("/apple-touch-icon.png", site),
+      logo: abs("/logo-512.png", site),
       image: abs("/og/home.png", site),
       email: SITE.email,
       description:
@@ -35,7 +35,7 @@ export function baseGraph(site: URL | undefined) {
         "Standard operating procedures",
         "Trade and home-improvement operations",
       ],
-      sameAs: [LIBRARY.work],
+      sameAs: [LIBRARY.work, SITE.facebook],
     },
     {
       "@type": "Person",

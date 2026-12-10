@@ -60,7 +60,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0A1120">
+<meta name="theme-color" content="#0B1220">
 {gsc && <meta name="google-site-verification" content={gsc}>}
 {bing && <meta name="msvalidate.01" content={bing}>}
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />
@@ -69,9 +69,9 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="AS Multi-task Collective, home">
+    <a class="brand" href="/" aria-label="AS Multi-Task Collective, home">
       <img src="/favicon.svg" alt="" width="32" height="32">
-      <span><strong>AS Multi-task Collective</strong><small>CRM · GoHighLevel · automation</small></span>
+      <span><strong>AS Multi-Task Collective</strong><small>{SITE.disciplines}</small></span>
     </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
@@ -117,10 +117,11 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32" loading="lazy"><span><strong>AS Multi-task Collective</strong><small>ASMC</small></span></a>
-      <p>CRM, GoHighLevel and automation for trade, home-improvement and home-service businesses. A small practice led by <a href={LIBRARY.about}>Aaron Suarez</a>.</p>
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32" loading="lazy"><span><strong>AS Multi-Task Collective</strong><small>ASMC</small></span></a>
+      <p>{SITE.tagline} A small practice led by <a href={LIBRARY.about}>Aaron Suarez</a>.</p>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p>{SITE.location} · {SITE.hours}</p>
+      <p><a href={SITE.facebook} rel="me">ASMC on Facebook</a></p>
     </div>
     <div>
       <h2>Services</h2>
@@ -154,7 +155,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
     </div>
   </div>
   <div class="wrap footer-base">
-    <p>© {new Date().getFullYear()} AS Multi-task Collective (ASMC). Every project is scoped and quoted after a free call.</p>
+    <p>© {new Date().getFullYear()} AS Multi-Task Collective (ASMC). Every project is scoped and quoted after a free call.</p>
     <p><a href="/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </div>
 </footer>

@@ -8,7 +8,7 @@ import { SERVICES } from "../data/services";
 import { INDUSTRIES } from "../data/industries";
 import { CASES } from "../data/cases";
 import { HOME_FAQ } from "../data/faq";
-import { LIBRARY } from "../data/site";
+import { LIBRARY, SITE } from "../data/site";
 import { faqPage, itemList } from "../lib/seo";
 
 const flow = [
@@ -25,12 +25,13 @@ const schema = [
 ---
 <Base path="/" schema={schema}>
 <PageHero
-  eyebrow="CRM · GoHighLevel · automation for trade businesses"
+  eyebrow={SITE.disciplines}
   title="Every enquiry answered."
   accent="Every job followed through."
   lede="ASMC builds the CRM, GoHighLevel and automation systems that carry a lead from first enquiry to paid job, for trade, home-improvement and home-service businesses. That includes the part most agencies skip: everything after “Won”."
   primary={{ label: "Book a free call", href: "/contact/" }}
   secondary={{ label: "Get the free health check", href: "/health-check/" }}
+  journey={["Enquiry", "Follow-up", "Booked", "Paid"]}
 >
   <figure class="panel" aria-label="Example: a CRM's exceptions list on a weekday morning">
     <div class="panel-top"><span>Pipeline · <b>needs attention today</b></span><span>example</span></div>
