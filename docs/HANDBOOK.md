@@ -278,6 +278,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | PR #7 fixed the redirect workflow (upload and deploy in separate jobs); the old address redirects since then. |
 | eleven December 2026 | PR #6 brought `main` up to the live site; the old GitHub Pages site now redirects to asmc.pages.dev; Cloudflare's production branch switched to `main`. |
 | eleven December 2026 | Live on Cloudflare Pages at https://asmc.pages.dev (project `asmc`, production branch `agency/full-site`). Replaces the plan to rebuild the site in GoHighLevel's builder. |
 | eleven December 2026 | ASMC branding from the Facebook Page: teal on slate, the AS logo and icons, the four-stop path, "AS Multi-Task Collective", restyled share images. |
