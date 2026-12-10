@@ -13,7 +13,7 @@ npm run check:seo    # after a build: titles, H1s, canonicals, JSON-LD, FAQ matc
 npm run ghl          # build, then write the GoHighLevel export to ghl-export/
 ```
 
-Set `SITE_URL` to the real domain before running the export (the default is a placeholder).
+Set `SITE_URL` to the real domain before running the export (the default is a placeholder). You need Node 22.12 or later.
 
 ## Where things are
 
@@ -28,6 +28,8 @@ Set `SITE_URL` to the real domain before running the export (the default is a pl
 | GoHighLevel export | `scripts/ghl-export.mjs` |
 
 ## Docs
+
+Start with **`docs/HANDBOOK.md`**. It covers what was built (PR #5), the structure, how the site is hosted and deployed, how to run and update it, and every open follow-up.
 
 - `docs/DECISIONS.md`: what was decided, the content rules, and what's still to do.
 - `docs/SEO.md`: what's built in, the tactics we don't use and why, and the launch to-do list.

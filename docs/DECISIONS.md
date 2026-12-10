@@ -9,6 +9,7 @@ Written ten December 2026, when the one-page studio site was rebuilt as a full a
 | Hosting | **GoHighLevel's site builder**, in ASMC's own sub-account | Forms, calendar and CRM in one place, and allowed for commercial use. GitHub Pages and Vercel Hobby both bar mainly commercial sites, so the site no longer deploys from here. |
 | Domain | **Decide later** | Canonical URLs, the sitemap, JSON-LD and llms.txt all come from one setting, `SITE_URL`. The default, `https://asmcsystems.com`, is a placeholder: it was available on ten December 2026 for $11.90 a year, but it isn't bought. |
 | Headline | **"Every enquiry answered. Every job followed through."** | Positions ASMC on the whole path from enquiry to paid job, including the part after "Won" that most GoHighLevel agencies skip. |
+| Status | **Open to clients**, no longer a pilot (ten December 2026) | The status line reads "a small practice led by Aaron Suarez, open to clients in the UK and the US". D'Workbench and the AI operations case are still described as pilots. |
 | Extras | Free health check, the D'Workbench page, an Insights hub, and plain "small practice" wording | See below. |
 
 Other options offered were Cloudflare (free, already wired into the repo), Vercel Pro ($20 a month per member) and Netlify. The domains checked were `asmcsystems.com`, `asmultitaskcollective.com`, `asmultitask.com`, `asmcops.com` (all $11.90), `asmc.agency` ($5.99, then $27) and `asmc.co` ($123.20). `asmcollective.com`, `asmc.io` and `asmc.co.uk` were taken.
@@ -68,12 +69,6 @@ The contact form, the discovery-call calendar and the health-check survey are Go
 - The Library's `/work/` section should link back to the agency site once the domain exists (a small change in the `library` repo: its services page and footer).
 - The Library's `/work/trades-home-improvement/` field guide isn't live yet, so this site links to the trades lab and the glazing note instead.
 
-## Still to do (Aaron)
+## Still to do
 
-1. Choose and buy the domain; connect it in GoHighLevel. Then set `SITE_URL` (a repository variable of the same name) and rerun the export.
-2. Finish the GoHighLevel form, survey and calendar, and paste their widget URLs into `src/data/site.ts`.
-3. Review the privacy policy (`/privacy/`). It is written for how the site actually works, but it isn't legal advice.
-4. Build the site in GoHighLevel by following `docs/GHL-BUILD-GUIDE.md`.
-5. Redirect or turn off the old GitHub Pages site.
-6. Link the Library's Work with me section to the new domain.
-7. Ask both testimonial owners for written permission to use their names.
+The full list of open follow-ups, with who owns each one, is in `docs/HANDBOOK.md`, section 6. The first steps are to choose the domain, finish the GoHighLevel form, calendar and survey, and build the site in GoHighLevel.
