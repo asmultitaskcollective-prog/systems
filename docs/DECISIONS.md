@@ -43,7 +43,7 @@ Every line on the site must be true today.
 - **Clients are never named.** They appear as "a UK glazing installer" and "a US home-improvement company". The glazing client is never presented as Aaron's employer.
 - **No unverified numbers.** No percentages, hour savings, field counts or job counts. Case studies state what was built and its status, nothing more.
 - **No certificates** Aaron doesn't hold, the word "expert" is never used, and "uses ChatGPT" is never a selling point.
-- **Status is stated plainly:** a small practice led by Aaron Suarez, one UK trades engagement running, and D'Workbench an alpha in a shadow pilot. ASMC has no signed client agreement yet, so the site never implies a client list or a team.
+- **Status is stated plainly:** a small practice led by Aaron Suarez, open to clients (no longer a pilot, per Aaron on ten December 2026), with client work so far in trades and home improvement, and D'Workbench an alpha in a shadow pilot. The site never implies a long client list or a team.
 - **No prices.** "Every project is scoped and quoted after a free call." The earlier proposal (£149 audit, £750 build, £349 a month managed) was not approved and doesn't appear anywhere.
 - **Testimonials** are the two owner quotes, anonymised (role and sector only), shown as plain quotes with no star ratings or Review markup.
 - **Home services** are newer ground, and the page says so: it explains how the methods apply rather than inventing a case study.

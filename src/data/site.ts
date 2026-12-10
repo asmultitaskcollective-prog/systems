@@ -15,7 +15,7 @@ export const SITE = {
   areaServed: ["United Kingdom", "United States"],
   pricing: "Every project is scoped and quoted after a free call.",
   status:
-    "ASMC is a small practice led by Aaron Suarez. One UK trades engagement is running now, and D'Workbench, our job-centred system for trades, is an alpha in a shadow pilot.",
+    "ASMC is a small practice led by Aaron Suarez, open to clients in the UK and the US. Our client work so far is with trade and home-improvement businesses, and D'Workbench, our job-centred system for trades, is an alpha in a shadow pilot.",
 };
 
 // Aaron's personal site, The Working Library. Its "Work with me" section is ASMC's
