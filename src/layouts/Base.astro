@@ -1,29 +1,38 @@
 ---
 import "../styles/global.css";
+import { SITE, NAV, LIBRARY } from "../data/site";
+import { pageMeta, ogKey } from "../data/pages";
+import { SERVICES } from "../data/services";
+import { INDUSTRIES } from "../data/industries";
+import { baseGraph, webPage } from "../lib/seo";
 
 interface Props {
-  title: string;
-  description: string;
+  /** Registry path, e.g. "/services/gohighlevel/". Title and description come from src/data/pages.ts. */
+  path: string;
+  crumbs?: { name: string; path: string }[];
+  schema?: object[];
   robots?: string;
-  /** The header's button: the pilot by default; a product page points at its own next step. */
-  cta?: { label: string; href: string };
+  ogType?: "website" | "article";
 }
 
-const { title, description, robots, cta } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const organization = {
+const { path, crumbs = [], schema = [], robots, ogType = "website" } = Astro.props;
+const notFound = path === "/404/";
+const meta = notFound
+  ? { title: "Page not found", description: "That page doesn't exist. Try the services, case studies or contact page." }
+  : pageMeta(path);
+const suffix = " | ASMC";
+const title = meta.title.length + suffix.length <= 66 ? meta.title + suffix : meta.title;
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(`/og/${notFound ? "home" : ogKey(path)}.png`, Astro.site).href;
+const allCrumbs = path === "/" || notFound ? [] : [{ name: "Home", path: "/" }, ...crumbs];
+const graph = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "AS Multi-task Collective",
-  alternateName: "ASMC",
-  url: new URL(base, Astro.site).href,
-  logo: new URL(`${base}apple-touch-icon.png`, Astro.site).href,
-  email: "asmultitaskcollective@gmail.com",
-  description,
-  founder: { "@type": "Person", name: "Aaron Suarez", url: "https://dlibrary-omega.vercel.app/about/" },
-  knowsAbout: ["Managed operations", "Trade business administration", "CRM", "Workflow automation", "Job scheduling"],
+  "@graph": [...baseGraph(Astro.site), ...(notFound ? [] : webPage(Astro.site, path, meta.title, meta.description, allCrumbs)), ...schema],
 };
+const current = Astro.url.pathname;
+const isCurrent = (href: string) => (href === "/" ? current === "/" : current.startsWith(href));
+const gsc = import.meta.env.GOOGLE_SITE_VERIFICATION;
+const bing = import.meta.env.BING_SITE_VERIFICATION;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -31,51 +40,122 @@ const organization = {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content={description}>
+<meta name="description" content={meta.description}>
 {robots && <meta name="robots" content={robots}>}
-<link rel="canonical" href={canonical}>
-<meta property="og:type" content="website">
-<meta property="og:title" content={title}>
-<meta property="og:description" content={description}>
+{!notFound && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:title" content={meta.title}>
+<meta property="og:description" content={meta.description}>
 <meta property="og:url" content={canonical}>
-<meta property="og:site_name" content="AS Multi-task Collective">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
-<link rel="icon" href={`${base}favicon.png`} type="image/png">
-<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`${meta.title}: ${SITE.name}`}>
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={meta.title}>
+<meta name="twitter:description" content={meta.description}>
+<meta name="twitter:image" content={ogImage}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0A1120">
-<script type="application/ld+json" set:html={JSON.stringify(organization)} />
+{gsc && <meta name="google-site-verification" content={gsc}>}
+{bing && <meta name="msvalidate.01" content={bing}>}
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
 </head>
 <body>
-<a class="sr-only" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href={base}>
-      <img src={`${base}favicon.svg`} alt="" width="32" height="32">
-      <div><strong>AS Multi-task Collective</strong><span>managed operations for trades</span></div>
+    <a class="brand" href="/" aria-label="AS Multi-task Collective, home">
+      <img src="/favicon.svg" alt="" width="32" height="32">
+      <span><strong>AS Multi-task Collective</strong><small>CRM · GoHighLevel · automation</small></span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href={`${base}dworkbench/`}>D'Workbench</a>
-      <a href={`${base}#offer`}>What you get</a>
-      <a href={`${base}#how`}>How it works</a>
-      <a href={`${base}#faq`}>FAQ</a>
-      <a class="btn btn-primary" href={cta?.href ?? `${base}#apply`}>{cta?.label ?? "Apply for the pilot"}</a>
+      <ul>
+        {NAV.map((item) => (
+          <li class={item.children ? "has-menu" : undefined}>
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+            {item.children && (
+              <ul class="menu">
+                {item.children.map((c) => <li><a href={c.href} aria-current={current === c.href ? "page" : undefined}>{c.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn-primary nav-cta" href="/contact/">Book a free call</a>
     </nav>
+    <details class="mnav">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mnav-panel">
+        {NAV.map((item) => (
+          <div>
+            <a class="mnav-top" href={item.href}>{item.label}</a>
+            {item.children?.map((c) => <a href={c.href}>{c.label}</a>)}
+          </div>
+        ))}
+        <a class="btn btn-primary" href="/contact/">Book a free call</a>
+      </div>
+    </details>
   </div>
 </header>
+{allCrumbs.length > 1 && (
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol class="wrap">
+      {allCrumbs.map((c, i) => (
+        <li>{i < allCrumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+      ))}
+    </ol>
+  </nav>
+)}
 <main id="main">
 <slot />
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div>
-      <p><a href={base}>AS Multi-task Collective</a> · software-enabled managed operations</p>
-      <p>Founded by <a href="https://dlibrary-omega.vercel.app/about/">Aaron Suarez</a>. Working notes in <a href="https://dlibrary-omega.vercel.app/">The Working Library</a>.</p>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32" loading="lazy"><span><strong>AS Multi-task Collective</strong><small>ASMC</small></span></a>
+      <p>CRM, GoHighLevel and automation for trade, home-improvement and home-service businesses. A small practice led by <a href={LIBRARY.about}>Aaron Suarez</a>.</p>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p>{SITE.location} · {SITE.hours}</p>
     </div>
     <div>
-      <p><a href="mailto:asmultitaskcollective@gmail.com">asmultitaskcollective@gmail.com</a></p>
-      <p>© {new Date().getFullYear()} AS Multi-task Collective</p>
+      <h2>Services</h2>
+      <ul>{SERVICES.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
     </div>
+    <div>
+      <h2>Industries</h2>
+      <ul>{INDUSTRIES.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/case-studies/">Case studies</a></li>
+        <li><a href="/process/">Process</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/dworkbench/">D'Workbench</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="/contact/">Book a free call</a></li>
+        <li><a href="/health-check/">Free systems health check</a></li>
+        <li><a href="/insights/">Insights</a></li>
+      </ul>
+      <h2>The Working Library</h2>
+      <ul>
+        <li><a href={LIBRARY.work}>Work with Aaron</a></li>
+        <li><a href={LIBRARY.ghl101}>GHL 101 manual</a></li>
+        <li><a href={LIBRARY.notes}>Field notes</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {new Date().getFullYear()} AS Multi-task Collective (ASMC). Every project is scoped and quoted after a free call.</p>
+    <p><a href="/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </div>
 </footer>
 </body>

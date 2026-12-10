@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { INSIGHTS } from "../../data/insights";
+import { LIBRARY } from "../../data/site";
+import { itemList } from "../../lib/seo";
+
+const schema = [itemList(Astro.site, "/insights/", INSIGHTS.map((n) => ({ name: n.title, path: `/insights/${n.slug}/` })))];
+---
+<Base path="/insights/" crumbs={[{ name: "Insights", path: "/insights/" }]} schema={schema}>
+<PageHero
+  compact
+  eyebrow="Insights"
+  title="Practical guides from the work."
+  lede="Short answers to the questions clients ask us most. For the long versions, Aaron's notes and manuals are free to read in The Working Library."
+/>
+<section class="section">
+  <div class="wrap insight-list">
+    {INSIGHTS.map((n) => (
+      <a class="insight" href={`/insights/${n.slug}/`}>
+        <h2 class="h3">{n.title}</h2>
+        <p>{n.description}</p>
+        <span class="meta">{n.readMinutes} minute read</span>
+      </a>
+    ))}
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap section-head">
+    <span class="eyebrow">The Working Library</span>
+    <h2>Want the long version?</h2>
+    <p>Aaron publishes his field notes, manuals and lab demos openly, including GHL 101, a button-to-button GoHighLevel manual. <a href={LIBRARY.home}>Browse The Working Library</a> or start with <a href={LIBRARY.work}>Work with Aaron</a>.</p>
+  </div>
+</section>
+<CtaBand />
+</Base>

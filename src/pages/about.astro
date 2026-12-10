@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { SITE, LIBRARY } from "../data/site";
+
+const timeline = [
+  { years: "2024 to now", what: "Founder, AS Multi-task Collective", detail: "CRM, automation and operations projects for service businesses, including a UK glazing installer: CRM migration and operations support in 2024 and 2025, and re-engaged since May 2026." },
+  { years: "2025 to 2026", what: "Payments operations specialist", detail: "Merchant onboarding, account administration across processors, and the internal knowledge base for troubleshooting and escalation." },
+  { years: "2025", what: "CRM and automation, GoHighLevel", detail: "Workflows, estimator forms, reporting and a CRM blueprint for a US home-improvement company." },
+  { years: "2019 to 2024", what: "Payments support specialist and trainer", detail: "Merchant point-of-sale and payments support, training, and helping set up a risk department." },
+  { years: "2013 to 2019", what: "Technical support and dispute resolution", detail: "Phone technical support, payment-terminal and merchant support, disputes and chargebacks." },
+];
+---
+<Base path="/about/" crumbs={[{ name: "About", path: "/about/" }]}>
+<PageHero
+  compact
+  eyebrow="About ASMC"
+  title="A small practice that does the work itself."
+  lede="AS Multi-task Collective (ASMC) builds CRM, GoHighLevel and automation systems for trade and home-service businesses. It is led by Aaron Suarez, working remotely from Valencia City in the Philippines with UK and US clients."
+  primary={{ label: "Book a free call", href: "/contact/" }}
+/>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Why ASMC exists</h2>
+      <p>Most small businesses don't lack software. They lack someone who decides how the software should follow the business: who owns each lead, what each stage means, what happens after the sale, and what the report should say at the end of the day.</p>
+      <p>ASMC started by repairing exactly that inside other people's systems: CRMs, automations and handoffs that had drifted until nobody trusted them. The same failures kept appearing, so they became the methods we use on every project.</p>
+      <h2>What's true today</h2>
+      <p>{SITE.status} We'd rather tell you that plainly than look bigger than we are.</p>
+      <h2>The Working Library</h2>
+      <p>Aaron writes up what he builds and learns, and publishes it openly in <a href={LIBRARY.home}>The Working Library</a>: field notes, manuals such as <a href={LIBRARY.ghl101}>GHL 101</a>, and lab demos on synthetic data. If you'd like to know how we think before you book a call, start there, or see <a href={LIBRARY.work}>Work with Aaron</a> on his personal site.</p>
+    </div>
+    <aside class="side">
+      <div class="side-box">
+        <h2 class="h3">Aaron Suarez</h2>
+        <p>Founder. CRM, GoHighLevel and automation.</p>
+        <dl class="facts-list">
+          <div><dt>Based in</dt><dd>{SITE.location} ({SITE.timezone})</dd></div>
+          <div><dt>Works</dt><dd>{SITE.hours}</dd></div>
+          <div><dt>Clients</dt><dd>UK and US</dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        </dl>
+        <p><a href={LIBRARY.about}>Aaron's full profile</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Background</span><h2>More than ten years of support and operations first.</h2><p>Customer support, technical support and payments operations taught the habits ASMC runs on: write every process down, own every case to the end, and escalate before something breaks.</p></div>
+    <ol class="cv">
+      {timeline.map((t) => <li><span>{t.years}</span><div><h3>{t.what}</h3><p>{t.detail}</p></div></li>)}
+    </ol>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">How we work</span><h2>Principles.</h2></div>
+    <div class="inc-grid">
+      <div class="inc"><h3>One owner, one next step</h3><p>Every lead and job has a named owner and a dated next step. Everything else follows from that.</p></div>
+      <div class="inc"><h3>Rules before automation</h3><p>We write the process down and agree it before we automate any of it.</p></div>
+      <div class="inc"><h3>Honest about limits</h3><p>No guaranteed leads, no invented numbers, and we say when something isn't our strength.</p></div>
+      <div class="inc"><h3>People approve AI</h3><p>AI drafts and checks. A person approves anything that is sent or changed.</p></div>
+      <div class="inc"><h3>You own it</h3><p>We work in your accounts and leave documentation, so you're never dependent on us.</p></div>
+    </div>
+    <div style="margin-top:3rem"><Testimonials /></div>
+  </div>
+</section>
+<CtaBand />
+</Base>

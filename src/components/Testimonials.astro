@@ -1,0 +1,13 @@
+---
+// Plain quotes only. No star ratings or Review markup (see docs/SEO.md).
+import { TESTIMONIALS } from "../data/testimonials";
+---
+<div class="quotes">
+  {TESTIMONIALS.map((t) => (
+    <figure class="quote">
+      <blockquote><p>{t.quote}</p></blockquote>
+      <figcaption><b>{t.who}</b><span>{t.context}</span></figcaption>
+    </figure>
+  ))}
+</div>
+<p class="fine">Shared by the owners and published without their names until they give written permission.</p>

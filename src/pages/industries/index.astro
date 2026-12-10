@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { INDUSTRIES } from "../../data/industries";
+import { itemList } from "../../lib/seo";
+
+const schema = [itemList(Astro.site, "/industries/", INDUSTRIES.map((i) => ({ name: i.name, path: `/industries/${i.slug}/` })))];
+---
+<Base path="/industries/" crumbs={[{ name: "Industries", path: "/industries/" }]} schema={schema}>
+<PageHero
+  compact
+  eyebrow="Industries"
+  title="Built for businesses that run on jobs."
+  lede="A lead becomes a job, and a job passes through many hands before it's paid. That's where our experience is, and where most CRM setups go quiet."
+  primary={{ label: "Book a free call", href: "/contact/" }}
+/>
+<section class="section">
+  <div class="wrap ind-detail">
+    {INDUSTRIES.map((ind) => (
+      <article class="ind-row">
+        <div>
+          <h2><a href={`/industries/${ind.slug}/`}>{ind.name}</a></h2>
+          <p>{ind.lede[0]}</p>
+          <p class="tags">{ind.trades.map((t) => <span>{t}</span>)}</p>
+          <a class="btn btn-outline" href={`/industries/${ind.slug}/`}>{ind.name}: how we help <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="check">{ind.builds.slice(0, 4).map((b) => <li>{b}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>
+<section class="section tint">
+  <div class="wrap section-head">
+    <span class="eyebrow">Something else?</span>
+    <h2>Your business isn't listed?</h2>
+    <p>If your work runs from enquiry to booked visit to invoice, the same methods probably apply. Book a call and tell us what's different; we'll say honestly whether we're a fit.</p>
+  </div>
+</section>
+<CtaBand />
+</Base>

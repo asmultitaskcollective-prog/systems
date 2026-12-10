@@ -1,13 +1,19 @@
 ---
 import Base from "../layouts/Base.astro";
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
-<Base title="Page not found — AS Multi-task Collective" description="This page doesn't exist." robots="noindex">
-  <section class="section">
-    <div class="wrap section-head">
+<Base path="/404/" robots="noindex">
+<section class="hero hero-compact hero-solo">
+  <div class="wrap">
+    <div class="hero-copy">
       <span class="eyebrow">404</span>
-      <h2>That page doesn't exist.</h2>
-      <p>Everything lives on the <a href={base}>home page</a>.</p>
+      <h1>That page doesn't exist.</h1>
+      <p class="hero-lede">It may have moved when the site was rebuilt. These are good places to start:</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">Home</a>
+        <a class="btn btn-ghost" href="/services/">Services</a>
+        <a class="btn btn-ghost" href="/contact/">Contact</a>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 </Base>

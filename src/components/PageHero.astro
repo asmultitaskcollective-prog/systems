@@ -1,0 +1,31 @@
+---
+// The dark band at the top of every page. The page's one H1 lives here.
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** Optional second part of the headline, set in the accent colour. */
+  accent?: string;
+  lede?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  compact?: boolean;
+}
+const { eyebrow, title, accent, lede, primary, secondary, compact = false } = Astro.props;
+const hasPicture = Astro.slots.has("default");
+---
+<section class:list={["hero", { "hero-compact": compact, "hero-solo": !hasPicture }]}>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{title}{accent && <> <em>{accent}</em></>}</h1>
+      {lede && <p class="hero-lede">{lede}</p>}
+      {(primary || secondary) && (
+        <div class="hero-actions">
+          {primary && <a class="btn btn-primary" href={primary.href}>{primary.label}</a>}
+          {secondary && <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>}
+        </div>
+      )}
+    </div>
+    {hasPicture && <div class="hero-picture"><slot /></div>}
+  </div>
+</section>
