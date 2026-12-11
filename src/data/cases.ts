@@ -1,7 +1,9 @@
 import { LIBRARY } from "./site";
 import type { Link } from "./services";
 
-// Case studies. Clients are never named. No customer names, prices or figures.
+// Case studies. Clients are never named, and nothing here should let a past client
+// recognise their own set-up: no dates, no names of the client's own systems, no customer
+// names, prices or figures. The order sets the home page's three proof cards.
 export interface CaseStudy {
   slug: string;
   client: string;
@@ -24,78 +26,37 @@ export interface CaseStudy {
 
 export const CASES: CaseStudy[] = [
   {
-    slug: "uk-glazing-installer",
-    client: "A UK glazing installer",
-    kicker: "Trades · UK · ongoing since May 2026",
-    title: "One owner and one dated next step for every job",
-    seoTitle: "Case Study: CRM and Operations for a UK Glazing Installer",
-    description:
-      "How ASMC rebuilt a UK window and door installer's CRM pipeline with SOP chains, end-of-day reports and supplier tracking: one owner per job, always.",
-    summary:
-      "A CRM pipeline rebuild for a window and door installer, with SOP chains, daily end-of-day reporting and supplier order tracking.",
-    challenge: [
-      "Jobs move from enquiry to survey, quotation, supplier order, installation and payment, with several people handling each one.",
-      "The business had already moved CRM once, from Tradify to Business Pilot, with ASMC's support in 2024 and 2025. In May 2026 it asked ASMC back to modernise its operations infrastructure.",
-      "The aim was simple to say and hard to keep: every live job always shows who owns it and what happens next, by when.",
-    ],
-    built: [
-      "A rebuilt pipeline where every job has exactly one owner and one dated next step.",
-      "SOP chains that connect each stage to the next, so a handoff is a documented step rather than a memory.",
-      "A daily end-of-day report covering what moved, what is waiting and what is overdue.",
-      "Supplier purchase-order and invoice tracking tied back to the job it belongs to.",
-    ],
-    how: [
-      "Wrote the ownership and stage rules down, then rebuilt the pipeline around them.",
-      "Connected each stage to the next with an SOP, so handoffs are written steps.",
-      "Made overdue work visible every day in the end-of-day report.",
-    ],
-    tools: ["Business Pilot", "CRM pipeline design", "SOPs", "Google Workspace", "Reporting"],
-    role: "Embedded with the office team, working remotely, to run and modernise its operations infrastructure.",
-    status: "Ongoing engagement.",
-    outcome: [
-      "Every live job carries one owner and one dated next step.",
-      "Overdue work appears in the daily end-of-day report.",
-      "We don't publish customer names, prices or figures from this engagement.",
-    ],
-    services: ["crm-implementation", "operations-systems"],
-    industry: "trades-home-improvement",
-    further: [
-      { href: LIBRARY.note("bespoke-glazing-workflow"), label: "Note: the glazing workflow, enquiry to aftercare" },
-      { href: LIBRARY.note("admin-reliable-operations"), label: "Note: the ownership method behind it" },
-    ],
-  },
-  {
     slug: "us-home-improvement",
     client: "A US home-improvement company",
-    kicker: "GoHighLevel · US · 2025",
-    title: "GoHighLevel workflows for a sunroom and home-improvement business",
+    kicker: "Home improvement · US",
+    title: "Field visits that reach the CRM, and an account that stays tidy",
     seoTitle: "Case Study: GoHighLevel for a US Home-Improvement Company",
     description:
-      "GoHighLevel work for a US sunroom and home-improvement company: SMS-linked estimator forms, follow-up and escalation, reporting dashboards and a written CRM blueprint.",
+      "CRM and automation work for a US home-improvement company: phone-friendly estimator forms, follow-up and escalation, reporting and a written CRM blueprint.",
     summary:
-      "CRM and automation work inside GoHighLevel: field forms, follow-up and escalation, reporting, and a written CRM blueprint.",
+      "CRM and automation work: phone-friendly field forms, follow-up and escalation, reporting, and a written blueprint for the account.",
     challenge: [
-      "The company ran sales and estimating through GoHighLevel, but the CRM didn't reflect what happened in the field.",
-      "Estimators worked without GoHighLevel logins, so visit details reached the office late or not at all.",
-      "Nobody owned how the account was built, so naming, permissions and campaigns had drifted.",
+      "Sales and estimating ran through the CRM, but it didn't always reflect what happened on site visits.",
+      "Visit details could reach the office late, which slowed quotes and follow-up.",
+      "As the account grew, naming, permissions and campaigns needed a shared set of rules.",
     ],
     built: [
-      "SMS-linked estimator web forms, so field estimators without logins could submit visit details, with fallback follow-ups and escalation when a form wasn't sent.",
-      "Reporting dashboards, escalation paths and weekly reporting packs.",
-      "A CRM blueprint covering naming conventions, permissions, calendars and campaign logic.",
-      "Training for junior staff to work inside the CRM.",
+      "Simple estimator forms that work from a phone, with a gentle reminder and escalation if a form isn't sent.",
+      "Reporting dashboards and a short weekly summary for the owner.",
+      "A CRM blueprint covering naming, permissions, calendars and campaign logic.",
+      "Training so newer team members could work confidently inside the CRM.",
     ],
     how: [
       "Worked directly with the owner on how estimating and follow-up should run.",
-      "Gave estimators a form they could use without a CRM login, with escalation if it wasn't sent.",
+      "Made the field step as easy as possible, so it actually gets done.",
       "Wrote the blueprint so the account stays consistent after handover.",
     ],
-    tools: ["GoHighLevel workflows", "Forms and SMS", "Calendars", "Dashboards"],
-    role: "Remote CRM and automation specialist, working directly with the owner.",
-    status: "Completed engagement, 2025.",
+    tools: ["GoHighLevel", "Forms and SMS", "Calendars", "Dashboards"],
+    role: "Remote CRM and automation support, working directly with the owner.",
+    status: "Completed engagement.",
     outcome: [
-      "Field visit details reach the CRM through a form the estimators can use from their phones.",
-      "The account has a written blueprint for naming, permissions, calendars and campaigns.",
+      "Visit details reach the CRM through a form estimators can use on site.",
+      "The account has written rules for naming, permissions, calendars and campaigns.",
     ],
     services: ["gohighlevel", "speed-to-lead"],
     industry: "trades-home-improvement",
@@ -105,9 +66,84 @@ export const CASES: CaseStudy[] = [
     ],
   },
   {
+    slug: "uk-property-rentals",
+    client: "A UK property management company",
+    kicker: "Property rentals · UK",
+    title: "Landlord enquiries captured, sorted and followed up",
+    seoTitle: "Case Study: Landlord Enquiry Systems for a UK Rental Business",
+    description:
+      "CRM and marketing systems for a UK property management company winning new landlords: enquiry funnels, stage-based follow-up, source tracking and reporting.",
+    summary:
+      "Systems for winning new landlords: enquiry funnels, stage-based follow-up, source tracking and simple reporting.",
+    challenge: [
+      "A rental business needs new landlords and new renters at the same time, and each side needs its own message and its own follow-up.",
+      "Landlord enquiries arrived through several channels, so it was hard to see which ones turned into real conversations.",
+    ],
+    built: [
+      "Enquiry funnels for landlords, feeding straight into the CRM.",
+      "Contacts grouped by stage, from first interest to ready to talk, so follow-up matched where each landlord was.",
+      "Source tracking, so every enquiry carried the channel and campaign it came from.",
+      "Reporting on where landlord enquiries came from and how far they got.",
+      "Plain, personal emails to landlords, written to UK consent rules.",
+    ],
+    how: [
+      "Kept the landlord and renter journeys separate, so neither waited on the other.",
+      "Tracked the source of every enquiry from the first form onwards.",
+    ],
+    tools: ["CRM funnels", "Pipelines and tags", "Source tracking", "Reporting"],
+    role: "Marketing systems and CRM support, working remotely with the team.",
+    status: "Completed engagement.",
+    outcome: [
+      "Each landlord enquiry carries its source and its stage.",
+      "The team can see which channels lead to conversations.",
+      "We don't publish figures from this engagement.",
+    ],
+    services: ["gohighlevel", "speed-to-lead"],
+    industry: "property-rentals",
+    further: [{ href: LIBRARY.note("landlord-list-open-rate"), label: "Note: what worked on a landlord email list" }],
+  },
+  {
+    slug: "uk-glazing-installer",
+    client: "A UK window and door installer",
+    kicker: "Installers · UK",
+    title: "One owner and one dated next step for every job",
+    seoTitle: "Case Study: CRM and Operations for a UK Window and Door Installer",
+    description:
+      "How ASMC helped a UK window and door installer give every job one owner and one dated next step, with clear handoffs, daily reporting and supplier tracking.",
+    summary:
+      "Operations support for a window and door installer: clear job ownership, written handoffs, daily reporting and supplier tracking.",
+    challenge: [
+      "Jobs move from enquiry to survey, quotation, supplier order, installation and payment, with several people handling each one.",
+      "ASMC had supported the business before, and was welcomed back to help modernise how its operations run.",
+      "The aim was simple to say and hard to keep: every live job always shows who owns it and what happens next, by when.",
+    ],
+    built: [
+      "A pipeline where every job has one owner and one dated next step.",
+      "Written handoffs that connect each stage to the next, so nothing relies on memory.",
+      "A daily end-of-day summary of what moved, what is waiting and what is overdue.",
+      "Supplier order and invoice tracking tied back to the job it belongs to.",
+    ],
+    how: [
+      "Agreed the ownership and stage rules with the team, then shaped the pipeline around them.",
+      "Turned each handoff into a short written step.",
+      "Made overdue work visible every day.",
+    ],
+    tools: ["CRM pipeline design", "SOPs", "Daily reporting", "Supplier tracking"],
+    role: "Working remotely alongside the office team.",
+    status: "Ongoing engagement.",
+    outcome: [
+      "Every live job carries one owner and one dated next step.",
+      "Overdue work shows up in the daily summary instead of being found late.",
+      "We don't publish customer names, prices or figures from this engagement.",
+    ],
+    services: ["crm-implementation", "operations-systems"],
+    industry: "trades-home-improvement",
+    further: [{ href: LIBRARY.note("admin-reliable-operations"), label: "Note: the ownership method behind it" }],
+  },
+  {
     slug: "speed-to-lead-demo",
-    client: "Demo build for a glazing business",
-    kicker: "GoHighLevel demo · 2026",
+    client: "Demo build for a trade business",
+    kicker: "GoHighLevel demo",
     title: "Speed-to-lead and enquiry workflows, end to end",
     seoTitle: "Speed-to-Lead GoHighLevel Build: A Working Demo",
     description:
@@ -120,9 +156,9 @@ export const CASES: CaseStudy[] = [
     ],
     built: [
       "A website enquiry form that creates the contact, tags the source and opens an opportunity.",
-      "An instant-response workflow with a survey booking link, and a chase sequence that stops as soon as the lead books.",
+      "An instant-response workflow with a booking link, and a chase sequence that stops as soon as the lead books.",
       "Staff notification and an owner task for every new enquiry.",
-      "A round-robin survey calendar, with tags organised into categories for reporting.",
+      "A round-robin booking calendar, with tags organised into categories for reporting.",
     ],
     how: [
       "Designed the path on paper first: what the lead receives, who owns it, when the chase stops.",
@@ -141,30 +177,30 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "ai-operations-pilot",
-    client: "Supervised pilot with a UK glazing installer",
-    kicker: "AI in operations · UK · 2026",
+    client: "Supervised AI work with a UK installer",
+    kicker: "AI in operations · UK",
     title: "AI-assisted operations with human approval gates",
     seoTitle: "Case Study: AI-Assisted Operations with Human Approval",
     description:
-      "A supervised pilot using Claude Code and Codex for operations work at a UK installer, where nothing is sent or changed without a person's approval.",
+      "Supervised use of AI agents for operations work at a UK installer, where nothing is sent or changed without a person's approval.",
     summary:
-      "A supervised pilot using AI agents for operations work, where nothing reaches a customer or a system of record without a person approving it.",
+      "AI agents helping with operations work, where nothing reaches a customer or a system of record without a person approving it.",
     challenge: [
       "AI agents can draft, check and prepare operations work quickly, but a small business can't afford a confident mistake.",
-      "The pilot tests where AI helps and where a person must stay in charge.",
+      "The work tests where AI helps and where a person must stay in charge.",
     ],
     built: [
       "Agent-prepared drafts and checks for routine operations tasks.",
       "Approval checkpoints before anything is sent or changed.",
-      "An evidence trail for what the agent proposed and what a person approved.",
+      "A record of what the agent proposed and what a person approved.",
     ],
     how: [
       "Kept every send and every change behind a person's approval.",
       "Recorded what the agent proposed and what a person approved.",
     ],
-    tools: ["Claude Code", "Codex", "Approval checkpoints", "Audit trail"],
-    role: "Designed and supervised the pilot.",
-    status: "Supervised pilot, in progress.",
+    tools: ["AI agents", "Approval checkpoints", "Audit trail"],
+    role: "Designed and supervised the work.",
+    status: "In progress, under supervision.",
     outcome: [
       "So far, useful for preparing and checking work; not yet reliable enough to run unattended.",
       "The approval-gate pattern now shapes every AI step we build for clients.",

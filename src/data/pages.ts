@@ -20,8 +20,8 @@ const core: PageMeta[] = [
     path: "/",
     title: "CRM & GoHighLevel Automation for Trade Businesses",
     description:
-      "ASMC builds the CRM, GoHighLevel and automation systems that carry a lead from first enquiry to paid job, for trade, home-improvement and home-service businesses.",
-    og: { kicker: "For trade and home-service businesses", title: "Every enquiry answered. Every job followed through." },
+      "CRM, GoHighLevel and automation that carry a lead from enquiry to paid job, for home-improvement, trade, rental and home-service firms in the UK, US and Australia.",
+    og: { kicker: "For trade, rental and home-service businesses", title: "Every enquiry answered. Every job followed through." },
     section: "core",
     priority: 1,
   },
@@ -36,9 +36,9 @@ const core: PageMeta[] = [
   },
   {
     path: "/industries/",
-    title: "Industries: Trades, Home Improvement and Home Services",
+    title: "Industries: Home Improvement, Trades, Rentals and Home Services",
     description:
-      "ASMC works with trade and home-improvement businesses first, then home-service businesses: CRM and automation built around jobs, not just leads.",
+      "CRM and automation for home-improvement and trade businesses, property rentals and home services in the UK, the US and Australia: built around jobs, not just leads.",
     og: { kicker: "Industries", title: "Built for businesses that run on jobs" },
     section: "core",
     priority: 0.8,
@@ -47,7 +47,7 @@ const core: PageMeta[] = [
     path: "/case-studies/",
     title: "Case Studies: CRM and GoHighLevel Work",
     description:
-      "CRM, GoHighLevel and operations work for a UK glazing installer and a US home-improvement company, plus a working speed-to-lead demo and a supervised AI pilot.",
+      "CRM, GoHighLevel and operations work for home-improvement, installation and property rental businesses in the UK and the US, plus a working speed-to-lead demo.",
     og: { kicker: "Case studies", title: "What we built, and what's true today" },
     section: "core",
     priority: 0.8,

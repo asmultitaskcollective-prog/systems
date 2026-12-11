@@ -6,9 +6,8 @@ import Testimonials from "../components/Testimonials.astro";
 import { SITE, LIBRARY } from "../data/site";
 
 const timeline = [
-  { years: "2024 to now", what: "Founder, AS Multi-Task Collective", detail: "CRM, automation and operations projects for service businesses, including a UK glazing installer: CRM migration and operations support in 2024 and 2025, and re-engaged since May 2026." },
+  { years: "2024 to now", what: "Founder, AS Multi-Task Collective", detail: "CRM, automation and operations work for home-improvement, installation and property rental businesses in the UK and the US." },
   { years: "2025 to 2026", what: "Payments operations specialist", detail: "Merchant onboarding, account administration across processors, and the internal knowledge base for troubleshooting and escalation." },
-  { years: "2025", what: "CRM and automation, GoHighLevel", detail: "Workflows, estimator forms, reporting and a CRM blueprint for a US home-improvement company." },
   { years: "2019 to 2024", what: "Payments support specialist and trainer", detail: "Merchant point-of-sale and payments support, training, and helping set up a risk department." },
   { years: "2013 to 2019", what: "Technical support and dispute resolution", detail: "Phone technical support, payment-terminal and merchant support, disputes and chargebacks." },
 ];
@@ -18,7 +17,7 @@ const timeline = [
   compact
   eyebrow="About ASMC"
   title="A small practice that does the work itself."
-  lede="AS Multi-Task Collective (ASMC) builds CRM, GoHighLevel and automation systems for trade and home-service businesses. It is led by Aaron Suarez, working remotely from Valencia City in the Philippines with UK and US clients."
+  lede="AS Multi-Task Collective (ASMC) builds CRM, GoHighLevel and automation systems for home-improvement, trade, rental and home-service businesses. It is led by Aaron Suarez, working remotely from Valencia City in the Philippines with businesses in the UK, the US and Australia."
   primary={{ label: "Book a free call", href: "/contact/" }}
 />
 <section class="section">
@@ -39,7 +38,7 @@ const timeline = [
         <dl class="facts-list">
           <div><dt>Based in</dt><dd>{SITE.location} ({SITE.timezone})</dd></div>
           <div><dt>Works</dt><dd>{SITE.hours}</dd></div>
-          <div><dt>Clients</dt><dd>UK and US</dd></div>
+          <div><dt>Clients</dt><dd>UK, US and Australia</dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
         </dl>
         <p><a href={LIBRARY.about}>Aaron's full profile</a></p>
