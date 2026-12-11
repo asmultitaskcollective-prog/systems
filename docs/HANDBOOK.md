@@ -291,6 +291,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | Multi-trade, three-market positioning (branch `content/multi-trade`): new `/industries/property-rentals/` and `/case-studies/uk-property-rentals/`; trades page leads with roofing; case studies reordered (home improvement, rentals, then the window and door installer); dates and client-side system names removed from case studies, about, testimonials and FAQs; `areaServed` adds Australia. |
 | eleven December 2026 | `/contact/` now embeds its own calendar, "ASMC discovery call" (`ep9EV9maJ3E3BDfhU3hb`), which redirects to `/thank-you/`; the Library keeps `z1slL5R3ttErCpY6rcBN`. |
 | eleven December 2026 | ASMC LinkedIn page (`SITE.linkedin`, https://www.linkedin.com/company/108138408/) added to the footer and the organization `sameAs`. |
 | eleven December 2026 | Security headers and CSP (`public/_headers`), terms of business (`/terms/`), an unlisted booking thank-you page (`/thank-you/`), Cloudflare Web Analytics. |
