@@ -286,6 +286,8 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 | 9 | Aaron | Do the SEO launch steps in `docs/SEO.md`: Search Console, Bing, honest profiles, monthly insights, measurement. |
 | 11 | Aaron | Make one real test booking on `/contact/` and check that the redirect to `/thank-you/` replaces the whole page, not just the calendar frame. Cancel the booking afterwards. When the domain changes, update the calendar's redirect URL in GoHighLevel. |
 | 10 | Aaron | Say when D'Workbench or the AI operations work stops being a pilot, so their pages can be updated. Both still say pilot. |
+| 12 | Aaron | Confirm the rentals case study (`/case-studies/uk-property-rentals/`) as written. The evidence bank row (EVB-57) is marked "Soften", and its notes say the landlord email campaign may be the same engagement. No figures are published. |
+| 13 | Aaron | Decide whether the D'Workbench page should keep "a shadow pilot with one installer". A past client might recognise themselves in it. Left unchanged for now. |
 
 ## 7. History
 
