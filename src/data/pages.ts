@@ -123,6 +123,27 @@ const core: PageMeta[] = [
     section: "legal",
     priority: 0.2,
   },
+  {
+    path: "/terms/",
+    title: "Terms of Business",
+    description:
+      "How ASMC works with clients: a written scope and quote, access to your systems, who owns what is built, consent for messaging, and ending the work.",
+    og: { kicker: "Terms", title: "Terms of business" },
+    section: "legal",
+    priority: 0.2,
+  },
+];
+
+/** Pages that exist but stay out of search, the sitemap and llms.txt (noindex). */
+export const UNLISTED: PageMeta[] = [
+  {
+    path: "/thank-you/",
+    title: "Your Call Is Booked",
+    description:
+      "Thanks for booking a call with ASMC. Your confirmation email has the time and the video link. Here is how to get the most from the call.",
+    og: { kicker: "Booked", title: "Your call is booked" },
+    section: "core",
+  },
 ];
 
 export const PAGES: PageMeta[] = [
@@ -162,7 +183,7 @@ export const PAGES: PageMeta[] = [
 ];
 
 export const pageMeta = (path: string): PageMeta => {
-  const meta = PAGES.find((p) => p.path === path);
+  const meta = PAGES.find((p) => p.path === path) ?? UNLISTED.find((p) => p.path === path);
   if (!meta) throw new Error(`No page registry entry for ${path}`);
   return meta;
 };
