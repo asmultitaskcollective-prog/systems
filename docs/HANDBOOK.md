@@ -172,6 +172,18 @@ Every push to the production branch goes live within about a minute. Pushes to o
 
 The build has no `404/` route of its own: Cloudflare serves `404.html` for unknown paths with a real 404 status.
 
+**Response headers.** `public/_headers` sets them for every page:
+
+- HSTS, to always use HTTPS
+- `X-Frame-Options: DENY` and `frame-ancestors 'none'`, so no other site can frame this one
+- a permissions policy that turns off the camera, microphone, location and payment
+- a content security policy (CSP)
+- a one-year cache for the hashed files in `/_astro/`
+
+The CSP allows scripts only from this site, GoHighLevel (`link.msgsndr.com`) and Cloudflare Web Analytics; frames only from GoHighLevel (`*.leadconnectorhq.com`, `*.msgsndr.com`). If you add another embed or script, add its host to the CSP first, or it will be blocked. If a GoHighLevel embed ever stops loading, look in the browser console for a "Content Security Policy" error.
+
+**Analytics.** Cloudflare Web Analytics, switched on in the `asmc` project (Metrics). It uses no cookies, so no consent banner is needed and the privacy page stays accurate. Cloudflare adds its script at the edge; it isn't in the repository. Views of `/thank-you/` count completed bookings.
+
 **When the domain is bought:** add it under the project's Custom domains, change `SITE_URL` in the project's environment variables to the new address, and retry the latest deployment so canonical URLs, the sitemap and the structured data pick it up.
 
 **This repository** is three things:
@@ -267,17 +279,19 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 | 2 | Aaron | Choose and buy the domain, then connect it in Cloudflare and change `SITE_URL` (section 3). The options and prices are in `docs/DECISIONS.md`. |
 | 3 | Aaron, then the GoHighLevel set-up session | The contact form and calendar are wired in (eleven December 2026). Still open: approve and build a real health-check survey (the stand-in is the "ASMC Pilot Application" form; rename it, since ASMC is no longer a pilot); reword the Discovery call calendar's description, which says the call is "about a role or a scoped piece of CRM and operations work" (written for Aaron's personal site); if the contact form returns, reword its "Is this about hiring me or a project?" question; add the domain to GoHighLevel's allow-list once it's chosen; point the forms' thank-you at a page once the site lives in GoHighLevel; load the external tracking script (`tk_…`) only after cookie consent. |
 | 4 | Done | The site is live on Cloudflare Pages (eleven December 2026). A GoHighLevel rebuild is no longer planned. |
-| 5 | Aaron | Review the privacy policy (`/privacy/`). It is a plain draft, not legal advice. |
+| 5 | Aaron | Review the privacy policy (`/privacy/`) and the terms of business (`/terms/`, added eleven December 2026). Both are plain drafts, not legal advice; the terms defer to each written proposal. |
 | 6 | Done | The old GitHub Pages site redirects to https://asmc.pages.dev (eleven December 2026). |
 | 7 | Library repo | Link the Work with me section and footer to https://asmc.pages.dev now, and to the domain once it's bought. Link `/work/trades-home-improvement/` from here once it is live (it returned 404 on ten December 2026). |
 | 8 | Aaron | Ask both testimonial owners for written permission to be named. |
 | 9 | Aaron | Do the SEO launch steps in `docs/SEO.md`: Search Console, Bing, honest profiles, monthly insights, measurement. |
+| 11 | GoHighLevel set-up session | Set the Discovery call calendar to send people to `https://asmc.pages.dev/thank-you/` after booking (and to the domain later). |
 | 10 | Aaron | Say when D'Workbench or the AI operations work stops being a pilot, so their pages can be updated. Both still say pilot. |
 
 ## 7. History
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | Security headers and CSP (`public/_headers`), terms of business (`/terms/`), an unlisted booking thank-you page (`/thank-you/`), Cloudflare Web Analytics. |
 | eleven December 2026 | PR #7 fixed the redirect workflow (upload and deploy in separate jobs); the old address redirects since then. |
 | eleven December 2026 | PR #6 brought `main` up to the live site; the old GitHub Pages site now redirects to asmc.pages.dev; Cloudflare's production branch switched to `main`. |
 | eleven December 2026 | Live on Cloudflare Pages at https://asmc.pages.dev (project `asmc`, production branch `agency/full-site`). Replaces the plan to rebuild the site in GoHighLevel's builder. |
