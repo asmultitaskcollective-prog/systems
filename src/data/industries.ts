@@ -27,7 +27,7 @@ export const INDUSTRIES: Industry[] = [
       "CRM and automation for roofing, window and door, sunroom and home-improvement businesses: enquiries, quotes, surveys, orders, fitting and invoices in one tracked path.",
     h1: "A CRM that follows the job, not just the lead.",
     lede: [
-      "Home improvement is where ASMC started, and where our experience comes from the inside: operations work for a window and door installer in the UK, CRM workflows for a sunroom and home-improvement company in the US, and automation support for a roofing and gutter business, also in the US. Builders and other installers run the same long path from enquiry to final invoice.",
+      "Home improvement is where ASMC started, and where our experience comes from the inside: operations work for a window and door installer in the UK, CRM workflows for a sunroom and home-improvement company in the US, and help bringing a roofing and gutter business's spreadsheets and separate tools into one system, also in the US. Builders and other installers run the same long path from enquiry to final invoice.",
       "A trade job is long and passes through many hands. Winning it is only the first stage; the survey, the order, the fitting and the final invoice all have to happen, in order, with nothing forgotten in between.",
     ],
     trades: ["Roofing", "Windows, doors and glazing", "Sunrooms and conservatories", "Kitchens and bathrooms", "Builders and renovators", "Installations and fit-outs"],
@@ -49,7 +49,7 @@ export const INDUSTRIES: Industry[] = [
       "Job reports by stage, so you can see what is stuck and why",
     ],
     evidence:
-      "We work in trade job-management systems and GoHighLevel, we've helped a business move from one CRM to another, and we're building D'Workbench, a job-centred system for trades.",
+      "We work in trade job-management systems and GoHighLevel, we've helped a business move from one CRM to another, and we're building D'Workbench, a job-centred system for trades, shaped by seeing how many trade businesses run their jobs across spreadsheets and separate tools.",
     services: ["crm-implementation", "operations-systems", "speed-to-lead", "gohighlevel"],
     cases: ["us-home-improvement", "uk-glazing-installer", "speed-to-lead-demo"],
     faq: [
