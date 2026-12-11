@@ -27,7 +27,7 @@ export const INDUSTRIES: Industry[] = [
       "CRM and automation for roofing, window and door, sunroom and home-improvement businesses: enquiries, quotes, surveys, orders, fitting and invoices in one tracked path.",
     h1: "A CRM that follows the job, not just the lead.",
     lede: [
-      "Home improvement is where ASMC started, and where our experience comes from the inside: operations work for a window and door installer in the UK, and CRM workflows for a sunroom and home-improvement company in the US. Roofers, builders and other installers run the same long path from enquiry to final invoice.",
+      "Home improvement is where ASMC started, and where our experience comes from the inside: operations work for a window and door installer in the UK, CRM workflows for a sunroom and home-improvement company in the US, and automation support for a roofing and gutter business, also in the US. Builders and other installers run the same long path from enquiry to final invoice.",
       "A trade job is long and passes through many hands. Winning it is only the first stage; the survey, the order, the fitting and the final invoice all have to happen, in order, with nothing forgotten in between.",
     ],
     trades: ["Roofing", "Windows, doors and glazing", "Sunrooms and conservatories", "Kitchens and bathrooms", "Builders and renovators", "Installations and fit-outs"],

@@ -47,7 +47,7 @@ const core: PageMeta[] = [
     path: "/case-studies/",
     title: "Case Studies: CRM and GoHighLevel Work",
     description:
-      "CRM, GoHighLevel and operations work for home-improvement, installation and property rental businesses in the UK and the US, plus a working speed-to-lead demo.",
+      "CRM, GoHighLevel and operations work for home-improvement, roofing, installation and rental businesses in the UK and the US, plus a working speed-to-lead demo.",
     og: { kicker: "Case studies", title: "What we built, and what's true today" },
     section: "core",
     priority: 0.8,
