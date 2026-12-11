@@ -7,8 +7,8 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
     title: "Working with ASMC",
     items: [
       { q: "Who is behind ASMC?", a: "ASMC (AS Multi-Task Collective) is a small practice led by Aaron Suarez, who works remotely from Valencia City in the Philippines. Aaron does the CRM and automation work himself, so the person on the call is the person doing the work." },
-      { q: "Which businesses do you work with?", a: "Trade and home-improvement businesses first (glazing, windows and doors, sunrooms, roofing and installations), then home-service businesses: usually small teams with an owner who still carries a lot of the admin." },
-      { q: "Where are your clients?", a: "Our client experience so far is in the UK and the US. We work UK or US business hours by arrangement." },
+      { q: "Which businesses do you work with?", a: "Home-improvement and trade businesses (roofing, windows and doors, sunrooms and installations), property rental and letting businesses, and home-service businesses: usually small teams with an owner who still carries a lot of the admin." },
+      { q: "Where are your clients?", a: "We work with businesses in the UK and the US, and we're glad to welcome Australian businesses too. We're based in the Philippines, so our working day overlaps with Australian business hours, and we cover UK or US hours by arrangement." },
       { q: "What does it cost?", a: "Every project is scoped and quoted after a free call. The quote lists the deliverables and boundaries before any work starts." },
       { q: "Are you taking on new clients?", a: "Yes, a small number at a time, so each one gets proper attention. Book a call and we'll tell you honestly whether we're a good fit." },
     ],

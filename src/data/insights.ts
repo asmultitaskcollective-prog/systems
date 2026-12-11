@@ -49,7 +49,7 @@ export const INSIGHTS: Insight[] = [
         h: "Check for what's missing, not just what's there",
         p: [
           "A pipeline report counts jobs in each stage. The more useful report lists the exceptions: jobs with no owner, jobs past their next-step date, and orders with no supplier confirmation. A short end-of-day summary of those beats any dashboard nobody opens.",
-          "Tools differ in how far they go. Trade systems such as Business Pilot and Tradify are built around jobs; GoHighLevel is strongest before the sale. Whichever you use, the rules come first and the configuration second.",
+          "Tools differ in how far they go. Trade job-management systems are built around jobs; GoHighLevel is strongest before the sale. Whichever you use, the rules come first and the configuration second.",
         ],
       },
     ],

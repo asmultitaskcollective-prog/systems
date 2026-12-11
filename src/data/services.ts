@@ -58,11 +58,11 @@ export const SERVICES: Service[] = [
       "Hand over with documentation your team can follow.",
     ],
     boundary: "No mass deletion or migration without a backup, a sample check and your written approval.",
-    tools: ["GoHighLevel", "Business Pilot", "Tradify", "Keap", "Salesforce Sales Cloud", "Google Sheets"],
-    cases: ["uk-glazing-installer", "us-home-improvement"],
+    tools: ["GoHighLevel", "Trade job-management systems", "Keap", "Salesforce Sales Cloud", "Google Sheets"],
+    cases: ["us-home-improvement", "uk-glazing-installer", "uk-property-rentals"],
     faq: [
       { q: "Why do CRM pipelines stop being accurate?", a: "Because nothing forces a record to have an owner and a next step. Stages get reused for different meanings, tasks lapse and the report keeps counting. We fix the rules first, then let automation enforce them." },
-      { q: "Can you move us from one CRM to another?", a: "Yes, carefully. Aaron has supported a move from Tradify to Business Pilot for a UK installer, rebuilding quote flows, job stages and ownership rules. Every migration gets a backup, a sample check and your sign-off before anything old is switched off." },
+      { q: "Can you move us from one CRM to another?", a: "Yes, carefully. Aaron has helped a business move from one CRM to another, rebuilding quote flows, job stages and ownership rules. Every migration gets a backup, a sample check and your sign-off before anything old is switched off." },
       { q: "Do we have to change CRM?", a: "Usually not. Most CRMs can be made trustworthy with clearer stages, ownership rules and a little automation. We only recommend a move when the system can't model how your work actually runs." },
       { q: "How much does it cost?", a: "Every project is scoped and quoted after a free call, once we know what you have and what needs to change. The quote lists deliverables and boundaries before any work starts." },
     ],
@@ -109,7 +109,7 @@ export const SERVICES: Service[] = [
     cases: ["us-home-improvement", "speed-to-lead-demo"],
     faq: [
       { q: "Can you fix an existing GoHighLevel account instead of rebuilding it?", a: "Usually, yes. We start with an audit of which workflows fire, which stages are used and where leads stall. Most accounts need fewer, clearer workflows rather than a fresh start; a rebuild is only worth it when the data model itself is wrong." },
-      { q: "Where does your GoHighLevel experience come from?", a: "Building and running workflows for a US home-improvement company in 2025, building a speed-to-lead demo sub-account for a glazing business, and more than a year of Aaron's own notes, published as a free manual." },
+      { q: "Where does your GoHighLevel experience come from?", a: "Building and running workflows for home-improvement and rental businesses, building a speed-to-lead demo sub-account, and more than a year of Aaron's own notes, published as a free manual." },
       { q: "Do you run ads or guarantee leads?", a: "No. We build the system that handles leads once they arrive. Ad management and lead volume stay with you or your ad agency, and we're happy to work alongside them." },
       { q: "Do you resell GoHighLevel?", a: "No. You keep your own GoHighLevel subscription and own your account and data. We work inside it with the access you give us." },
     ],
@@ -246,7 +246,7 @@ export const SERVICES: Service[] = [
       "Write each step down, so new staff can follow it.",
     ],
     boundary: "Managed support covers an agreed monthly scope, in writing. Larger builds are quoted separately.",
-    tools: ["Business Pilot", "Tradify", "GoHighLevel", "Google Workspace", "Notion", "Looker Studio"],
+    tools: ["Trade job-management systems", "GoHighLevel", "Google Workspace", "Notion", "Looker Studio"],
     cases: ["uk-glazing-installer", "ai-operations-pilot"],
     faq: [
       { q: "Can GoHighLevel run the whole job, not just the lead?", a: "It handles enquiries, follow-up, booking and review requests well. Surveys, orders, fitting diaries and remedials usually need a job-management tool beside it, or careful custom design inside it. We'll tell you which suits your business." },

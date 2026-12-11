@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site }) => {
     PAGES.filter((p) => p.section === section).map((p) => `- [${p.title}](${link(p.path)}): ${p.description}`).join("\n");
   const body = `# ${SITE.name} (${SITE.short})
 
-> ${SITE.name} builds CRM, GoHighLevel and workflow automation systems that carry a lead from first enquiry to paid job, for trade, home-improvement and home-service businesses in the UK and US.
+> ${SITE.name} builds CRM, GoHighLevel and workflow automation systems that carry a lead from first enquiry to paid job, for home-improvement, trade, property rental and home-service businesses in the UK, the US and Australia.
 
 Key facts:
 - ${SITE.status}

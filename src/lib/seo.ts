@@ -34,6 +34,7 @@ export function baseGraph(site: URL | undefined) {
         "CRM migration",
         "Standard operating procedures",
         "Trade and home-improvement operations",
+        "Property rental and letting CRM",
       ],
       sameAs: [LIBRARY.work, SITE.facebook, SITE.linkedin],
     },

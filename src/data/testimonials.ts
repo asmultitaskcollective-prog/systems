@@ -6,12 +6,12 @@ export const TESTIMONIALS = [
     quote:
       "You have such an out-of-the-box approach and a rare combination of technical prowess balanced with a kind and thoughtful presence.",
     who: "Business owner",
-    context: "US home-improvement company · GoHighLevel work, 2025",
+    context: "Home-improvement business owner, US",
   },
   {
     quote:
       "Aaron consistently demonstrated initiative, ownership, and a deep understanding of process logic and systems thinking…",
     who: "Business owner",
-    context: "UK glazing installer · CRM and operations work",
+    context: "Installation business owner, UK",
   },
 ];

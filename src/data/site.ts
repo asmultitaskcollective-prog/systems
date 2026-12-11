@@ -18,11 +18,11 @@ export const SITE = {
   location: "Valencia City, Philippines",
   country: "PH",
   timezone: "UTC+8",
-  hours: "US or UK business hours, by arrangement",
-  areaServed: ["United Kingdom", "United States"],
+  hours: "UK, US or Australian business hours, by arrangement",
+  areaServed: ["United Kingdom", "United States", "Australia"],
   pricing: "Every project is scoped and quoted after a free call.",
   status:
-    "ASMC is a small practice led by Aaron Suarez, open to clients in the UK and the US. Our client work so far is with trade and home-improvement businesses, and D'Workbench, our job-centred system for trades, is an alpha in a shadow pilot.",
+    "ASMC is a small practice led by Aaron Suarez, open to clients in the UK, the US and Australia. Our client work so far is with home-improvement, trade and property rental businesses.",
 };
 
 // Aaron's personal site, The Working Library. Its "Work with me" section is ASMC's
