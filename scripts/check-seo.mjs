@@ -78,7 +78,12 @@ const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const inSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 for (const p of inSitemap) if (!exists(p)) errors.push(`sitemap lists missing page ${p}`);
 const pages = files.map((f) => "/" + path.relative(dist, f).replace(/\\/g, "/").replace(/index\.html$/, "")).filter((p) => p !== "/404.html");
-for (const p of pages) if (!inSitemap.includes(p)) errors.push(`page not in sitemap: ${p}`);
+const noindex = (p) => /<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(dist, p, "index.html"), "utf8"));
+for (const p of pages) {
+  if (noindex(p)) {
+    if (inSitemap.includes(p)) errors.push(`noindex page in sitemap: ${p}`);
+  } else if (!inSitemap.includes(p)) errors.push(`page not in sitemap: ${p}`);
+}
 
 console.log(`Checked ${files.length} pages, ${inSitemap.length} sitemap URLs.`);
 warn.forEach((w) => console.log("warn:", w));

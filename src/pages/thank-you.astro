@@ -1,0 +1,33 @@
+---
+// Where the GoHighLevel "Discovery call" calendar sends people after they book.
+// Unlisted: noindex, not in the sitemap. Its page views count completed bookings in analytics.
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+---
+<Base path="/thank-you/">
+<section class="hero hero-compact hero-solo">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Call booked</span>
+      <h1>Thanks. Your call is booked.</h1>
+      <p class="hero-lede">A confirmation email is on its way with the time and the video link. If it hasn't arrived in a few minutes, check your spam folder or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow prose">
+    <h2>Before the call</h2>
+    <p>Nothing to prepare formally. If you have a minute, think about:</p>
+    <ul>
+      <li>where your enquiries come from: website form, phone, email, Facebook, referrals</li>
+      <li>the tools you use now, such as a CRM, calendar, quoting or invoicing software</li>
+      <li>the one place where leads or jobs slip most often</li>
+    </ul>
+    <p>We'll talk through how enquiries and jobs move through your business. You'll get an honest answer on whether we can help, and a written follow-up afterwards. No prices are quoted on the call.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/case-studies/">Read the case studies</a>
+      <a class="btn btn-outline" href="/process/">See how a project runs</a>
+    </div>
+  </div>
+</section>
+</Base>

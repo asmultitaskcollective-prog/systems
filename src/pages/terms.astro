@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../data/site";
+---
+<Base path="/terms/" crumbs={[{ name: "Terms", path: "/terms/" }]}>
+<PageHero compact eyebrow="Terms" title="Terms of business" lede="How AS Multi-Task Collective (ASMC) works with clients, in plain language. The written proposal for your project is the agreement: where it says something different, the proposal wins. Last updated eleven December 2026." />
+<section class="section">
+  <div class="wrap narrow prose">
+    <h2>Who we are</h2>
+    <p>AS Multi-Task Collective (ASMC) is a small practice run by {SITE.founder} in {SITE.location}, working with clients in the UK and the US. Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>How work starts</h2>
+    <p>Every project starts with a free call. If there's a fit, we send a written scope and quote: what we'll build, what's not included, the price, the timeline and how support works afterwards. Work starts only once you've accepted it in writing. We don't charge for the call or the proposal.</p>
+
+    <h2>Fees and payment</h2>
+    <p>Fees and payment dates are in your proposal. We don't publish prices because every business's systems are different.</p>
+    <p>Software you use is billed to you by its provider, not resold by us: for example GoHighLevel, phone and text-message usage, Zapier or Make. Your proposal lists which subscriptions the work needs.</p>
+
+    <h2>Changes to the scope</h2>
+    <p>If you'd like something that isn't in the agreed scope, we'll tell you before doing it and send a written change with any extra cost. Nothing outside the scope is billed without your written agreement.</p>
+
+    <h2>Access to your systems</h2>
+    <ul>
+      <li>We work in your accounts, through our own user login where the tool allows it, rather than with your password.</li>
+      <li>We use only the access the work needs, and we don't copy your data out of your systems except where the work requires it.</li>
+      <li>You can remove our access at any time. When the work ends, we'll remind you to remove it.</li>
+    </ul>
+
+    <h2>What you own</h2>
+    <p>Your accounts, contacts and data are always yours. Once the work is paid for, everything we built in your accounts for you is yours too: pipelines, workflows, automations, templates, reports and the handover documentation.</p>
+    <p>We keep our general know-how and methods, and we may reuse general techniques in other work, never your data, branding or anything confidential.</p>
+
+    <h2>Messages to your customers</h2>
+    <p>Many of the systems we build send emails and text messages. You're responsible for having permission to contact the people in your systems and for following the rules where your customers live, such as the TCPA and carrier registration (A2P 10DLC) in the US, or PECR and UK GDPR in the UK. We build in opt-outs and flag anything that looks risky, but you approve the messages that go to your customers.</p>
+
+    <h2>How we use AI</h2>
+    <p>We sometimes use AI tools to draft, sort or check work. A person reviews anything before it's sent to your customers or changed in your systems, and we don't put your customers' data into AI tools unless your proposal says so and you've agreed.</p>
+
+    <h2>Results</h2>
+    <p>We build and fix systems so fewer enquiries and jobs slip. We can't promise a number of leads, sales, bookings or reviews, because those depend on your market, your offer and your team as well as your systems.</p>
+
+    <h2>Confidentiality</h2>
+    <p>We keep your business information private. When we describe our work publicly, we don't name you or share your details unless you've agreed in writing.</p>
+
+    <h2>If something goes wrong</h2>
+    <p>If something we built doesn't work as agreed, tell us and we'll fix it at no charge within the support period in your proposal.</p>
+    <p>We're not responsible for outages, changes, price rises or limits set by the software providers you use. Our total responsibility for any piece of work is limited to the fees you paid for that work, except where the law doesn't allow that limit.</p>
+
+    <h2>Ending the work</h2>
+    <p>Either of us can end an engagement with written notice. You pay for the work done up to that point, and we hand over what's built and its documentation so someone else can carry on. Ongoing support can be stopped at the end of any period in your proposal.</p>
+
+    <h2>Using this website</h2>
+    <p>The words, designs and guides on this website belong to ASMC. You're welcome to share links and quote short parts with a credit. Links to other websites are there for convenience; we don't control them. How we handle the information you send us is covered in the <a href="/privacy/">privacy policy</a>.</p>
+
+    <h2>Changes to these terms</h2>
+    <p>If we change these terms, we'll update this page and the date at the top. A change never alters a proposal you've already accepted.</p>
+  </div>
+</section>
+</Base>
