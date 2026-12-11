@@ -35,7 +35,7 @@ export function baseGraph(site: URL | undefined) {
         "Standard operating procedures",
         "Trade and home-improvement operations",
       ],
-      sameAs: [LIBRARY.work, SITE.facebook],
+      sameAs: [LIBRARY.work, SITE.facebook, SITE.linkedin],
     },
     {
       "@type": "Person",

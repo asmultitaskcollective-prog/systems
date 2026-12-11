@@ -7,6 +7,7 @@ export const SITE = {
   /** The Facebook Page's name: Meta refuses a capital inside a word, so it reads "ASMultiTask". */
   facebookName: "ASMultiTask Collective",
   facebook: "https://www.facebook.com/profile.php?id=61578736109932",
+  linkedin: "https://www.linkedin.com/company/108138408/",
   /** The brand line, as on the Facebook Page. */
   tagline: "CRM and automation systems that carry a lead from first enquiry to paid job, for service businesses.",
   /** The brand's eyebrow line, as on the Facebook cover. */

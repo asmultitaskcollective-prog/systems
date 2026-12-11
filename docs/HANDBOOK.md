@@ -291,6 +291,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | ASMC LinkedIn page (`SITE.linkedin`, https://www.linkedin.com/company/108138408/) added to the footer and the organization `sameAs`. |
 | eleven December 2026 | Security headers and CSP (`public/_headers`), terms of business (`/terms/`), an unlisted booking thank-you page (`/thank-you/`), Cloudflare Web Analytics. |
 | eleven December 2026 | PR #7 fixed the redirect workflow (upload and deploy in separate jobs); the old address redirects since then. |
 | eleven December 2026 | PR #6 brought `main` up to the live site; the old GitHub Pages site now redirects to asmc.pages.dev; Cloudflare's production branch switched to `main`. |
