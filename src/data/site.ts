@@ -59,7 +59,7 @@ export const GHL = {
   contactForm: "https://api.leadconnectorhq.com/widget/form/2tJYr6JwlXPGCkuDjx80?enquiry_type=Project",
   contactFormHeight: 640,
   // "Discovery call" calendar, 30 minutes.
-  bookingCalendar: "https://api.leadconnectorhq.com/widget/booking/z1slL5R3ttErCpY6rcBN",
+  bookingCalendar: "https://api.leadconnectorhq.com/widget/booking/ep9EV9maJ3E3BDfhU3hb",
   bookingCalendarHeight: 720,
   // Stand-in until a health-check survey is built: the form GoHighLevel names "ASMC Pilot
   // Application" (visitors never see that name). Swap in the survey URL when it exists.

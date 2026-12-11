@@ -132,7 +132,7 @@ Since eleven December 2026, all three are set:
 | Spot | GoHighLevel widget | Notes |
 |---|---|---|
 | Contact form | "Work with me - Enquiry" form, `2tJYr6JwlXPGCkuDjx80` | `?enquiry_type=Project` pre-selects a project enquiry. The URL stays in `GHL.contactForm`, but the form is not on any page since eleven December 2026: Aaron asked for a simpler contact page. Add `<GhlEmbed kind="contact" …/>` to a page to show it again. |
-| Booking (`/contact/`, the page's only embed) | "Discovery call" calendar, `z1slL5R3ttErCpY6rcBN`, 30 minutes | Public page: `https://api.leadconnectorhq.com/widget/bookings/asmc-discovery-call` |
+| Booking (`/contact/`, the page's only embed) | "ASMC discovery call" calendar, `ep9EV9maJ3E3BDfhU3hb`, 30 minutes, host Aaron (eleven December 2026). After booking it redirects to `https://asmc.pages.dev/thank-you/`. It duplicates the Library's "Discovery call" (`z1slL5R3ttErCpY6rcBN`), which stays unchanged for the Library's hiring pages; both share Aaron's availability, so they can't double-book him. | Public page: `https://api.leadconnectorhq.com/widget/bookings/asmc-agency-discovery-call` |
 | Health check (`/health-check/`) | Stand-in: the form GoHighLevel names "ASMC Pilot Application", `kuM1iuvVYNGwc98RGnkJ` | Visitors don't see that name. Replace it with a real health-check survey when Aaron approves one. |
 
 All three are in ASMC's sub-account (location `ylbc9N3Zo3kD0ouugIKV`). A published workflow, "[Enquiry] Work with me and pilot applications", runs on both forms. It creates an opportunity in "Commercial Acquisition", tags the contact, and sends an acknowledgement and a notification to Aaron. The GoHighLevel set-up session's full record is `docs/GHL-SETUP.md` on branch `feat/ghl-crm-embeds` of the library repository.
@@ -277,20 +277,21 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 |---|---|---|
 | 1 | Done | PR #6 merged and Cloudflare publishing from `main` (eleven December 2026). |
 | 2 | Aaron | Choose and buy the domain, then connect it in Cloudflare and change `SITE_URL` (section 3). The options and prices are in `docs/DECISIONS.md`. |
-| 3 | Aaron, then the GoHighLevel set-up session | The contact form and calendar are wired in (eleven December 2026). Still open: approve and build a real health-check survey (the stand-in is the "ASMC Pilot Application" form; rename it, since ASMC is no longer a pilot); reword the Discovery call calendar's description, which says the call is "about a role or a scoped piece of CRM and operations work" (written for Aaron's personal site); if the contact form returns, reword its "Is this about hiring me or a project?" question; add the domain to GoHighLevel's allow-list once it's chosen; point the forms' thank-you at a page once the site lives in GoHighLevel; load the external tracking script (`tk_…`) only after cookie consent. |
+| 3 | Aaron, then the GoHighLevel set-up session | The contact form and calendar are wired in (eleven December 2026). Still open: approve and build a real health-check survey (the stand-in is the "ASMC Pilot Application" form; rename it, since ASMC is no longer a pilot); if the contact form returns, reword its "Is this about hiring me or a project?" question; add the domain to GoHighLevel's allow-list once it's chosen; point the forms' thank-you at a page once the site lives in GoHighLevel; load the external tracking script (`tk_…`) only after cookie consent. |
 | 4 | Done | The site is live on Cloudflare Pages (eleven December 2026). A GoHighLevel rebuild is no longer planned. |
 | 5 | Aaron | Review the privacy policy (`/privacy/`) and the terms of business (`/terms/`, added eleven December 2026). Both are plain drafts, not legal advice; the terms defer to each written proposal. |
 | 6 | Done | The old GitHub Pages site redirects to https://asmc.pages.dev (eleven December 2026). |
 | 7 | Library repo | Link the Work with me section and footer to https://asmc.pages.dev now, and to the domain once it's bought. Link `/work/trades-home-improvement/` from here once it is live (it returned 404 on ten December 2026). |
 | 8 | Aaron | Ask both testimonial owners for written permission to be named. |
 | 9 | Aaron | Do the SEO launch steps in `docs/SEO.md`: Search Console, Bing, honest profiles, monthly insights, measurement. |
-| 11 | GoHighLevel set-up session | Set the Discovery call calendar to send people to `https://asmc.pages.dev/thank-you/` after booking (and to the domain later). |
+| 11 | Aaron | Make one real test booking on `/contact/` and check that the redirect to `/thank-you/` replaces the whole page, not just the calendar frame. Cancel the booking afterwards. When the domain changes, update the calendar's redirect URL in GoHighLevel. |
 | 10 | Aaron | Say when D'Workbench or the AI operations work stops being a pilot, so their pages can be updated. Both still say pilot. |
 
 ## 7. History
 
 | Date | Change |
 |---|---|
+| eleven December 2026 | `/contact/` now embeds its own calendar, "ASMC discovery call" (`ep9EV9maJ3E3BDfhU3hb`), which redirects to `/thank-you/`; the Library keeps `z1slL5R3ttErCpY6rcBN`. |
 | eleven December 2026 | ASMC LinkedIn page (`SITE.linkedin`, https://www.linkedin.com/company/108138408/) added to the footer and the organization `sameAs`. |
 | eleven December 2026 | Security headers and CSP (`public/_headers`), terms of business (`/terms/`), an unlisted booking thank-you page (`/thank-you/`), Cloudflare Web Analytics. |
 | eleven December 2026 | PR #7 fixed the redirect workflow (upload and deploy in separate jobs); the old address redirects since then. |
