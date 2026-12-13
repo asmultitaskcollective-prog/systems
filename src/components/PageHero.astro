@@ -16,12 +16,13 @@ interface Props {
 }
 const { eyebrow, title, accent, sub, lede, primary, secondary, compact = false, journey } = Astro.props;
 const hasPicture = Astro.slots.has("default");
+const long = (title + (accent ?? "")).length > 48;
 ---
 <section class:list={["hero", { "hero-compact": compact, "hero-solo": !hasPicture }]}>
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow">{eyebrow}</span>
-      <h1>{title}{accent && <> <em>{accent}</em></>}</h1>
+      <h1 class:list={[{ "h1-long": long }]}>{title}{accent && <> <em>{accent}</em></>}</h1>
       {sub && <p class="hero-sub">{sub}</p>}
       {lede && <p class="hero-lede">{lede}</p>}
       {(primary || secondary) && (

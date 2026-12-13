@@ -126,6 +126,8 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .hero .eyebrow { color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 800; line-height: 1.05; margin: 0.9rem 0 1.15rem; color: #fff; }
 .hero h1 em { font-style: normal; color: var(--sky); }
+.hero h1.h1-long { font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
+.card-accent .kicker { color: var(--teal); }
 .hero-compact { padding: clamp(2.75rem, 6vw, 4.25rem) 0; }
 .hero-compact h1 { font-size: clamp(2.1rem, 4.6vw, 3.25rem); }
 .hero-sub { color: var(--teal); font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 700; margin-top: -0.25rem; }
@@ -144,7 +146,7 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .panel-top { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--dark-line); font-size: 0.78rem; color: var(--dark-muted); }
 .panel-top b { color: var(--dark-ink); font-weight: 600; }
 .panel ul { list-style: none; margin: 0; padding: 0.3rem 0; }
-.panel li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.85rem; align-items: center; padding: 0.75rem 1.1rem; border-bottom: 1px solid var(--dark-line); font-size: 0.92rem; }
+.panel li { color: var(--dark-ink); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.85rem; align-items: center; padding: 0.75rem 1.1rem; border-bottom: 1px solid var(--dark-line); font-size: 0.92rem; }
 .panel li:last-child { border-bottom: 0; }
 .panel li small { display: block; color: var(--dark-muted); font-size: 0.8rem; margin-top: 0.1rem; }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
@@ -477,6 +479,7 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .arch-live .arch-details { position: sticky; top: 6rem; }
 .arch-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem 1.5rem; display: grid; gap: 0.6rem; }
 .arch-card:focus { outline: none; }
+.arch-card[hidden] { display: none; }
 .arch-live .arch-card { border-color: var(--accent); box-shadow: 0 16px 40px rgba(15, 118, 110, 0.1); }
 .arch-card h3 { font-size: 1.2rem; font-weight: 750; }
 .arch-card p { color: var(--ink-2); font-size: 0.97rem; }
