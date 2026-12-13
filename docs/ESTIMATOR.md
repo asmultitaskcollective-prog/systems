@@ -14,7 +14,8 @@ calculator for 32 trades in 7 industries. Built from the local prototype on 14 D
 - **PDF.** `pdf.js` and `quote-pdf.js` write the estimate PDF in the browser, with the sketch, every line, tax,
   deposit and the user's terms.
 - **Pages.** `src/pages/estimator/index.astro` (the hub, with every trade linked in the HTML for search engines)
-  and `[trade].astro`. Titles and descriptions come from `src/data/estimator.ts` through the page registry, so the
+  and `[trade].astro`. It's linked from the footer's "Start here" list (a top-navigation link made the header wrap on
+  desktop). Titles and descriptions come from `src/data/estimator.ts` through the page registry, so the
   sitemap, llms.txt and share images include them. `EstimatorShell.astro` holds the app, the email form and the toast.
 - **Styles.** `estimator.css`: every rule is scoped under `.est`, and the end of the file undoes the site-wide
   `.panel`, `.tag`, `.ind` and `.card` rules that share class names.
@@ -24,12 +25,14 @@ calculator for 32 trades in 7 industries. Built from the local prototype on 14 D
 Everything the user types stays in their browser (localStorage keys `asmc-est:v1:*`). The first PDF download asks
 for an email (required), a first name (optional) and an unticked marketing consent box.
 
-- **`PUBLIC_ESTIMATOR_LEAD_URL` not set (today):** the email isn't sent anywhere. The browser only remembers that the
-  form was filled in. The form and the privacy page say so.
+- **`PUBLIC_ESTIMATOR_LEAD_URL` not set (today):** the email isn't sent or stored. The browser only remembers that
+  the form was filled in, and the marketing box isn't shown (there's nothing to opt in to). The form and the privacy
+  page say so.
 - **Set at build time (Cloudflare environment variable):** the form POSTs `{ email, name, trade, marketingConsent, at,
   source }` as JSON to that address (for example a GoHighLevel inbound-webhook trigger), fire and forget. Before
   setting it: add the address's host to `connect-src` in `public/_headers`, and rebuild; the form's note and the
-  privacy page switch to the "sent to ASMC" wording automatically.
+  privacy page switch to the "sent to ASMC" wording automatically. `npm run check:estimator` (also run before every
+  `npm run build`, so a Cloudflare build fails too) fails when the address's host isn't in `connect-src`.
 
 ## Tests
 
