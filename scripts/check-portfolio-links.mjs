@@ -3,7 +3,8 @@
 //
 // Owner correction, 13 December 2026: the ASMC site pushed visitors to the portfolio too
 // hard (footer column, home, insights, every service, industry and case page). The
-// portfolio may link to ASMC freely; ASMC links back only from the About page, once.
+// portfolio may link to ASMC freely; ASMC links back only from the About page, once, as a
+// passing mention: no heading or section of its own, and the name appears once.
 // Structured data (JSON-LD) is not a visible link and is ignored.
 import fs from "node:fs";
 import path from "node:path";
@@ -20,6 +21,8 @@ if (!lib) {
 const host = new URL(lib).host.replace(/[.*+?^${}()|[\]\\]/g, (c) => "\\" + c);
 // Any quote style, with or without a scheme, any case; HTML attributes and Markdown links.
 const PORTFOLIO = new RegExp(`(href|src|action)\\s*=\\s*["']?(https?:)?//${host}|\\]\\((https?:)?//${host}`, "gi");
+// Headings that would give the portfolio a section of its own.
+const HEADING = /working library|own writing|portfolio|personal site/i;
 const ALLOWED = new Map([["/about/index.html", 1]]); // page → most links allowed
 
 const files = [];
@@ -38,6 +41,13 @@ for (const file of files) {
   const count = (text.match(PORTFOLIO) || []).length;
   const allowed = ALLOWED.get(rel) ?? 0;
   if (count > allowed) errors.push(`${rel}: ${count} link(s) to the portfolio, ${allowed} allowed`);
+  // A passing mention, never its own heading or section (owner correction, 13 December 2026).
+  for (const m of text.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)) {
+    const heading = m[1].replace(/<[^>]+>/g, "").trim();
+    if (HEADING.test(heading)) errors.push(`${rel}: heading "${heading}" gives the portfolio its own section`);
+  }
+  const mentions = (text.replace(/<[^>]+>/g, " ").match(/Working Library/g) || []).length;
+  if (mentions > allowed) errors.push(`${rel}: The Working Library named ${mentions} time(s), ${allowed} allowed`);
 }
 if (errors.length) {
   console.error(errors.map((e) => `ERROR ${e}`).join("\n"));
