@@ -70,7 +70,7 @@ The contact form, the discovery-call calendar and the health-check survey are Go
 
 ## Cross-links with The Working Library
 
-- This site links to Aaron's personal site in the footer, on About, from every service, industry and case study ("Go deeper in The Working Library"), and in the Organization's `sameAs`.
+- Owner correction, 13 December 2026: the site was pushing visitors to Aaron's personal site too hard. It now mentions The Working Library once, in passing, in the founder box on About: no heading or section of its own, no footer column, no further-reading links. The portfolio may link to ASMC freely. `npm run check:portfolio` enforces this in CI. The founder's Person structured data still names his site.
 - The Library's `/work/` section should link back to the agency site once the domain exists (a small change in the `library` repo: its services page and footer).
 - The Library's `/work/trades-home-improvement/` field guide isn't live yet, so this site links to the trades lab and the glazing note instead.
 

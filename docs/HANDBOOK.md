@@ -29,7 +29,7 @@ Written ten December 2026.
 | Services | Hub, plus CRM implementation, GoHighLevel setup and management, workflow automation, marketing systems and speed to lead, operations systems |
 | Industries | Hub, plus trades and home improvement, and home services |
 | Case studies | Hub, plus four cases: a UK glazing installer, a US home-improvement company, a speed-to-lead demo, an AI operations pilot. All are anonymised. |
-| Insights | Hub, plus four articles that link to The Working Library's field guides rather than copying them |
+| Insights | Hub, plus four short articles, each pointing to the related ASMC service |
 | Product | D'Workbench, described as an alpha in a shadow pilot and not for sale |
 
 The home page headline is "Every enquiry answered. Every job followed through."
