@@ -30,7 +30,9 @@ npm run icons        # redraw the ASMC logo and icons into public/
 
 ## Docs
 
-Start with **`docs/HANDBOOK.md`**. It covers what was built (PR #5), the structure, how the site is hosted and deployed, how to run and update it, and every open follow-up.
+**`docs/COMMERCIAL-CONSTITUTION.md` governs the public site** (purpose, positioning, copy, design, conversion, who decides what). Read it first; it wins over the other docs on tone and structure.
+
+Then **`docs/HANDBOOK.md`**. It covers what was built (PR #5), the structure, how the site is hosted and deployed, how to run and update it, and every open follow-up.
 
 - `docs/DECISIONS.md`: what was decided, the content rules, and what's still to do.
 - `docs/SEO.md`: what's built in, the tactics we don't use and why, and the launch to-do list.

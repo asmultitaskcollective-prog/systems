@@ -13,4 +13,7 @@ export default defineConfig({
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "always" },
   compressHTML: true,
+  // The live CSP (public/_headers) blocks inline scripts, so never inline a bundled script,
+  // however small (npm run check:csp guards this).
+  vite: { build: { assetsInlineLimit: 0 } },
 });
