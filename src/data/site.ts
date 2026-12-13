@@ -79,6 +79,7 @@ export const NAV = [
       { label: "Marketing to revenue", href: "/solutions/marketing-to-revenue/" },
       { label: "Systems modernisation", href: "/solutions/systems-modernisation/" },
       { label: "AI-assisted administration", href: "/solutions/ai-assisted-admin/" },
+      { label: "Knowledge capture", href: "/solutions/knowledge-capture/" },
       { label: "How we research platforms", href: "/research/" },
     ],
   },

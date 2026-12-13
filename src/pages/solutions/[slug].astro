@@ -39,7 +39,7 @@ const schema = [service(Astro.site, path, s.name, s.description, s.name, "Trade,
     <div class="section-head">
       <span class="eyebrow">The architecture</span>
       <h2>How the pieces connect.</h2>
-      <p>Choose a layer to see what it does, which platforms can run it, and how far we've built it. Each badge says honestly whether a part is in real use, tested, a prototype or a proposed extension.</p>
+      <p>Choose a layer to see what it does, which platforms can run it, and where we've built it. Each badge says whether a part has been delivered for clients, built and tested, is in development, or is built to order.</p>
     </div>
     <ol class="lifecycle" aria-label="The business lifecycle this system supports">
       {s.lifecycle.map((step) => <li>{step}</li>)}
@@ -120,7 +120,7 @@ const schema = [service(Astro.site, path, s.name, s.description, s.name, "Trade,
           </div>
         ))}
       </dl>
-      <p class="boundary"><b>Honest limits:</b> this is a representation of the system we build, not a screenshot of a client's account. Parts marked prototype or proposed are built when a client needs them, and tested before they go live.</p>
+      <p class="boundary"><b>About this page:</b> it shows the system we build, with made-up records, not a screenshot of a client's account. Parts marked built to order are mapped and designed, and built and tested to your requirements before they go live.</p>
     </div>
     <div>
       <span class="eyebrow">Related work</span>

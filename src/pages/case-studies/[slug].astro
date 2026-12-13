@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props as { c: CaseStudy };
 const path = `/case-studies/${c.slug}/`;
-const industry = INDUSTRIES.find((i) => i.slug === c.industry)!;
+const industry = c.industry ? INDUSTRIES.find((i) => i.slug === c.industry) : undefined;
 const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
 ---
 <Base path={path} crumbs={[{ name: "Case studies", path: "/case-studies/" }, { name: c.client, path }]} ogType="article">
@@ -39,8 +39,10 @@ const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
       <div class="side-box">
         <h2 class="h3">Services used</h2>
         <ul>{c.services.map((s) => { const x = serviceBySlug(s); return <li><a href={`/services/${x.slug}/`}>{x.name}</a></li>; })}</ul>
-        <h2 class="h3">Industry</h2>
-        <ul><li><a href={`/industries/${industry.slug}/`}>{industry.name}</a></li></ul>
+        {industry && <>
+          <h2 class="h3">Industry</h2>
+          <ul><li><a href={`/industries/${industry.slug}/`}>{industry.name}</a></li></ul>
+        </>}
         <h2 class="h3">Further reading</h2>
         <ul>{c.further.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </div>

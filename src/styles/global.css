@@ -523,6 +523,8 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .card-feature h2 { color: #fff; }
 .card-feature > p { max-width: 46rem; font-size: 1.05rem; }
 .card-grid-gap { margin-top: 1rem; }
+.card-span-2 { grid-column: span 2; }
+@media (max-width: 600px) { .card-span-2 { grid-column: auto; } }
 .card-status { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .lifecycle-dark { margin: 0.4rem 0 0; }
 .lifecycle-dark li { background: var(--dark-2); border-color: var(--dark-line); color: var(--dark-ink); }

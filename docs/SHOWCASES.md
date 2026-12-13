@@ -8,10 +8,19 @@ named here are internal: never copy client names or settings from them onto the 
 
 | Badge | Means | Minimum evidence |
 | --- | --- | --- |
-| In real use | Used in real client work or in ASMC's own business | A live system, or a completed or ongoing engagement on the case-studies page |
-| Built and tested | Built in the platform and tested end to end with made-up customers | A test report with pass results |
-| Prototype | Working version on practice data, not yet run in a real business | A build or demo that runs, but no real use |
-| Proposed extension | Designed and researched, built when a client needs it | A design or research note only |
+| Delivered | Built for clients in real projects, or running in ASMC's own business | A completed or ongoing client project, or ASMC's own live system |
+| Built and tested | Built and tested end to end, ready to deploy | A test report with pass results |
+| In development | Our own product or feature, still being developed | D'Workbench, or a feature switched off for now |
+| Built to order | Platform mapped and design ready; built to your requirements | A platform atlas or design note |
+
+Owner correction, 13 December 2026: rebuilds and migrations, such as the installer's move into GoHighLevel, are delivered work, not prototypes. The owner confirmed these projects:
+- the US sunroom company: a full end-to-end GoHighLevel build, using Zapier more than n8n
+- the UK rentals company: an actual GoHighLevel build
+- the UK installer: a migration between two trade job-management systems
+- a payments company: a knowledge-capture project
+- D'Workbench: the owner's own ERP
+
+Client names, the rentals campaign name and its city stay off the site.
 
 ## Sources (internal, December 2026)
 

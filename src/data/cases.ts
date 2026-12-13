@@ -20,7 +20,8 @@ export interface CaseStudy {
   status: string;
   outcome: string[];
   services: string[];
-  industry: string;
+  /** The industry page this case belongs to, if any. */
+  industry?: string;
   further: Link[];
 }
 
@@ -32,15 +33,16 @@ export const CASES: CaseStudy[] = [
     title: "Field visits that reach the CRM, and an account that stays tidy",
     seoTitle: "Case Study: GoHighLevel for a US Home-Improvement Company",
     description:
-      "CRM and automation work for a US home-improvement company: phone-friendly estimator forms, follow-up and escalation, reporting and a written CRM blueprint.",
+      "An end-to-end GoHighLevel build for a US home-improvement company: pipelines, estimator forms, follow-up and escalation, Zapier connections, reporting and a blueprint.",
     summary:
-      "CRM and automation work: phone-friendly field forms, follow-up and escalation, reporting, and a written blueprint for the account.",
+      "An end-to-end GoHighLevel build: phone-friendly field forms, follow-up and escalation, Zapier connections, reporting, and a written blueprint for the account.",
     challenge: [
       "Sales and estimating ran through the CRM, but it didn't always reflect what happened on site visits.",
       "Visit details could reach the office late, which slowed quotes and follow-up.",
       "As the account grew, naming, permissions and campaigns needed a shared set of rules.",
     ],
     built: [
+      "An end-to-end GoHighLevel build: pipelines, forms, calendars, follow-up and reporting, with Zapier connecting it to the business's other tools.",
       "Simple estimator forms that work from a phone, with a gentle reminder and escalation if a form isn't sent.",
       "Reporting dashboards and a short weekly summary for the owner.",
       "A CRM blueprint covering naming, permissions, calendars and campaign logic.",
@@ -51,7 +53,7 @@ export const CASES: CaseStudy[] = [
       "Made the field step as easy as possible, so it actually gets done.",
       "Wrote the blueprint so the account stays consistent after handover.",
     ],
-    tools: ["GoHighLevel", "Forms and SMS", "Calendars", "Dashboards"],
+    tools: ["GoHighLevel", "Zapier", "Forms and SMS", "Calendars", "Dashboards"],
     role: "Remote CRM and automation support, working directly with the owner.",
     status: "Completed engagement.",
     outcome: [
@@ -139,6 +141,111 @@ export const CASES: CaseStudy[] = [
     services: ["crm-implementation", "operations-systems"],
     industry: "trades-home-improvement",
     further: [{ href: LIBRARY.note("admin-reliable-operations"), label: "Note: the ownership method behind it" }],
+  },
+  {
+    slug: "uk-installer-migrations",
+    client: "A UK window and door installer",
+    kicker: "CRM migration · UK",
+    title: "Two system moves, and no job lost on the way",
+    seoTitle: "Case Study: CRM Migration and GoHighLevel Rebuild for a UK Installer",
+    description:
+      "How ASMC moved a UK installer between two trade job-management systems, then rebuilt the operation in GoHighLevel: quote flows, job stages, ownership and history mapped.",
+    summary:
+      "A migration between two trade job-management systems, then a rebuild of the whole operation in GoHighLevel, tested end to end before handover.",
+    challenge: [
+      "The business had outgrown its first job-management system, and moving meant carrying live quotes, jobs and history across without dropping any.",
+      "Later, it wanted the sales and follow-up strengths of GoHighLevel without losing how its jobs actually run.",
+    ],
+    built: [
+      "The move between job-management systems: quote flows, job stages and folder logic rebuilt, with statuses, task ownership and exception paths mapped across.",
+      "A rebuild of the operation in GoHighLevel: sales and delivery pipelines, enquiry replies, survey booking, quote to deposit, and alerts when something stalls.",
+      "Every change logged with how to undo it, and a plain-English user manual.",
+    ],
+    how: [
+      "Mapped how the business really ran before moving anything.",
+      "Moved stage by stage, checking old against new.",
+      "Tested the GoHighLevel rebuild end to end with made-up customers who behave like real ones.",
+    ],
+    tools: ["CRM migration", "GoHighLevel", "n8n", "SOPs and user manual"],
+    role: "Led the mapping, migration and rebuild, working remotely with the office team.",
+    status: "Migration completed. GoHighLevel rebuild built and tested.",
+    outcome: [
+      "Live work moved between systems with its statuses, owners and history intact.",
+      "The GoHighLevel rebuild replaces reminders people had to remember with tasks, emails and alerts the system sends itself.",
+      "We don't publish customer names, prices or figures from this engagement.",
+    ],
+    services: ["crm-implementation", "gohighlevel"],
+    industry: "trades-home-improvement",
+    further: [{ href: LIBRARY.ghlAdmin, label: "Manual: the GHL Admin's Build (G015)" }],
+  },
+  {
+    slug: "payments-knowledge-base",
+    client: "A payments company",
+    kicker: "Knowledge capture · payments",
+    title: "Expert know-how turned into a knowledge base the team can use",
+    seoTitle: "Case Study: Knowledge Base and SOPs for a Payments Company",
+    description:
+      "Knowledge capture for a payment processing company: processor guides, troubleshooting, onboarding and escalation workflows written into one internal knowledge base.",
+    summary:
+      "An internal knowledge base for a payments support team: processor guides, troubleshooting, onboarding and escalation paths, written up from what experienced staff knew.",
+    challenge: [
+      "Support answers depended on a few experienced people and scattered notes.",
+      "New team members needed weeks of shadowing, and escalations were handled differently each time.",
+    ],
+    built: [
+      "Processor guides covering what the team needs to know about each payment provider.",
+      "Troubleshooting guides that walk through common problems step by step.",
+      "Onboarding material for new team members.",
+      "Escalation workflows saying who handles what, and when.",
+    ],
+    how: [
+      "Captured knowledge from the people doing the work and from the cases they handled.",
+      "Wrote it plainly, organised around the questions people actually ask.",
+      "Kept sensitive details out of shared pages.",
+    ],
+    tools: ["Knowledge base", "SOPs", "Troubleshooting guides", "Escalation paths"],
+    role: "Wrote and organised the knowledge base, working inside the support team.",
+    status: "Completed project.",
+    outcome: [
+      "The team has one place to look for procedures, troubleshooting and escalation.",
+      "New starters learn from written guides instead of relying on one person.",
+    ],
+    services: ["operations-systems"],
+    further: [{ href: LIBRARY.note("structured-data-before-ai"), label: "Note: structured data before AI" }],
+  },
+  {
+    slug: "dworkbench-erp",
+    client: "ASMC's own product",
+    kicker: "Own product · trades",
+    title: "D'Workbench: a job-centred ERP for trade businesses",
+    seoTitle: "D'Workbench: Building a Job-Centred ERP for Trade Businesses",
+    description:
+      "How ASMC is building D'Workbench, a job-centred ERP for trades: a shared inbox and CRM where every conversation lands on its job, and an AI assistant follows your rules.",
+    summary:
+      "Our own job-centred ERP for trade businesses, built after seeing how many trades run their jobs across spreadsheets and separate tools.",
+    challenge: [
+      "Trade businesses we worked with kept running jobs across spreadsheets, inboxes and separate tools, with nothing tying a conversation to its job.",
+      "Systematising one business's spreadsheets and separate tools was the push to turn the idea into a real build.",
+    ],
+    built: [
+      "A shared inbox and CRM where every email, call and note lands on its customer and job.",
+      "Job history imported from a legacy CRM, so the system starts with the past, not a blank page.",
+      "An AI assistant that works inside the business's rules, with a person approving what it sends.",
+    ],
+    how: [
+      "Designed around the job, not the contact, because that's how trades think.",
+      "Tested alongside real trade work before offering it more widely.",
+    ],
+    tools: ["Job-centred CRM", "Shared inbox", "Supabase", "AI assistant"],
+    role: "Designed and built by ASMC.",
+    status: "Alpha, in development. Demos on practice data.",
+    outcome: [
+      "Proves we can design and build a custom system from scratch, not only configure existing platforms.",
+      "Not for sale yet: we recommend proven tools to clients first.",
+    ],
+    services: ["operations-systems", "crm-implementation"],
+    industry: "trades-home-improvement",
+    further: [{ href: "/dworkbench/", label: "About D'Workbench" }, { href: LIBRARY.dworkbenchManual, label: "Manual: the job-centred ERP (G019)" }],
   },
   {
     slug: "speed-to-lead-demo",

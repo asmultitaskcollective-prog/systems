@@ -61,12 +61,12 @@ const schema = [
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">What we build</span>
-      <h2>Complete systems, not loose automations.</h2>
-      <p>Six connected systems for service businesses. Each one is shown layer by layer, with every part labelled honestly as in real use, tested, a prototype or a proposed extension.</p>
+      <h2>Complete systems, built for you.</h2>
+      <p>Running the business on Excel, WhatsApp and an old CRM? You don't have to become a system builder. We migrate, capture what your team knows and build the CRM around you. Here are seven systems we build, shown layer by layer.</p>
     </div>
-    <div class="card-grid">
+    <div class="card-grid card-grid-4">
       {SHOWCASES.map((s) => (
-        <a class:list={["card", { "card-accent": s.flagship }]} href={`/solutions/${s.slug}/`}>
+        <a class:list={["card", { "card-accent card-span-2": s.flagship }]} href={`/solutions/${s.slug}/`}>
           <span class="kicker">{s.kicker}</span>
           <h3>{s.name}</h3>
           <p>{s.summary}</p>

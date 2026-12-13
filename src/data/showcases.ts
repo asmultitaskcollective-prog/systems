@@ -1,16 +1,16 @@
-// Infrastructure showcases: six complete systems ASMC builds, shown as connected layers.
-// Each one says plainly what has been built and tested, what is a prototype and what is a
-// proposed extension (see STATUS). Every record shown is made up. No client is named, and no
+// Infrastructure showcases: seven complete systems ASMC builds, shown as connected layers.
+// Each layer says whether it has been delivered for clients, built and tested, is in
+// development or is built to order (see STATUS). Every record shown is made up. No client is named, and no
 // client's own software is named. Sources for each status are listed in docs/SHOWCASES.md.
 
 export type Status = "live" | "tested" | "prototype" | "proposed";
 
 /** How far each part has got. Shown as a badge wherever a part is listed. */
 export const STATUS: Record<Status, { label: string; detail: string }> = {
-  live: { label: "In real use", detail: "Used in real client work or in ASMC's own business." },
-  tested: { label: "Built and tested", detail: "Built in the platform and tested end to end with made-up customers." },
-  prototype: { label: "Prototype", detail: "Working version on practice data, not yet run in a real business." },
-  proposed: { label: "Proposed extension", detail: "Designed and researched, built when a client needs it." },
+  live: { label: "Delivered", detail: "Built for clients in real projects, or running in ASMC's own business." },
+  tested: { label: "Built and tested", detail: "Built and tested end to end, ready to deploy." },
+  prototype: { label: "In development", detail: "Our own product or feature, still being developed." },
+  proposed: { label: "Built to order", detail: "Platform mapped and design ready; built to your requirements." },
 };
 
 export type Tier = "in" | "core" | "engine" | "out" | "oversight";
@@ -84,14 +84,14 @@ export const SHOWCASES: Showcase[] = [
     lifecycle: ["Enquiry", "Reply", "Booked", "Quoted", "Deposit", "Delivered", "Paid", "Reviewed"],
     layers: [
       { id: "web", tier: "in", name: "Website and forms", platforms: "Your site, GoHighLevel forms", role: "Every form creates a contact, records where it came from and opens a deal. Nothing waits in an inbox.", status: "live" },
-      { id: "ads", tier: "in", name: "Ad and listing leads", platforms: "Meta lead forms, Google, directories", role: "Leads from campaigns and listings land in the same pipeline with their source attached. We connect the ads; we don't run them.", status: "proposed" },
-      { id: "calls", tier: "in", name: "Calls and messages", platforms: "Phone, SMS, email, chat", role: "Conversations sit on the customer's record, so whoever picks up can see the whole history.", status: "proposed" },
-      { id: "crm", tier: "core", name: "GoHighLevel CRM", platforms: "Contacts, pipelines, calendars, conversations", role: "The single record of every customer and job: one owner and one dated next step on each, from enquiry to paid.", status: "tested" },
-      { id: "flows", tier: "engine", name: "Workflows and rules", platforms: "GoHighLevel workflows, n8n", role: "Instant replies, chases that stop when someone books, round-robin surveys, deposit requests on a stage change, and checks for anything stuck.", status: "tested" },
-      { id: "book", tier: "out", name: "Booking and scheduling", platforms: "GoHighLevel calendars", role: "Booking links in every reply. A booking moves the deal on and skips anyone already busy.", status: "tested" },
-      { id: "quote", tier: "out", name: "Quotes and deposits", platforms: "GoHighLevel estimates, agreements, invoices", role: "Quote, signature and deposit request in one flow, chased automatically if nothing happens.", status: "tested" },
-      { id: "jobs", tier: "out", name: "Delivery and aftercare", platforms: "Operations pipeline", role: "Orders, fitting days, remedials and review requests as stages with owners, so a sale becomes a finished job.", status: "tested" },
-      { id: "watch", tier: "oversight", name: "Exceptions and reporting", platforms: "Dashboards, daily digest, AI-assisted checks", role: "One “needs attention” list each morning, and a person decides anything that matters.", status: "prototype" },
+      { id: "ads", tier: "in", name: "Ad and listing leads", platforms: "Meta lead forms, Google, directories", role: "Leads from campaigns and listings land in the same pipeline with their source attached. We connect the ads; we don't run them.", status: "live" },
+      { id: "calls", tier: "in", name: "Calls and messages", platforms: "Phone, SMS, email, chat", role: "Conversations sit on the customer's record, so whoever picks up can see the whole history.", status: "live" },
+      { id: "crm", tier: "core", name: "GoHighLevel CRM", platforms: "Contacts, pipelines, calendars, conversations", role: "The single record of every customer and job: one owner and one dated next step on each, from enquiry to paid.", status: "live" },
+      { id: "flows", tier: "engine", name: "Workflows and rules", platforms: "GoHighLevel workflows, Zapier, n8n", role: "Instant replies, chases that stop when someone books, round-robin surveys, deposit requests on a stage change, and checks for anything stuck.", status: "live" },
+      { id: "book", tier: "out", name: "Booking and scheduling", platforms: "GoHighLevel calendars", role: "Booking links in every reply. A booking moves the deal on and skips anyone already busy.", status: "live" },
+      { id: "quote", tier: "out", name: "Quotes and deposits", platforms: "GoHighLevel estimates, agreements, invoices", role: "Quote, signature and deposit request in one flow, chased automatically if nothing happens.", status: "live" },
+      { id: "jobs", tier: "out", name: "Delivery and aftercare", platforms: "Operations pipeline", role: "Orders, fitting days, remedials and review requests as stages with owners, so a sale becomes a finished job.", status: "live" },
+      { id: "watch", tier: "oversight", name: "Exceptions and reporting", platforms: "Dashboards, daily digest, AI-assisted checks", role: "One “needs attention” list each morning, and a person decides anything that matters.", status: "live" },
     ],
     preview: {
       title: "Sales pipeline · this week",
@@ -129,22 +129,22 @@ export const SHOWCASES: Showcase[] = [
     ],
     alternatives: [
       { layer: "CRM", flagship: "GoHighLevel", options: "Your current CRM or trade job-management system, if it can do the job" },
-      { layer: "Automation", flagship: "GoHighLevel workflows, n8n", options: "Zapier, Make" },
+      { layer: "Automation", flagship: "GoHighLevel workflows, Zapier", options: "n8n, Make" },
       { layer: "Payments", flagship: "GoHighLevel invoices", options: "Your existing payment and accounting tools" },
     ],
     services: ["gohighlevel", "crm-implementation", "speed-to-lead"],
-    cases: ["uk-glazing-installer", "speed-to-lead-demo"],
+    cases: ["us-home-improvement", "uk-property-rentals", "uk-installer-migrations"],
   },
   {
     slug: "connected-systems",
     name: "Connected business systems",
-    kicker: "n8n · APIs · webhooks",
+    kicker: "Zapier · n8n · APIs",
     flagship: false,
     summary:
       "Your existing tools talking to each other: clean data in, the right task out, and an alert when anything fails, without replacing what already works.",
-    seoTitle: "Software Integration with n8n, APIs and Webhooks",
+    seoTitle: "Software Integration with Zapier, n8n, APIs and Webhooks",
     description:
-      "Connect the CRM, accounting, messaging and job tools you already use with n8n, APIs and webhooks: clean data, the right task created, and an alert when anything fails.",
+      "Connect the CRM, accounting, messaging and job tools you already use with Zapier, n8n, APIs and webhooks: clean data in, the right task out, and alerts on failure.",
     h1: "Your tools, connected. Nothing retyped.",
     lede:
       "Most businesses don't need new software. They need the software they have to pass information along: the enquiry to the CRM, the order problem to the office, the paid invoice to the job. We build those connections, and we build them to say so when they break.",
@@ -156,11 +156,11 @@ export const SHOWCASES: Showcase[] = [
     ],
     lifecycle: ["Event happens", "Data cleaned", "Rules applied", "Right system updated", "Person told", "Failure caught"],
     layers: [
-      { id: "events", tier: "in", name: "Events and imports", platforms: "Webhooks, spreadsheets, form posts", role: "A form, a status change or a file of leads starts the flow.", status: "tested" },
-      { id: "crm", tier: "core", name: "System of record", platforms: "GoHighLevel, or the CRM you already use", role: "The one place each customer and job lives. Everything else reads from it or writes back to it.", status: "tested" },
-      { id: "n8n", tier: "engine", name: "Orchestration", platforms: "n8n, GoHighLevel workflows", role: "Cleans names, phones and emails, drops duplicates, updates the record instead of copying it, and routes work by rules.", status: "tested" },
-      { id: "api", tier: "engine", name: "APIs and webhooks", platforms: "REST APIs, private integrations", role: "Least-privilege connections, so each tool can only touch what it needs.", status: "tested" },
-      { id: "tasks", tier: "out", name: "Tasks and alerts", platforms: "CRM tasks, email", role: "A supplier problem becomes an office task in seconds, with the job attached.", status: "tested" },
+      { id: "events", tier: "in", name: "Events and imports", platforms: "Webhooks, spreadsheets, form posts", role: "A form, a status change or a file of leads starts the flow.", status: "live" },
+      { id: "crm", tier: "core", name: "System of record", platforms: "GoHighLevel, or the CRM you already use", role: "The one place each customer and job lives. Everything else reads from it or writes back to it.", status: "live" },
+      { id: "n8n", tier: "engine", name: "Orchestration", platforms: "Zapier, Make, n8n, GoHighLevel workflows", role: "Cleans names, phones and emails, drops duplicates, updates the record instead of copying it, and routes work by rules.", status: "live" },
+      { id: "api", tier: "engine", name: "APIs and webhooks", platforms: "REST APIs, private integrations", role: "Least-privilege connections, so each tool can only touch what it needs.", status: "live" },
+      { id: "tasks", tier: "out", name: "Tasks and alerts", platforms: "CRM tasks, email", role: "A supplier problem becomes an office task in seconds, with the job attached.", status: "live" },
       { id: "finance", tier: "out", name: "Accounting and payments", platforms: "Xero, QuickBooks, Stripe", role: "Paid invoices and deposits reflected on the job, so nobody asks “has this been paid?”", status: "proposed" },
       { id: "errors", tier: "oversight", name: "Error watch", platforms: "Central error workflow", role: "Any failed run becomes a task due today, so a broken connection is fixed before it costs a job.", status: "tested" },
     ],
@@ -196,12 +196,12 @@ export const SHOWCASES: Showcase[] = [
       "Notes on each connection's access and how to revoke it",
     ],
     alternatives: [
-      { layer: "Orchestration", flagship: "n8n", options: "Zapier, Make, Google Apps Script" },
+      { layer: "Orchestration", flagship: "Zapier, n8n", options: "Make, Google Apps Script, Power Automate" },
       { layer: "System of record", flagship: "GoHighLevel", options: "Your existing CRM or database" },
       { layer: "Accounting", flagship: "Xero", options: "QuickBooks, your current finance system" },
     ],
     services: ["workflow-automation", "operations-systems"],
-    cases: ["uk-glazing-installer"],
+    cases: ["us-home-improvement", "uk-glazing-installer"],
   },
   {
     slug: "management-reporting",
@@ -224,13 +224,13 @@ export const SHOWCASES: Showcase[] = [
     ],
     lifecycle: ["Data collected", "Cleaned and joined", "Measured", "Exceptions flagged", "Reviewed weekly"],
     layers: [
-      { id: "sources", tier: "in", name: "Your data", platforms: "CRM, spreadsheets, job tools", role: "Read where it already lives. Nobody re-enters anything for the report.", status: "tested" },
-      { id: "model", tier: "core", name: "One set of definitions", platforms: "Google Sheets, Excel, a small database", role: "Agreed meanings for “lead”, “won” and “late”, so every number means one thing.", status: "proposed" },
+      { id: "sources", tier: "in", name: "Your data", platforms: "CRM, spreadsheets, job tools", role: "Read where it already lives. Nobody re-enters anything for the report.", status: "live" },
+      { id: "model", tier: "core", name: "One set of definitions", platforms: "Google Sheets, Excel, a small database", role: "Agreed meanings for “lead”, “won” and “late”, so every number means one thing.", status: "live" },
       { id: "refresh", tier: "engine", name: "Scheduled refresh", platforms: "n8n, scheduled exports", role: "Data refreshed on a timetable, not by hand.", status: "tested" },
       { id: "digest", tier: "out", name: "Daily exceptions digest", platforms: "Email or CRM task", role: "Each weekday morning: the deals and jobs that haven't moved, and who owns them.", status: "live" },
-      { id: "dash", tier: "out", name: "Owner dashboard", platforms: "GoHighLevel dashboards, Looker Studio", role: "Pipeline, conversion by source, jobs in progress and money due, on one screen.", status: "prototype" },
+      { id: "dash", tier: "out", name: "Owner dashboard", platforms: "GoHighLevel dashboards, Looker Studio", role: "Pipeline, conversion by source, jobs in progress and money due, on one screen.", status: "live" },
       { id: "bi", tier: "out", name: "Deeper analysis", platforms: "Power BI, Excel", role: "For larger teams: trends, margins and forecasting in Power BI or a well-built workbook.", status: "proposed" },
-      { id: "review", tier: "oversight", name: "Weekly review", platforms: "A short written summary", role: "What changed, what's at risk and what to decide, in plain language.", status: "prototype" },
+      { id: "review", tier: "oversight", name: "Weekly review", platforms: "A short written summary", role: "What changed, what's at risk and what to decide, in plain language.", status: "live" },
     ],
     preview: {
       title: "Needs attention · Monday 07:30",
@@ -267,7 +267,7 @@ export const SHOWCASES: Showcase[] = [
       { layer: "Refresh", flagship: "n8n", options: "Scheduled exports, Power Automate" },
     ],
     services: ["operations-systems", "crm-implementation"],
-    cases: ["uk-glazing-installer", "uk-property-rentals"],
+    cases: ["us-home-improvement", "uk-glazing-installer"],
   },
   {
     slug: "marketing-to-revenue",
@@ -290,12 +290,12 @@ export const SHOWCASES: Showcase[] = [
     ],
     lifecycle: ["Click or call", "Lead captured", "Source recorded", "Fast reply", "Booked", "Won", "Paid", "Reported by source"],
     layers: [
-      { id: "channels", tier: "in", name: "Channels", platforms: "Website, Meta and Google lead forms, listings, referrals", role: "Every channel feeds one pipeline. Your agency or team keeps running the ads.", status: "prototype" },
-      { id: "tracking", tier: "in", name: "Source tracking", platforms: "UTM tags, hidden form fields, GA4", role: "Each lead keeps the campaign and channel it came from.", status: "tested" },
-      { id: "crm", tier: "core", name: "CRM pipeline", platforms: "GoHighLevel", role: "The source stays on the contact and the deal, all the way to won or lost.", status: "tested" },
-      { id: "speed", tier: "engine", name: "Speed to lead", platforms: "GoHighLevel workflows", role: "A reply in under a minute, a booking link, and follow-up that stops when they book.", status: "tested" },
-      { id: "nurture", tier: "out", name: "Nurture and reviews", platforms: "Email and SMS sequences", role: "Not-ready leads get useful follow-up; finished jobs get a review request.", status: "prototype" },
-      { id: "report", tier: "out", name: "Revenue by source", platforms: "Dashboards, Looker Studio", role: "Leads, bookings, wins and payments by channel, not just clicks.", status: "prototype" },
+      { id: "channels", tier: "in", name: "Channels", platforms: "Website, Meta and Google lead forms, listings, referrals", role: "Every channel feeds one pipeline. Your agency or team keeps running the ads.", status: "live" },
+      { id: "tracking", tier: "in", name: "Source tracking", platforms: "UTM tags, hidden form fields, GA4", role: "Each lead keeps the campaign and channel it came from.", status: "live" },
+      { id: "crm", tier: "core", name: "CRM pipeline", platforms: "GoHighLevel", role: "The source stays on the contact and the deal, all the way to won or lost.", status: "live" },
+      { id: "speed", tier: "engine", name: "Speed to lead", platforms: "GoHighLevel workflows", role: "A reply in under a minute, a booking link, and follow-up that stops when they book.", status: "live" },
+      { id: "nurture", tier: "out", name: "Nurture and reviews", platforms: "Email and SMS sequences", role: "Not-ready leads get useful follow-up; finished jobs get a review request.", status: "live" },
+      { id: "report", tier: "out", name: "Revenue by source", platforms: "Dashboards, Looker Studio", role: "Leads, bookings, wins and payments by channel, not just clicks.", status: "live" },
       { id: "feedback", tier: "oversight", name: "Feedback to ad platforms", platforms: "Conversion imports", role: "Sending real outcomes back to the ad platforms, where the client's agency wants it.", status: "proposed" },
     ],
     preview: {
@@ -340,30 +340,30 @@ export const SHOWCASES: Showcase[] = [
   {
     slug: "systems-modernisation",
     name: "Business systems modernisation",
-    kicker: "Spreadsheets · legacy CRM · migration",
+    kicker: "Excel · WhatsApp · CRM migration",
     flagship: false,
     summary:
-      "Map how the business really runs today, keep what works, fix what doesn't, and move to a better system only where it's worth it, with nothing lost on the way.",
+      "Running on spreadsheets, WhatsApp and an old CRM? We map how the business really works and move it into one system for you, with nothing lost on the way.",
     seoTitle: "Business Systems Modernisation and CRM Migration",
     description:
       "Move from spreadsheets and disconnected tools to one working system: discovery, process mapping, clean-up and a careful migration, only where a change is justified.",
-    h1: "From spreadsheets and workarounds to one working system.",
+    h1: "From Excel and WhatsApp to one working system. We do the technical part.",
     lede:
-      "Many trade businesses run on a CRM nobody fully uses, a stack of spreadsheets and a few people who know where everything is. We start by finding out how the work really flows, then improve, connect or replace only what needs it.",
+      "Plenty of good businesses run on Excel, WhatsApp chats and a CRM nobody fully uses. Owners shouldn't have to become system builders to fix that. We find out how the work really flows, then migrate, rebuild or connect it for you, and we've moved businesses between systems before.",
     problem: [
-      "Key information lives in spreadsheets and people's heads.",
+      "Jobs are agreed in WhatsApp and tracked in Excel.",
+      "Key information lives in people's heads.",
       "The current system has features nobody switched on.",
-      "Moving to new software feels risky and expensive.",
-      "Nobody has written down how the business actually works.",
+      "Moving to new software feels risky, and nobody has time to do it.",
     ],
     lifecycle: ["Discover", "Map", "Decide", "Clean", "Build or improve", "Migrate", "Hand over"],
     layers: [
       { id: "current", tier: "in", name: "What you have now", platforms: "Spreadsheets, current CRM, job tools, inboxes", role: "We inventory every tool and what it's really used for, with read-only access.", status: "live" },
       { id: "map", tier: "core", name: "Process map", platforms: "Written stages, owners and rules", role: "How an enquiry becomes a paid job today, step by step, including the workarounds.", status: "live" },
       { id: "decide", tier: "engine", name: "Keep, improve or replace", platforms: "A written recommendation", role: "Improve what can be improved; recommend a move only where the current tool can't do the job.", status: "live" },
-      { id: "clean", tier: "engine", name: "Data clean-up", platforms: "n8n, spreadsheets", role: "Duplicates merged, fields standardised, rows that can't be used set aside, before anything moves.", status: "tested" },
-      { id: "build", tier: "out", name: "New or improved system", platforms: "GoHighLevel, or your existing platform", role: "Built and tested against how your business works, with made-up customers first.", status: "tested" },
-      { id: "migrate", tier: "out", name: "Staged migration", platforms: "Parallel running, checklists", role: "Old and new run side by side until the numbers match, then the old one is retired.", status: "proposed" },
+      { id: "clean", tier: "engine", name: "Data clean-up", platforms: "n8n, spreadsheets", role: "Duplicates merged, fields standardised, rows that can't be used set aside, before anything moves.", status: "live" },
+      { id: "build", tier: "out", name: "New or improved system", platforms: "GoHighLevel, or your existing platform", role: "Built and tested against how your business works, with made-up customers first.", status: "live" },
+      { id: "migrate", tier: "out", name: "Staged migration", platforms: "Parallel running, checklists", role: "Statuses, stages, ownership and history mapped across, old and new checked side by side, then the old one retired.", status: "live" },
       { id: "docs", tier: "oversight", name: "Documentation", platforms: "SOPs, user manual, change log", role: "Written so someone new could run it, or rebuild it.", status: "live" },
     ],
     preview: {
@@ -403,7 +403,7 @@ export const SHOWCASES: Showcase[] = [
       { layer: "Job management", flagship: "GoHighLevel pipelines", options: "Trade job-management systems, ServiceTitan" },
     ],
     services: ["crm-implementation", "operations-systems"],
-    cases: ["us-home-improvement", "uk-glazing-installer"],
+    cases: ["uk-installer-migrations", "us-home-improvement"],
   },
   {
     slug: "ai-assisted-admin",
@@ -472,7 +472,74 @@ export const SHOWCASES: Showcase[] = [
       { layer: "Workspace", flagship: "Your CRM", options: "D'Workbench, once it's out of alpha" },
     ],
     services: ["workflow-automation", "operations-systems"],
-    cases: ["ai-operations-pilot"],
+    cases: ["ai-operations-pilot", "payments-knowledge-base"],
+  },
+  {
+    slug: "knowledge-capture",
+    name: "Knowledge capture",
+    kicker: "SOPs · knowledge base · training",
+    flagship: false,
+    summary:
+      "What your best people know, written down where everyone can find it: procedures, troubleshooting, onboarding and escalation paths, ready for a new starter or an AI assistant.",
+    seoTitle: "Knowledge Capture: SOPs, Knowledge Bases and Training",
+    description:
+      "Turn what your best people know into a knowledge base the team can use: SOPs, troubleshooting guides, onboarding and escalation paths, written and organised for you.",
+    h1: "What your best people know, written down for everyone.",
+    lede:
+      "In many businesses the real procedures live in one person's head, a WhatsApp group and old emails. When that person is busy or leaves, the business slows down. We interview, observe and write it up into a knowledge base your team, and your AI tools, can actually use.",
+    problem: [
+      "The same questions get asked every week.",
+      "New starters learn by shadowing one busy person.",
+      "Escalations depend on who happens to be around.",
+      "AI tools can't help because nothing is written down.",
+    ],
+    lifecycle: ["Interview", "Observe", "Write", "Organise", "Review", "Train", "Keep current"],
+    layers: [
+      { id: "sources", tier: "in", name: "Where the knowledge lives", platforms: "People, chats, emails, old documents", role: "We gather it from the people who do the work, and from the messages and files they rely on.", status: "live" },
+      { id: "kb", tier: "core", name: "Knowledge base", platforms: "Notion, Google Workspace, help-centre platforms", role: "One searchable home for procedures, guides and answers, organised the way your team looks for things.", status: "live" },
+      { id: "sops", tier: "engine", name: "SOPs and decision paths", platforms: "Written procedures, checklists", role: "Step-by-step procedures, troubleshooting guides and escalation paths, written plainly.", status: "live" },
+      { id: "onboard", tier: "out", name: "Onboarding and training", platforms: "Guides, walkthroughs, handover calls", role: "New starters work from the guides instead of waiting for someone to show them.", status: "live" },
+      { id: "ai", tier: "out", name: "AI-ready answers", platforms: "Claude, ChatGPT", role: "The same knowledge base gives an AI assistant the context to draft answers inside your rules.", status: "tested" },
+      { id: "upkeep", tier: "oversight", name: "Keeping it current", platforms: "Owners, review dates, change log", role: "Each page has an owner and a review date, so the knowledge base doesn't go stale.", status: "live" },
+    ],
+    preview: {
+      title: "Knowledge base · support team",
+      meta: "sample data",
+      rows: [
+        { dot: "green", label: "Onboarding: first week checklist", sub: "owner: team lead · reviewed this month", tag: "guide" },
+        { dot: "blue", label: "Troubleshooting: payment declined", sub: "decision path · 6 steps", tag: "sop" },
+        { dot: "amber", label: "Escalation: urgent customer issue", sub: "who to call, in what order", tag: "escalate" },
+        { dot: "red", label: "Supplier returns process", sub: "review overdue · owner reminded", tag: "review" },
+      ],
+      foot: "Every page has an owner and a review date.",
+    },
+    sequence: {
+      trigger: "A new starter hits an unusual customer problem",
+      steps: [
+        { system: "Knowledge base", action: "They search and find the troubleshooting guide" },
+        { system: "Guide", action: "A decision path walks them to the likely fix" },
+        { system: "Escalation path", action: "If it's not solved, it says exactly who to contact" },
+        { system: "Owner", action: "Gaps found are added, so the next person finds the answer" },
+      ],
+    },
+    approvals: [
+      "The people who do the work review every procedure before it's published.",
+      "Sensitive details stay out of shared pages.",
+      "Each page has a named owner.",
+    ],
+    receive: [
+      "A knowledge base organised around how your team works",
+      "Written SOPs, troubleshooting guides and escalation paths",
+      "Onboarding material for new starters",
+      "A simple routine for keeping it current",
+    ],
+    alternatives: [
+      { layer: "Knowledge base", flagship: "Notion", options: "Google Workspace, SharePoint, Confluence, help-centre platforms" },
+      { layer: "Training", flagship: "Written guides and walkthroughs", options: "Recorded videos, your learning platform" },
+      { layer: "AI assistant", flagship: "Claude", options: "ChatGPT, your existing assistant" },
+    ],
+    services: ["operations-systems", "workflow-automation"],
+    cases: ["payments-knowledge-base", "us-home-improvement"],
   },
 ];
 
@@ -483,14 +550,14 @@ export const showcasesForService = (service: string) => SHOWCASES.filter((s) => 
 
 /** The tool-agnostic capability matrix on /solutions/. */
 export const PLATFORM_MATRIX: { layer: string; flagship: string; used: string; researched: string }[] = [
-  { layer: "CRM and pipelines", flagship: "GoHighLevel", used: "Keap, Salesforce Sales Cloud, trade job-management systems", researched: "" },
-  { layer: "Automation and integration", flagship: "GoHighLevel workflows, n8n", used: "Zapier, Make, Google Apps Script, webhooks and APIs", researched: "" },
+  { layer: "CRM and pipelines", flagship: "GoHighLevel", used: "Keap, Salesforce Sales Cloud, trade job-management systems (including a migration between two)", researched: "" },
+  { layer: "Automation and integration", flagship: "GoHighLevel workflows, Zapier, n8n", used: "Make, Google Apps Script, webhooks and APIs", researched: "" },
   { layer: "Lead sources and tracking", flagship: "GoHighLevel forms and calendars", used: "Google Analytics 4, Meta lead forms", researched: "Meta Ads Manager" },
   { layer: "Reporting", flagship: "GoHighLevel dashboards, Looker Studio", used: "Google Sheets, Excel", researched: "Power BI" },
-  { layer: "Data", flagship: "Supabase", used: "Google Sheets", researched: "" },
+  { layer: "Data", flagship: "Supabase", used: "Google Sheets, Excel", researched: "" },
   { layer: "Finance and payments", flagship: "GoHighLevel invoices and payments", used: "Xero", researched: "" },
   { layer: "Job and operations management", flagship: "GoHighLevel pipelines, D'Workbench (alpha)", used: "Trade job-management systems", researched: "ServiceTitan" },
-  { layer: "ERP", flagship: "", used: "", researched: "SAP" },
-  { layer: "Knowledge and procedures", flagship: "Notion", used: "Google Workspace, Obsidian", researched: "" },
+  { layer: "ERP", flagship: "D'Workbench, our own job-centred ERP (in development)", used: "", researched: "SAP" },
+  { layer: "Knowledge and procedures", flagship: "Notion", used: "Google Workspace, Obsidian, help-centre platforms", researched: "" },
   { layer: "AI-assisted work", flagship: "Claude, with approval checkpoints", used: "Claude Code, ChatGPT, Codex", researched: "" },
 ];

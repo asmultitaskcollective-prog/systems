@@ -30,7 +30,7 @@ const core: PageMeta[] = [
     path: "/solutions/",
     title: "Solutions: Connected CRM, Automation and Reporting Systems",
     description:
-      "Six connected systems ASMC builds for service businesses, from a GoHighLevel CRM to integrations, reporting and AI-assisted admin, with each part's maturity shown.",
+      "Seven systems ASMC builds for service businesses: GoHighLevel CRM, migration, integrations, reporting, knowledge capture and AI-assisted admin, done for you.",
     og: { kicker: "Solutions", title: "Systems you can see before you buy them" },
     section: "solution",
     priority: 0.95,
