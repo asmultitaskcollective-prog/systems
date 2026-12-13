@@ -95,12 +95,12 @@ export const CASES: CaseStudy[] = [
     status: "Completed engagement.",
     outcome: [
       "Each landlord enquiry carries its source and its stage.",
-      "The team can see which channels lead to conversations.",
+      "Source tracking and reporting were set up so channels could be compared.",
       "We don't publish figures from this engagement.",
     ],
     services: ["gohighlevel", "speed-to-lead"],
     industry: "property-rentals",
-    further: [{ href: LIBRARY.note("landlord-list-open-rate"), label: "Note: what worked on a landlord email list" }],
+    further: [{ href: LIBRARY.note("local-seo-beats-national"), label: "Note: local SEO beats national" }],
   },
   {
     slug: "uk-glazing-installer",

@@ -27,7 +27,7 @@ export const INDUSTRIES: Industry[] = [
       "CRM and automation for roofing, window and door, sunroom and home-improvement businesses: enquiries, quotes, surveys, orders, fitting and invoices in one tracked path.",
     h1: "A CRM that follows the job, not just the lead.",
     lede: [
-      "Home improvement is where ASMC started, and where our experience comes from the inside: operations work for a window and door installer in the UK, CRM workflows for a sunroom and home-improvement company in the US, and help bringing a roofing and gutter business's spreadsheets and separate tools into one system, also in the US. Builders and other installers run the same long path from enquiry to final invoice.",
+      "Home improvement is where ASMC started, and where our experience comes from the inside: operations work for a window and door installer in the UK, CRM workflows for a sunroom and home-improvement company in the US, and helping a roofing and gutter business, also in the US, move from spreadsheets and separate tools towards one system. Builders and other installers run the same long path from enquiry to final invoice.",
       "A trade job is long and passes through many hands. Winning it is only the first stage; the survey, the order, the fitting and the final invoice all have to happen, in order, with nothing forgotten in between.",
     ],
     trades: ["Roofing", "Windows, doors and glazing", "Sunrooms and conservatories", "Kitchens and bathrooms", "Builders and renovators", "Installations and fit-outs"],
@@ -49,14 +49,14 @@ export const INDUSTRIES: Industry[] = [
       "Job reports by stage, so you can see what is stuck and why",
     ],
     evidence:
-      "We work in trade job-management systems and GoHighLevel, we've helped a business move from one CRM to another, and we're building D'Workbench, a job-centred system for trades, shaped by seeing how many trade businesses run their jobs across spreadsheets and separate tools.",
+      "We work in trade job-management systems and GoHighLevel, we've helped a business move from one CRM to another, and we're building D'Workbench, a job-centred system for trades, shaped by seeing trade businesses run their jobs across spreadsheets and separate tools.",
     services: ["crm-implementation", "operations-systems", "speed-to-lead", "gohighlevel"],
     cases: ["us-home-improvement", "uk-glazing-installer", "speed-to-lead-demo"],
     faq: [
       { q: "What is the best CRM for a trade business?", a: "The one that keeps following a job after the sale. Trade job-management tools are built around jobs; GoHighLevel is strongest at enquiries, follow-up and booking. We'd choose by whether your bottleneck is winning work or delivering it." },
       { q: "Can GoHighLevel run a home-improvement business on its own?", a: "It handles enquiries, follow-up, booking and review requests well. Surveys, orders, fitting diaries and remedials usually need a job-management tool beside it, or careful custom design inside it." },
       { q: "How do you move a trade business to a new CRM?", a: "Stage by stage: quote flows, job stages and files first, then statuses, task owners and exceptions, with checks before anything old is switched off." },
-      { q: "Do you work with trade businesses in the UK, US and Australia?", a: "Yes. Our trade work so far has been in the UK and the US, and we're glad to welcome Australian businesses too. We're based in the Philippines, so our day overlaps with Australian hours, and we cover UK or US hours by arrangement." },
+      { q: "Which countries do you work in?", a: "Our trade work so far has been in the UK and the US, and we're glad to welcome Australian businesses too. We're based in the Philippines, so our day overlaps with Australian hours, and we cover UK or US hours by arrangement." },
     ],
     further: [
       { href: LIBRARY.tradesCrmLab, label: "Lab: trades CRM architecture" },
@@ -99,11 +99,10 @@ export const INDUSTRIES: Industry[] = [
     cases: ["uk-property-rentals", "speed-to-lead-demo"],
     faq: [
       { q: "Can one CRM handle both landlords and renters?", a: "Yes. Give each side its own pipeline or clear tags, so landlords and renters get their own follow-up and reports, and one person can still be both." },
-      { q: "Do you work with letting businesses outside the UK?", a: "Yes. We work with rental businesses in the UK, the US and Australia, and build in the consent and messaging rules that apply where you are." },
+      { q: "Do you work with letting businesses outside the UK?", a: "Our rentals work so far has been in the UK. We welcome US and Australian letting businesses too, and build in the consent and messaging rules that apply where you are." },
       { q: "Do you run the ads that bring landlords in?", a: "No. We build the system that captures, answers and tracks enquiries, and report on where they came from. Ads stay with you or your ad agency." },
     ],
     further: [
-      { href: LIBRARY.note("landlord-list-open-rate"), label: "Note: what worked on a landlord email list" },
       { href: LIBRARY.note("local-seo-beats-national"), label: "Note: local SEO beats national" },
     ],
   },

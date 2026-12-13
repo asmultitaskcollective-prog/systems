@@ -47,7 +47,7 @@ const core: PageMeta[] = [
     path: "/case-studies/",
     title: "Case Studies: CRM and GoHighLevel Work",
     description:
-      "CRM, GoHighLevel and operations work for home-improvement, roofing, installation and rental businesses in the UK and the US, plus a working speed-to-lead demo.",
+      "CRM, GoHighLevel and operations work for home-improvement, installation and property rental businesses in the UK and the US, plus a working speed-to-lead demo.",
     og: { kicker: "Case studies", title: "What we built, and what's true today" },
     section: "core",
     priority: 0.8,
@@ -110,7 +110,7 @@ const core: PageMeta[] = [
     path: "/dworkbench/",
     title: "D'Workbench: the Job-Centred System for Trades (Alpha)",
     description:
-      "D'Workbench is ASMC's job-centred system for trade businesses: every email, call and note on the right job. An alpha in a shadow pilot, with demos on practice data.",
+      "D'Workbench is ASMC's job-centred system for trade businesses: every email, call and note on the right job. An alpha, with demos on practice data.",
     og: { kicker: "D'Workbench · alpha", title: "Every email, call and note, on the right job" },
     section: "product",
     priority: 0.5,
