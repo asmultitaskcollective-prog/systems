@@ -81,7 +81,6 @@ export const NAV = [
       { label: "Home services", href: "/industries/home-services/" },
     ],
   },
-  { label: "Free estimator", href: "/estimator/" },
   { label: "Our work", href: "/case-studies/" },
   { label: "R&D", href: "/research/" },
   { label: "About", href: "/about/" },

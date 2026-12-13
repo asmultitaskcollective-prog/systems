@@ -470,7 +470,7 @@ $('#gate-form').addEventListener('submit', (e) => {
   const err = $('#gate-err');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; $('#gate-email').focus(); return; }
   err.textContent = '';
-  const lead = { email, name: $('#gate-name').value.trim(), trade: $('#gate-trade').value, marketingConsent: $('#gate-consent').checked, at: new Date().toISOString(), source: 'asmc-trade-estimator' };
+  const lead = { email, name: $('#gate-name').value.trim(), trade: $('#gate-trade').value, marketingConsent: $('#gate-consent').checked === true, at: new Date().toISOString(), source: 'asmc-trade-estimator' };
   // Send the lead to ASMC's CRM when a destination is configured. Fire and forget: the download never waits on it.
   if (LEAD_URL) fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead), keepalive: true }).catch(() => {});
   // This browser only remembers that the form was filled in, not the email itself.

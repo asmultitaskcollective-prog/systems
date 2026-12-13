@@ -15,9 +15,11 @@ const leadOn = !!import.meta.env.PUBLIC_ESTIMATOR_LEAD_URL;
       <label>Email <span class="req">(required)</span><input id="gate-email" type="email" autocomplete="email" required></label>
       <label>First name <span class="opt">(optional)</span><input id="gate-name" autocomplete="given-name"></label>
       <input id="gate-trade" type="hidden">
-      <label class="check"><input id="gate-consent" type="checkbox"> Email me estimating tips and new trade templates from ASMC. I can unsubscribe at any time.</label>
+      {leadOn
+        ? <label class="check"><input id="gate-consent" type="checkbox"> Email me estimating tips and new trade templates from ASMC. I can unsubscribe at any time.</label>
+        : <input id="gate-consent" type="hidden" value="">}
       <p id="gate-err" class="err" role="alert"></p>
-      <p class="fine">{leadOn ? "Your email goes to ASMC." : "Your email stays in this browser."} See the <a href="/privacy/">privacy policy</a>.</p>
+      <p class="fine">{leadOn ? "Your email goes to ASMC." : "Your email isn't sent or stored; this browser only remembers that you filled this in."} See the <a href="/privacy/">privacy policy</a>.</p>
       <div class="gate-btns"><button type="button" class="btn btn-ghost" id="gate-cancel">Cancel</button><button class="btn" type="submit">Download PDF</button></div>
     </form>
   </dialog>

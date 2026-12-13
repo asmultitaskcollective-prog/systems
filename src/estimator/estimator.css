@@ -170,7 +170,9 @@
 .est .ind:first-of-type { margin-top: 14px; }
 /* Undo site-wide rules that share these class names (.panel, .tag, .ind, .card in global.css) */
 .est .panel { box-shadow: none; overflow: visible; color: var(--ink); }
-.est .tag { font: 600 .78rem/1.4 inherit; white-space: nowrap; }
+.est .tag { font-family: inherit; font-weight: 600; font-size: .78rem; line-height: 1.4; white-space: nowrap; }
+/* Leave room under the page for the fixed total bar on narrow screens, so it never covers the footer links */
+@media (max-width: 980px) { body:has(.est .mobilebar) { padding-bottom: 76px; } }
 .est .ind { display: block; border: 0; border-radius: 0; transition: none; }
 .est .card { box-shadow: none; padding: 18px; gap: 6px; border-radius: var(--radius); border-color: var(--line); }
 .est .card::before { display: none; }
