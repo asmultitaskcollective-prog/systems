@@ -1,0 +1,162 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ArchitectureMap from "../../components/ArchitectureMap.astro";
+import { SHOWCASES, STATUS, type Showcase, type Status } from "../../data/showcases";
+import { serviceBySlug } from "../../data/services";
+import { caseBySlug } from "../../data/cases";
+import { service } from "../../lib/seo";
+
+export function getStaticPaths() {
+  return SHOWCASES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Showcase };
+const path = `/solutions/${s.slug}/`;
+const others = SHOWCASES.filter((x) => x.slug !== s.slug);
+const order: Status[] = ["live", "tested", "prototype", "proposed"];
+const byStatus = order
+  .map((st) => ({ st, layers: s.layers.filter((l) => l.status === st) }))
+  .filter((g) => g.layers.length);
+const schema = [service(Astro.site, path, s.name, s.description, s.name, "Trade, home-improvement, rental and home-service businesses")];
+---
+<Base path={path} crumbs={[{ name: "Solutions", path: "/solutions/" }, { name: s.name, path }]} schema={schema}>
+<PageHero
+  eyebrow={`Solution · ${s.kicker}`}
+  title={s.h1}
+  lede={s.lede}
+  primary={{ label: "Book a free call", href: "/contact/" }}
+  secondary={{ label: "All solutions", href: "/solutions/" }}
+>
+  <div class="pattern-card">
+    <span class="eyebrow">Sound familiar?</span>
+    <ul class="check check-dark">{s.problem.map((p) => <li>{p}</li>)}</ul>
+  </div>
+</PageHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The architecture</span>
+      <h2>How the pieces connect.</h2>
+      <p>Choose a layer to see what it does, which platforms can run it, and how far we've built it. Each badge says honestly whether a part is in real use, tested, a prototype or a proposed extension.</p>
+    </div>
+    <ol class="lifecycle" aria-label="The business lifecycle this system supports">
+      {s.lifecycle.map((step) => <li>{step}</li>)}
+    </ol>
+    <ArchitectureMap id={s.slug} layers={s.layers} label={`${s.name}: system layers`} />
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">What it looks like</span>
+      <h2 class="h2">A view from inside.</h2>
+      <figure class="panel" aria-label={`Illustrative screen: ${s.preview.title}`}>
+        <div class="panel-top"><span><b>{s.preview.title}</b></span><span>{s.preview.meta}</span></div>
+        <ul>
+          {s.preview.rows.map((r) => (
+            <li><span class={`dot dot-${r.dot}`}></span><div>{r.label}<small>{r.sub}</small></div><span class="tag">{r.tag}</span></li>
+          ))}
+        </ul>
+        <figcaption class="panel-foot">Illustrative, with made-up records. {s.preview.foot}</figcaption>
+      </figure>
+    </div>
+    <div>
+      <span class="eyebrow">One automation, start to finish</span>
+      <h2 class="h2">{s.sequence.trigger}.</h2>
+      <ol class="seq">
+        {s.sequence.steps.map((st) => <li><span class="seq-sys">{st.system}</span>{st.action}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">People stay in charge</span>
+      <h2 class="h2">Where a person decides.</h2>
+      <ul class="check">{s.approvals.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <div>
+      <span class="eyebrow">You receive</span>
+      <h2 class="h2">What's handed over.</h2>
+      <ul class="check">{s.receive.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Not tied to one vendor</span>
+      <h2>Already using something else?</h2>
+      <p>The architecture carries across platforms. If what you have can do the job, we improve and connect it rather than replace it. We recommend a move only when it's justified.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead><tr><th scope="col">Layer</th><th scope="col">Where we usually build it</th><th scope="col">Also works with</th></tr></thead>
+        <tbody>
+          {s.alternatives.map((a) => <tr><th scope="row">{a.layer}</th><td>{a.flagship}</td><td>{a.options}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="more-link"><a href="/solutions/#platforms">The full platform matrix <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">Evidence</span>
+      <h2 class="h2">How far each part has got.</h2>
+      <dl class="maturity">
+        {byStatus.map((g) => (
+          <div>
+            <dt><span class:list={["status", `status-${g.st}`]}>{STATUS[g.st].label}</span><small>{STATUS[g.st].detail}</small></dt>
+            <dd>{g.layers.map((l) => l.name).join(" · ")}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="boundary"><b>Honest limits:</b> this is a representation of the system we build, not a screenshot of a client's account. Parts marked prototype or proposed are built when a client needs them, and tested before they go live.</p>
+    </div>
+    <div>
+      <span class="eyebrow">Related work</span>
+      <h2 class="h2">Where we've done this.</h2>
+      <div class="mini-cases">
+        {s.cases.map((slug) => {
+          const c = caseBySlug(slug);
+          return <a class="mini-case" href={`/case-studies/${c.slug}/`}><span class="kicker">{c.kicker}</span><b>{c.title}</b><span>{c.status}</span></a>;
+        })}
+      </div>
+      <span class="eyebrow eyebrow-gap">Services behind it</span>
+      <ul class="link-list">
+        {s.services.map((slug) => {
+          const sv = serviceBySlug(slug);
+          return <li><a href={`/services/${sv.slug}/`}>{sv.name} <span aria-hidden="true">→</span></a></li>;
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">More solutions</span><h2>Other systems we build.</h2></div>
+    <div class="card-grid">
+      {others.slice(0, 3).map((o) => (
+        <a class="card" href={`/solutions/${o.slug}/`}>
+          <span class="kicker">{o.kicker}</span>
+          <h3>{o.name}</h3>
+          <p>{o.summary}</p>
+          <span class="card-more">See the system <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaBand title="Want something like this for your business?" text="A free call to walk through how your enquiries and jobs move today. We'll say honestly which parts of this you need, and which you don't." />
+</Base>

@@ -22,6 +22,9 @@ Key facts:
 ## Core pages
 ${group("core")}
 
+## Solutions (example systems, each part labelled with its maturity)
+${group("solution")}
+
 ## Services
 ${group("service")}
 

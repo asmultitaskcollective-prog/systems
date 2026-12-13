@@ -5,6 +5,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import FaqList from "../../components/FaqList.astro";
 import { SERVICES, type Service } from "../../data/services";
 import { caseBySlug } from "../../data/cases";
+import { showcasesForService } from "../../data/showcases";
 import { faqPage, service } from "../../lib/seo";
 
 export function getStaticPaths() {
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 const { s } = Astro.props as { s: Service };
 const path = `/services/${s.slug}/`;
 const others = SERVICES.filter((x) => x.slug !== s.slug);
+const systems = showcasesForService(s.slug);
 const schema = [
   service(Astro.site, path, s.name, s.description, s.name, "Trade, home-improvement and home-service businesses"),
   faqPage(Astro.site, path, s.faq),
@@ -58,6 +60,28 @@ const schema = [
     <p class="tools"><span>Systems we work in:</span> {s.tools.join(" · ")}</p>
   </div>
 </section>
+
+{systems.length > 0 && (
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">See it as a working system</span>
+        <h2>Where this service fits.</h2>
+        <p>The connected systems this service builds or improves, shown layer by layer with what's tested and what's proposed.</p>
+      </div>
+      <div class="card-grid">
+        {systems.map((x) => (
+          <a class="card" href={`/solutions/${x.slug}/`}>
+            <span class="kicker">{x.kicker}</span>
+            <h3>{x.name}</h3>
+            <p>{x.summary}</p>
+            <span class="card-more">See the system <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 
 <section class="section">
   <div class="wrap two-col">
