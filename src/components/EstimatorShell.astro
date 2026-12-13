@@ -1,0 +1,28 @@
+---
+// The interactive estimator: src/estimator/app.js draws into #est-app. The slot is what shows before the
+// script runs (and what search engines read). docs/ESTIMATOR.md explains the parts.
+import "../estimator/estimator.css";
+interface Props { trade?: string }
+const { trade } = Astro.props;
+const leadOn = !!import.meta.env.PUBLIC_ESTIMATOR_LEAD_URL;
+---
+<div class="est">
+  <div id="est-app" data-trade={trade}><slot /></div>
+  <dialog id="gate" aria-labelledby="gate-title">
+    <form id="gate-form" novalidate>
+      <h2 id="gate-title">Get your PDF estimate</h2>
+      <p>Enter your email to download. You only need to do this once in this browser.</p>
+      <label>Email <span class="req">(required)</span><input id="gate-email" type="email" autocomplete="email" required></label>
+      <label>First name <span class="opt">(optional)</span><input id="gate-name" autocomplete="given-name"></label>
+      <input id="gate-trade" type="hidden">
+      <label class="check"><input id="gate-consent" type="checkbox"> Email me estimating tips and new trade templates from ASMC. I can unsubscribe at any time.</label>
+      <p id="gate-err" class="err" role="alert"></p>
+      <p class="fine">{leadOn ? "Your email goes to ASMC." : "Your email stays in this browser."} See the <a href="/privacy/">privacy policy</a>.</p>
+      <div class="gate-btns"><button type="button" class="btn btn-ghost" id="gate-cancel">Cancel</button><button class="btn" type="submit">Download PDF</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</div>
+<script>
+  import "../estimator/app.js";
+</script>

@@ -36,6 +36,9 @@ ${group("case")}
 ## Insights
 ${group("insight")}
 
+## Free tools
+${group("tool")}
+
 ## Optional
 ${group("product")}
 `;

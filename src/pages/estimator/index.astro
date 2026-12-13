@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import EstimatorShell from "../../components/EstimatorShell.astro";
+import { INDUSTRIES } from "../../estimator/profiles.js";
+import { TRADES, estimatorHub } from "../../data/estimator";
+const path = estimatorHub.path;
+---
+<Base path={path} crumbs={[{ name: "Free trade estimator", path }]}>
+<PageHero compact eyebrow="Free tool" title="Free estimate calculator for trades" lede={`Pick your trade, sketch the job in 3D, add your own prices and download a professional PDF estimate. ${TRADES.length} trades, free to use.`} />
+<section class="section">
+  <div class="wrap">
+    <EstimatorShell>
+      {INDUSTRIES.map((ind: { id: string; name: string }) => (
+        <>
+          <h2 class="ind">{ind.name}</h2>
+          <div class="cards">
+            {TRADES.filter((t) => t.industry === ind.id).map((t) => (
+              <a class="card" href={`/estimator/${t.id}/`}>
+                <span class="card-name">{t.name}</span>
+                <span class="card-ex">{t.example}</span>
+                <span class="card-foot">{t.measure ? <span class="tag">3D diagram</span> : <span class="tag tag-plain">Counts and hours</span>}<span class="go">Open estimator →</span></span>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+    </EstimatorShell>
+  </div>
+</section>
+<CtaBand title="Want estimates that send and chase themselves?" text="Book a consultation. We'll show how your quotes, follow-ups and jobs can run in one connected system." />
+</Base>

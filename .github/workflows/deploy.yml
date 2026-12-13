@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm run test:estimator
       - run: npm run ghl
       - run: npm run check:seo
       - run: npm run check:claims
