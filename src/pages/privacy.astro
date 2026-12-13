@@ -13,6 +13,11 @@ import { SITE } from "../data/site";
     <p>Only what you choose to send us through the contact form, the booking calendar, the health check or by email: usually your name, email address, phone number, business name, and what you tell us about your business.</p>
     <h2>How it's collected and stored</h2>
     <p>Our forms, health check and booking calendar are provided by GoHighLevel (also known as LeadConnector), the CRM we use to run ASMC. What you submit is stored in ASMC's own GoHighLevel account. GoHighLevel's servers may be outside your country; it acts as our service provider and processes the data on our behalf.</p>
+    <h2>The free trade estimator</h2>
+    <p>The estimator runs in your browser. The prices, measurements, sketches, business details and customer details you enter are saved in your browser's local storage so they're there next time, and the PDF is made in your browser. None of that is sent to ASMC. You can clear it at any time by clearing this site's data in your browser.</p>
+    {import.meta.env.PUBLIC_ESTIMATOR_LEAD_URL
+      ? <p>Before your first download we ask for your email address, and optionally your first name. That is sent to ASMC's GoHighLevel account, with the trade you were pricing and whether you ticked the box to receive emails from us. We only send you marketing emails if you ticked that box.</p>
+      : <p>Before your first download we ask for your email address. Your browser only remembers that you filled the form in; the email isn't sent to ASMC.</p>}
     <h2>What we use it for</h2>
     <ul>
       <li>To reply to you, arrange calls and prepare a scope or quote you asked for.</li>

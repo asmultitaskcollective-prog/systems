@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import EstimatorShell from "../../components/EstimatorShell.astro";
+import { TRADES, estimatorTradeMeta, type EstimatorTrade } from "../../data/estimator";
+
+export function getStaticPaths() {
+  return TRADES.map((t) => ({ params: { trade: t.id }, props: { t } }));
+}
+const { t } = Astro.props as { t: EstimatorTrade };
+const path = estimatorTradeMeta(t).path;
+---
+<Base path={path} crumbs={[{ name: "Free trade estimator", path: "/estimator/" }, { name: t.name, path }]}>
+<PageHero compact eyebrow="Free trade estimator" title={`${t.name} estimator`} lede={`Example job: ${t.example} Change any quantity or price${t.measure ? ", sketch the job" : ""} and download a PDF estimate.`} />
+<section class="section">
+  <div class="wrap">
+    <EstimatorShell trade={t.id}>
+      <p class="hint">Loading the {t.name.toLowerCase()} estimator…</p>
+    </EstimatorShell>
+  </div>
+</section>
+<CtaBand title="Want estimates that send and chase themselves?" text="Book a consultation. We'll show how your quotes, follow-ups and jobs can run in one connected system." />
+</Base>

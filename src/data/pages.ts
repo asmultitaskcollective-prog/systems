@@ -6,13 +6,14 @@ import { INDUSTRIES } from "./industries";
 import { CASES } from "./cases";
 import { INSIGHTS } from "./insights";
 import { SHOWCASES } from "./showcases";
+import { TRADES, estimatorHub, estimatorTradeMeta } from "./estimator";
 
 export interface PageMeta {
   path: string;
   title: string; // the <title>, without the brand suffix
   description: string;
   og: { kicker: string; title: string };
-  section: "core" | "solution" | "service" | "industry" | "case" | "insight" | "product" | "legal";
+  section: "core" | "solution" | "service" | "industry" | "case" | "insight" | "product" | "tool" | "legal";
   priority?: number;
 }
 
@@ -199,6 +200,8 @@ export const PAGES: PageMeta[] = [
     section: "case",
     priority: 0.7,
   })),
+  { ...estimatorHub, section: "tool", priority: 0.8 },
+  ...TRADES.map((t): PageMeta => ({ ...estimatorTradeMeta(t), section: "tool", priority: 0.6 })),
   ...INSIGHTS.map((n): PageMeta => ({
     path: `/insights/${n.slug}/`,
     title: n.seoTitle,
