@@ -282,7 +282,7 @@ export const SHOWCASES: Showcase[] = [
       "Every lead tagged with where it came from and followed to a booked, paid job, so you can see which marketing actually pays. We connect your ads; we don't run them.",
     seoTitle: "Lead Tracking and Attribution from Ads to Paid Jobs",
     description:
-      "Connect ads, listings and your website to the CRM so every lead carries its source to a paid job. Source tracking, fast follow-up and honest reporting. We don't run ads.",
+      "Connect ads, listings and your website to the CRM so every lead carries its source to a paid job. Source tracking, fast follow-up and honest reporting.",
     h1: "See which marketing turns into paid jobs.",
     lede:
       "Most reports stop at clicks and form fills. The question that matters is which channel brought the jobs that got paid. We connect your lead sources to the CRM, make sure every lead gets a fast reply, and carry the source all the way to the invoice.",
