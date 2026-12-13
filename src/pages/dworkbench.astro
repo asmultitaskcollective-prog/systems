@@ -1,6 +1,6 @@
 ---
 // D'Workbench product page. Honesty pass (ten December 2026): the product is an alpha in a
-// shadow pilot with one installer. No prices, discounts or partner terms are published,
+// shadow pilot alongside a working trade business. No prices, discounts or partner terms are published,
 // no hosting-location claim, and no third-party AI product is used as a selling point.
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
@@ -9,11 +9,11 @@ import { LIBRARY, SITE } from "../data/site";
 import { faqPage } from "../lib/seo";
 
 const qa = [
-  { q: "Can we buy D'Workbench today?", a: "Not yet. It's an alpha, running in a shadow pilot with one installer: it works alongside the business's existing systems rather than replacing them. We're happy to show it on practice data and to hear what your business would need." },
+  { q: "Can we buy D'Workbench today?", a: "Not yet. It's an alpha, being tested quietly alongside real trade work: it runs beside the business's existing systems rather than replacing them. We're happy to show it on practice data and to hear what your business would need." },
   { q: "Do we have to stop using Outlook or Gmail?", a: "No. D'Workbench is designed to read the mailboxes you already have, so filing a conversation in it files it in the mailbox too, and nothing is deleted from the mail server." },
   { q: "Will the AI assistant send emails on its own?", a: "Only if you allow it. What the assistant may do by itself is a setting, one kind of action at a time: go ahead, wait for a person, or never. Everything it does is marked and recorded." },
-  { q: "Is it only for glazing?", a: "It was built inside glazing work, so it fits trades whose jobs run enquiry, survey, install and aftercare: windows and doors, roofing and installations. If your week looks similar, we'd like to hear what differs." },
-  { q: "Do you recommend D'Workbench to clients now?", a: "No. While it's an alpha, we recommend proven tools first, such as Business Pilot, Tradify or GoHighLevel, and set those up properly." },
+  { q: "Is it only for glazing?", a: "It was built inside trade work, so it fits trades whose jobs run enquiry, survey, install and aftercare: windows and doors, roofing and installations. If your week looks similar, we'd like to hear what differs." },
+  { q: "Do you recommend D'Workbench to clients now?", a: "No. While it's an alpha, we recommend proven tools first, such as trade job-management systems or GoHighLevel, and set those up properly." },
 ];
 const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench demo")}`;
 ---
@@ -22,7 +22,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
   eyebrow="D'Workbench · alpha · shadow pilot"
   title="Every email, call and note,"
   accent="on the right job."
-  lede="D'Workbench is the job-centred system ASMC is building for trade businesses: a shared inbox and CRM where every conversation lands on its customer and job, with an AI assistant that works inside it under your rules. It's an alpha, in a shadow pilot with one installer."
+  lede="D'Workbench is the job-centred system ASMC is building for trade businesses: a shared inbox and CRM where every conversation lands on its customer and job, with an AI assistant that works inside it under your rules. It's an alpha, being tested quietly alongside real trade work."
   primary={{ label: "Ask for a demo on practice data", href: "#demo" }}
   secondary={{ label: "Read the alpha case study", href: LIBRARY.note("dworkbench-shadow-pilot") }}
 >
@@ -96,7 +96,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
       <div>
         <h3>What's true today</h3>
         <ul>
-          <li>It's an alpha in a shadow pilot with one installer, running beside the business's existing systems.</li>
+          <li>It's an alpha, being tested quietly alongside real trade work, beside the business's existing systems.</li>
           <li>The inbox, saved views, contact history and automations are built.</li>
           <li>The AI assistant's connection is being tested under approval rules.</li>
           <li>Each business has its own workspace.</li>
