@@ -1,5 +1,6 @@
 // Rotating problem headlines (src/components/ProblemRotator.astro).
-// Pauses on hover, on keyboard focus and with the button; starts paused for reduced motion.
+// Pauses with the button, on hover, and while keyboard focus is inside (except on the
+// button itself, so Play works from the keyboard). Starts paused for reduced motion.
 (function () {
   if (window.__asmcRotator) return;
   window.__asmcRotator = true;
@@ -11,17 +12,21 @@
       if (items.length < 2 || !button) continue;
       let index = 0;
       let paused = reduce;
-      let held = false;
-      const label = () => { button.textContent = paused ? "Play examples" : "Pause examples"; };
-      button.hidden = false;
+      let hover = false;
+      let focus = false;
+      const label = () => {
+        button.textContent = paused ? "Play examples" : "Pause examples";
+        button.setAttribute("aria-label", paused ? "Play the rotating examples in the heading" : "Pause the rotating examples in the heading");
+      };
+      root.classList.add("is-live");
       label();
       button.addEventListener("click", () => { paused = !paused; label(); });
-      root.addEventListener("mouseenter", () => { held = true; });
-      root.addEventListener("mouseleave", () => { held = false; });
-      root.addEventListener("focusin", () => { held = true; });
-      root.addEventListener("focusout", () => { held = false; });
+      root.addEventListener("mouseenter", () => { hover = true; });
+      root.addEventListener("mouseleave", () => { hover = false; });
+      root.addEventListener("focusin", (e) => { focus = e.target !== button; });
+      root.addEventListener("focusout", () => { focus = false; });
       setInterval(() => {
-        if (paused || held || document.hidden) return;
+        if (paused || hover || focus || document.hidden) return;
         items[index].classList.remove("is-on");
         index = (index + 1) % items.length;
         items[index].classList.add("is-on");

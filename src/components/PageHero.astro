@@ -26,9 +26,9 @@ import ProblemRotator from "./ProblemRotator.astro";
     <div class="hero-copy">
       <span class="eyebrow">{eyebrow}</span>
       {rotate
-        ? <ProblemRotator tag="h1" class="h1-long" label={title} lead={rotate.lead} tail={rotate.tail} />
+        ? <ProblemRotator tag="h1" class="h1-long" label={title} lead={rotate.lead} tail={rotate.tail}>{sub && <p class="hero-sub">{sub}</p>}</ProblemRotator>
         : <h1 class:list={[{ "h1-long": long }]}>{title}{accent && <> <em>{accent}</em></>}</h1>}
-      {sub && <p class="hero-sub">{sub}</p>}
+      {!rotate && sub && <p class="hero-sub">{sub}</p>}
       {lede && <p class="hero-lede">{lede}</p>}
       {(primary || secondary) && (
         <div class="hero-actions">

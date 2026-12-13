@@ -351,7 +351,7 @@ export const SHOWCASES: Showcase[] = [
     seoTitle: "Business Systems Modernisation and CRM Migration",
     description:
       "Move from spreadsheets and disconnected tools to one working system: discovery, process mapping, clean-up and a careful migration, only where a change is justified.",
-    h1: "From scattered tools, lock-in or a stalled migration to one working system. We do the technical part.",
+    h1: "From scattered tools, lock-in or an old system you keep meaning to leave, to one working system.",
     rotate: { lead: "From", tail: "to one working system." },
     sub: "We do the technical part.",
     lede:
