@@ -44,38 +44,6 @@ const cardId = (l: Layer) => `${id}-${l.id}`;
   </div>
 </div>
 
-<script>
-  // Progressive enhancement: show one layer's card at a time, chosen from the map.
-  for (const root of document.querySelectorAll<HTMLElement>("[data-arch]")) {
-    const nodes = [...root.querySelectorAll<HTMLAnchorElement>(".arch-node")];
-    const cards = [...root.querySelectorAll<HTMLElement>(".arch-card")];
-    const show = (target: string, focus: boolean) => {
-      for (const n of nodes) {
-        const on = n.dataset.target === target;
-        n.classList.toggle("is-active", on);
-        if (on) n.setAttribute("aria-current", "true");
-        else n.removeAttribute("aria-current");
-      }
-      for (const c of cards) c.hidden = c.id !== target;
-      if (focus) root.querySelector<HTMLElement>(`#${target}`)?.focus({ preventScroll: true });
-    };
-    root.classList.add("arch-live");
-    for (const n of nodes) {
-      n.addEventListener("click", (e) => {
-        e.preventDefault();
-        const target = n.dataset.target!;
-        history.replaceState(null, "", `#${target}`);
-        show(target, true);
-        if (window.matchMedia("(max-width: 860px)").matches) {
-          root.querySelector(".arch-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      });
-    }
-    const fromHash = cards.find((c) => `#${c.id}` === location.hash)?.id;
-    show(fromHash ?? nodes[0]?.dataset.target ?? "", false);
-    window.addEventListener("hashchange", () => {
-      const id = cards.find((c) => `#${c.id}` === location.hash)?.id;
-      if (id) show(id, true);
-    });
-  }
-</script>
+
+<!-- A file, not an inline script: the CSP in public/_headers blocks inline scripts. -->
+<script is:inline src="/js/arch-map.js" defer></script>

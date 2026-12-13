@@ -13,6 +13,7 @@
     "check": "astro check",
     "check:seo": "node scripts/check-seo.mjs",
     "check:claims": "node scripts/check-claims.mjs",
+    "check:csp": "node scripts/check-csp.mjs",
     "ghl": "astro build && node scripts/ghl-export.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
