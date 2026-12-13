@@ -7,12 +7,12 @@ import { FAQ_GROUPS } from "../data/faq";
 import { faqPage } from "../lib/seo";
 
 const steps = [
-  { name: "Free discovery call", time: "A short video call", detail: "We ask what you sell, how enquiries arrive, who handles them, what happens after the sale, and where things slip. You don't need to prepare anything. If we're not the right fit, we'll say so on the call.", you: "Your time and an honest picture of how things run today." },
-  { name: "Scope and quote", time: "After the call", detail: "You get a written scope: what we'll build or fix, what's deliberately out of scope, what we need from you, and the price. Nothing starts until you've agreed it.", you: "A yes, a no, or changes to the scope." },
-  { name: "Access and discovery", time: "Start of the project", detail: "We ask for the least access the work needs. For audits that's read-only. We map how a real lead or job moves through your systems before changing anything.", you: "Access to the systems in scope, and a contact for questions." },
-  { name: "Build and test", time: "The bulk of the project", detail: "Agreed changes only. Everything is tested with sample records before it touches a real customer, and you see it working before it goes live.", you: "A short review of the test runs before we switch on." },
-  { name: "Handover", time: "End of the project", detail: "Written documentation: what each stage, field and workflow is for, what to do when something fails, and SOPs your team can follow. We walk your team through it.", you: "The people who'll run it day to day, for the walkthrough." },
-  { name: "Managed support (optional)", time: "Monthly, if you want it", detail: "An agreed monthly scope for maintenance, small changes, data checks and reporting, with a written summary of what changed.", you: "A monthly check-in, if you'd like one." },
+  { name: "Business and systems assessment", time: "Initial consultation and discovery", detail: "We review your existing software, workflows, operational requirements and business objectives, and trace how a real enquiry or job moves through your systems. This establishes a clear picture of your current environment and where it can be improved.", you: "Access to the systems in scope, and time with the people who use them." },
+  { name: "Solution design", time: "Written proposal", detail: "We set out the proposed system architecture: the recommended platforms, integrations, automation and workflows, with the deliverables, timeline and price. The solution may improve your existing software, add capabilities to it or migrate you to a more suitable platform.", you: "Approval of the proposal, or changes to it." },
+  { name: "Implementation and integration", time: "The main build", detail: "We configure, develop and connect the agreed systems. Depending on the scope, this covers CRM configuration, data migration, automation, integrations, reporting and other technical requirements.", you: "Answers to questions as the build progresses." },
+  { name: "Testing and deployment", time: "Before go-live", detail: "We validate the implementation against the agreed requirements using demonstration data and realistic operational scenarios, then deploy it with a backup and a rollback plan in place.", you: "A review of the test results before go-live." },
+  { name: "Documentation and training", time: "Handover", detail: "Your implementation comes with technical documentation, operating procedures and training material written for the people who will use and manage the system. We walk your team through it.", you: "The people who will run the system day to day." },
+  { name: "Technical management and continuous improvement", time: "Ongoing, if agreed", detail: "We provide technical management, maintenance and further development under an agreed monthly scope. As your business changes, the system can be extended to new processes, integrations and reporting requirements.", you: "A monthly review, if you choose one." },
 ];
 const qa = FAQ_GROUPS[1].items;
 ---
@@ -20,9 +20,9 @@ const qa = FAQ_GROUPS[1].items;
 <PageHero
   compact
   eyebrow="How we work"
-  title="Call, scope, build, handover."
-  lede="A clear order of work, so you always know what's happening, what it costs and what you'll get. Nothing changes in your systems without your agreement, and nothing goes live untested."
-  primary={{ label: "Book a free call", href: "/contact/" }}
+  title="Our implementation process"
+  lede="Our approach combines business analysis, technical implementation and operational experience. We work with your team to understand your requirements and build systems that support how your business operates."
+  primary={{ label: "Book a consultation", href: "/contact/" }}
 />
 <section class="section">
   <div class="wrap">
@@ -43,19 +43,19 @@ const qa = FAQ_GROUPS[1].items;
 </section>
 <section class="section tint">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Ground rules</span><h2>How we treat your systems.</h2></div>
+    <div class="section-head"><span class="eyebrow">Implementation standards</span><h2>How we work in your systems</h2></div>
     <div class="inc-grid">
-      <div class="inc"><h3>Least access</h3><p>Only the access the work needs, removable by you at any time.</p></div>
-      <div class="inc"><h3>Backups first</h3><p>No bulk change, migration or deletion without a backup, a sample check and your written approval.</p></div>
-      <div class="inc"><h3>Sample records</h3><p>Everything is tested on sample data before it touches a real customer.</p></div>
-      <div class="inc"><h3>People approve AI</h3><p>Any AI step drafts or checks; a person approves anything that is sent or changed.</p></div>
-      <div class="inc"><h3>Written down</h3><p>Every workflow, field and stage documented, so you're never dependent on us.</p></div>
+      <div class="inc"><h3>Role-based access</h3><p>Access scoped to the work in hand, which you control throughout.</p></div>
+      <div class="inc"><h3>Backups and staged changes</h3><p>Bulk changes and migrations run with a backup, a sample check and your sign-off.</p></div>
+      <div class="inc"><h3>Demonstration data</h3><p>Every workflow is tested on demonstration records before it handles real customers.</p></div>
+      <div class="inc"><h3>AI governance and approval controls</h3><p>AI steps draft and check. A person approves anything sent or changed, with an audit trail.</p></div>
+      <div class="inc"><h3>Full documentation</h3><p>Every workflow, field and stage is documented, so your team can run and extend the system.</p></div>
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Questions</span><h2>About how projects run.</h2></div>
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>Questions about the process</h2></div>
     <FaqList items={qa} />
   </div>
 </section>

@@ -88,7 +88,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
           </li>
         ))}
       </ul>
-      <a class="btn btn-primary nav-cta" href="/contact/">Book a free call</a>
+      <a class="btn btn-primary nav-cta" href="/contact/">Book a consultation</a>
     </nav>
     <details class="mnav">
       <summary aria-label="Menu"><span></span><span></span><span></span></summary>
@@ -99,7 +99,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
             {item.children?.map((c) => <a href={c.href}>{c.label}</a>)}
           </div>
         ))}
-        <a class="btn btn-primary" href="/contact/">Book a free call</a>
+        <a class="btn btn-primary" href="/contact/">Book a consultation</a>
       </div>
     </details>
   </div>
@@ -120,7 +120,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32" loading="lazy"><span><strong>AS Multi-Task Collective</strong><small>ASMC</small></span></a>
-      <p>{SITE.tagline} A small practice led by <a href="/about/">Aaron Suarez</a>.</p>
+      <p>{SITE.tagline} Founded by <a href="/about/">Aaron Suarez</a>.</p>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p>{SITE.location} · {SITE.hours}</p>
       <p><a href={SITE.facebook} rel="me">ASMC on Facebook</a> · <a href={SITE.linkedin} rel="me">LinkedIn</a></p>
@@ -144,14 +144,14 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
     <div>
       <h2>Start here</h2>
       <ul>
-        <li><a href="/contact/">Book a free call</a></li>
+        <li><a href="/contact/">Book a consultation</a></li>
         <li><a href="/health-check/">Free systems health check</a></li>
         <li><a href="/insights/">Insights</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-base">
-    <p>© {new Date().getFullYear()} AS Multi-Task Collective (ASMC). Every project is scoped and quoted after a free call.</p>
+    <p>© {new Date().getFullYear()} AS Multi-Task Collective (ASMC).</p>
     <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </div>
 </footer>

@@ -1,7 +1,7 @@
 ---
-// D'Workbench product page. Honesty pass (ten December 2026): the product is an alpha in a
-// shadow pilot alongside a working trade business. No prices, discounts or partner terms are published,
-// no hosting-location claim, and no third-party AI product is used as a selling point.
+// D'Workbench product page: ASMC's own job-centred ERP, in alpha development and not for
+// sale. No prices, discounts or partner terms are published, no hosting-location claim, and
+// no third-party AI product is used as a selling point.
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import FaqList from "../components/FaqList.astro";
@@ -9,41 +9,33 @@ import { SITE } from "../data/site";
 import { faqPage } from "../lib/seo";
 
 const qa = [
-  { q: "Can we buy D'Workbench today?", a: "Not yet. It's an alpha, being tested quietly alongside real trade work: it runs beside the business's existing systems rather than replacing them. We're happy to show it on practice data and to hear what your business would need." },
-  { q: "Do we have to stop using Outlook or Gmail?", a: "No. D'Workbench is designed to read the mailboxes you already have, so filing a conversation in it files it in the mailbox too, and nothing is deleted from the mail server." },
-  { q: "Will the AI assistant send emails on its own?", a: "Only if you allow it. What the assistant may do by itself is a setting, one kind of action at a time: go ahead, wait for a person, or never. Everything it does is marked and recorded." },
-  { q: "Is it only for glazing?", a: "It was built inside trade work, so it fits trades whose jobs run enquiry, survey, install and aftercare: windows and doors, roofing and installations. If your week looks similar, we'd like to hear what differs." },
-  { q: "Do you recommend D'Workbench to clients now?", a: "No. While it's an alpha, we recommend proven tools first, such as trade job-management systems or GoHighLevel, and set those up properly." },
+  { q: "Is D'Workbench available to buy?", a: "D'Workbench is in alpha development and not yet available for purchase. We can demonstrate it on demonstration data and discuss your requirements." },
+  { q: "Does it replace Outlook or Gmail?", a: "No. D'Workbench reads the mailboxes you already use. Filing a conversation in D'Workbench files it in the mailbox too, and nothing is deleted from the mail server." },
+  { q: "Can the AI assistant send emails on its own?", a: "Only where you allow it. Each kind of action has its own setting: proceed, wait for approval, or never. Every action is marked and recorded." },
+  { q: "Which businesses is it designed for?", a: "Trades whose jobs run from enquiry to survey, installation and aftercare, such as windows and doors, roofing and other installation businesses." },
 ];
 const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench demo")}`;
 ---
 <Base path="/dworkbench/" crumbs={[{ name: "D'Workbench", path: "/dworkbench/" }]} schema={[faqPage(Astro.site, "/dworkbench/", qa)]}>
 <PageHero
-  eyebrow="D'Workbench · alpha · shadow pilot"
-  title="Every email, call and note,"
-  accent="on the right job."
-  lede="D'Workbench is the job-centred system ASMC is building for trade businesses: a shared inbox and CRM where every conversation lands on its customer and job, with an AI assistant that works inside it under your rules. It's an alpha, being tested quietly alongside real trade work."
-  primary={{ label: "Ask for a demo on practice data", href: "#demo" }}
+  eyebrow="D'Workbench · alpha"
+  title="D'Workbench: a job-centred ERP for trade businesses"
+  lede="D'Workbench is ASMC's own job-centred system for trade businesses: a shared inbox and CRM where every conversation is filed to its customer and job, with an AI assistant that works inside it under rules you set. It is in alpha development."
+  primary={{ label: "Request a demonstration", href: "#demo" }}
   secondary={{ label: "Read the case study", href: "/case-studies/dworkbench-erp/" }}
 >
   <figure class="shot">
     <img src="/screens/inbox.jpg" width="1440" height="860" alt="D'Workbench Conversations: an inbox of customer conversations on the left, an email from a letting agent about survey access open on the right, with its job, status and attachments." loading="eager" fetchpriority="high">
-    <figcaption>Practice data. The inbox, with a letting agent's email open on its job.</figcaption>
+    <figcaption>Demonstration data. The inbox, with a letting agent's email open on its job.</figcaption>
   </figure>
 </PageHero>
 
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">The problem</span>
-      <h2>Your jobs are talked about in five places.</h2>
-      <p>The office inbox, someone's own Gmail, a WhatsApp on the fitter's phone, a call nobody wrote down. The work is fine. What goes missing is what was said about it.</p>
-    </div>
-    <div class="leak-grid">
-      <div class="leak"><b>Lost</b><h3>The email in a personal inbox</h3><p>Sent to whoever the customer had the address of. Nobody else knew it came.</p></div>
-      <div class="leak"><b>Unwritten</b><h3>The call about the gate code</h3><p>Said on the phone, remembered by one person, needed by another on install day.</p></div>
-      <div class="leak"><b>Repeated</b><h3>The question asked twice</h3><p>The answer was in a thread nobody could find, so the customer was asked again.</p></div>
-      <div class="leak"><b>Disputed</b><h3>“I told you on the 14th”</h3><p>Maybe they did. Without the message on the job, nobody can say.</p></div>
+      <span class="eyebrow">The requirement</span>
+      <h2>Customer communication on the job record</h2>
+      <p>In most trade businesses, conversations about a job are spread across the office inbox, personal mailboxes, WhatsApp and phone calls. D'Workbench brings them onto the customer and job record, so everyone works from the same history and every commitment made to a customer can be traced.</p>
     </div>
   </div>
 </section>
@@ -52,8 +44,8 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">What it does</span>
-      <h2>An inbox that knows which job it's about.</h2>
-      <p>Screenshots are from the practice workspace, with made-up customers.</p>
+      <h2>Features</h2>
+      <p>Screenshots are from the demonstration workspace.</p>
     </div>
     <div class="feature">
       <div>
@@ -89,25 +81,24 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
 <section class="section band">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Honest status</span>
-      <h2>Early, and labelled that way.</h2>
+      <span class="eyebrow">Development status</span>
+      <h2>Alpha development</h2>
     </div>
     <div class="honesty">
       <div>
-        <h3>What's true today</h3>
+        <h3>Built</h3>
         <ul>
-          <li>It's an alpha, being tested quietly alongside real trade work, beside the business's existing systems.</li>
-          <li>The inbox, saved views, contact history and automations are built.</li>
-          <li>The AI assistant's connection is being tested under approval rules.</li>
-          <li>Each business has its own workspace.</li>
+          <li>Shared inbox across several mailboxes, with saved views</li>
+          <li>Contact and job history across email, SMS and WhatsApp</li>
+          <li>Filing rules and automations</li>
+          <li>A separate workspace for each business</li>
         </ul>
       </div>
       <div>
-        <h3>What it isn't yet</h3>
+        <h3>In development</h3>
         <ul>
-          <li>It isn't for sale, and there's no price list.</li>
-          <li>It isn't what we recommend to clients today; we set up proven tools first.</li>
-          <li>Parts beyond the inbox and CRM are still being built and tested.</li>
+          <li>The AI assistant's connection, under approval rules</li>
+          <li>Modules beyond the inbox and CRM</li>
         </ul>
       </div>
     </div>
@@ -118,9 +109,9 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
   <div class="wrap two-col">
     <div class="section-head">
       <span class="eyebrow">See it</span>
-      <h2>A walkthrough on practice data.</h2>
-      <p>We share a screen on the practice workspace (nothing of yours is needed) and walk through an enquiry, a supplier email and a customer chasing a date. Email us to arrange one.</p>
-      <p><a class="btn btn-primary" href={mail}>Email to ask for a demo</a></p>
+      <h2>Request a demonstration</h2>
+      <p>We walk through an enquiry, a supplier email and a customer follow-up on the demonstration workspace. No data from your business is needed. Email us to arrange a session.</p>
+      <p><a class="btn btn-primary" href={mail}>Request a demonstration</a></p>
       <p class="fine">Or write to {SITE.email}.</p>
     </div>
     <div>

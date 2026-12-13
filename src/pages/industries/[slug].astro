@@ -20,7 +20,7 @@ const schema = [
 ];
 ---
 <Base path={path} crumbs={[{ name: "Industries", path: "/industries/" }, { name: ind.name, path }]} schema={schema}>
-<PageHero eyebrow={ind.name} title={ind.h1} lede={ind.lede[0]} primary={{ label: "Book a free call", href: "/contact/" }} secondary={{ label: "Free health check", href: "/health-check/" }}>
+<PageHero eyebrow={ind.name} title={ind.h1} lede={ind.lede[0]} primary={{ label: "Book a consultation", href: "/contact/" }} secondary={{ label: "Systems health check", href: "/health-check/" }}>
   <div class="pattern-card">
     <span class="eyebrow">Who this is for</span>
     <ul class="pattern-list">{ind.trades.map((t) => <li>{t}</li>)}</ul>
@@ -30,11 +30,11 @@ const schema = [
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">The job, stage by stage</span>
-      <h2>Where work goes quiet.</h2>
+      <span class="eyebrow">Stage by stage</span>
+      <h2>The job lifecycle</h2>
       <p>{ind.lede[1]}</p>
     </div>
-    <JobPath stages={ind.path} label={`The ${ind.name.toLowerCase()} job path and where it slips`} />
+    <JobPath stages={ind.path} label={`The ${ind.name.toLowerCase()} job lifecycle, stage by stage`} />
   </div>
 </section>
 
@@ -42,12 +42,12 @@ const schema = [
   <div class="wrap two-col">
     <div>
       <span class="eyebrow">What we build</span>
-      <h2 class="h2">Systems that hold each stage.</h2>
+      <h2 class="h2">What we build</h2>
       <ul class="check">{ind.builds.map((b) => <li>{b}</li>)}</ul>
     </div>
     <div>
       <span class="eyebrow">Our experience</span>
-      <h2 class="h2">What we know, and what's new.</h2>
+      <h2 class="h2">Relevant experience</h2>
       <p class="body">{ind.evidence}</p>
       <div class="mini-cases">
         {ind.cases.map((slug) => {
@@ -61,7 +61,7 @@ const schema = [
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Services</span><h2>The services that fit {ind.name.toLowerCase()}.</h2></div>
+    <div class="section-head"><span class="eyebrow">Services</span><h2>Services for {ind.name.toLowerCase()}</h2></div>
     <div class="card-grid card-grid-4">
       {ind.services.map((slug) => { const s = serviceBySlug(slug); return <a class="card" href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.short}</p></a>; })}
     </div>
@@ -70,7 +70,7 @@ const schema = [
 
 <section class="section tint">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Questions</span><h2>{ind.name}: common questions.</h2></div>
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>{ind.name}: frequently asked questions</h2></div>
     <FaqList items={ind.faq} />
   </div>
 </section>

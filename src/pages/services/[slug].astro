@@ -25,11 +25,11 @@ const schema = [
   eyebrow={s.name}
   title={s.h1}
   lede={s.lede}
-  primary={{ label: "Book a free call", href: "/contact/" }}
-  secondary={{ label: "Free health check", href: "/health-check/" }}
+  primary={{ label: "Book a consultation", href: "/contact/" }}
+  secondary={{ label: "Systems health check", href: "/health-check/" }}
 >
   <div class="pattern-card">
-    <span class="eyebrow">What we keep seeing</span>
+    <span class="eyebrow">Typical situation</span>
     <p class="pattern-quote">{s.pattern}</p>
     <p>{s.patternDetail}</p>
   </div>
@@ -38,22 +38,21 @@ const schema = [
 <section class="section">
   <div class="wrap two-col">
     <div>
-      <span class="eyebrow">Is this you?</span>
-      <h2 class="h2">This service is for you if…</h2>
+      <span class="eyebrow">Who it's for</span>
+      <h2 class="h2">When businesses engage us</h2>
       <ul class="check">{s.forWho.map((x) => <li>{x}</li>)}</ul>
     </div>
     <div>
-      <span class="eyebrow">You get</span>
+      <span class="eyebrow">You receive</span>
       <h2 class="h2">Deliverables</h2>
       <ul class="check">{s.deliverables.map((x) => <li>{x}</li>)}</ul>
-      <p class="boundary"><b>Boundary:</b> {s.boundary}</p>
     </div>
   </div>
 </section>
 
 <section class="section tint">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">What's included</span><h2>What we build.</h2></div>
+    <div class="section-head"><span class="eyebrow">What's included</span><h2>What we build</h2></div>
     <div class="inc-grid">
       {s.includes.map((x) => <div class="inc"><h3>{x.title}</h3><p>{x.detail}</p></div>)}
     </div>
@@ -65,9 +64,9 @@ const schema = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">See it as a working system</span>
-        <h2>Where this service fits.</h2>
-        <p>The connected systems this service builds or improves, shown layer by layer with how far each part has got.</p>
+        <span class="eyebrow">Solutions</span>
+        <h2>Solutions that use this service</h2>
+        <p>The connected systems this service builds or improves, shown layer by layer with the implementation status of each part.</p>
       </div>
       <div class="card-grid">
         {systems.map((x) => (
@@ -87,13 +86,13 @@ const schema = [
   <div class="wrap two-col">
     <div>
       <span class="eyebrow">How we approach it</span>
-      <h2 class="h2">The order matters.</h2>
+      <h2 class="h2">Our approach</h2>
       <ol class="numbered">{s.approach.map((x) => <li>{x}</li>)}</ol>
-      <p class="more-link"><a href="/process/">How every project runs <span aria-hidden="true">→</span></a></p>
+      <p class="more-link"><a href="/process/">Our implementation process <span aria-hidden="true">→</span></a></p>
     </div>
     <div>
-      <span class="eyebrow">Related work</span>
-      <h2 class="h2">Where we've done this.</h2>
+      <span class="eyebrow">Our work</span>
+      <h2 class="h2">Related projects</h2>
       <div class="mini-cases">
         {s.cases.map((slug) => {
           const c = caseBySlug(slug);
@@ -106,14 +105,14 @@ const schema = [
 
 <section class="section tint">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Questions</span><h2>{s.name}: common questions.</h2></div>
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>{s.name}: frequently asked questions</h2></div>
     <FaqList items={s.faq} />
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Other services</span><h2>Often combined with…</h2></div>
+    <div class="section-head"><span class="eyebrow">Other services</span><h2>Related services</h2></div>
     <div class="card-grid card-grid-4">
       {others.map((o) => <a class="card" href={`/services/${o.slug}/`}><h3>{o.name}</h3><p>{o.short}</p></a>)}
     </div>

@@ -26,13 +26,13 @@ const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
 <article class="section">
   <div class="wrap prose-grid">
     <div class="prose">
-      <h2>The challenge</h2>
+      <h2>The requirement</h2>
       {c.challenge.map((p) => <p>{p}</p>)}
       <h2>What we built</h2>
       <ul>{c.built.map((b) => <li>{b}</li>)}</ul>
-      <h2>How we approached it</h2>
+      <h2>Approach</h2>
       <ul>{c.how.map((b) => <li>{b}</li>)}</ul>
-      <h2>Where it stands</h2>
+      <h2>Outcome</h2>
       <ul>{c.outcome.map((b) => <li>{b}</li>)}</ul>
     </div>
     <aside class="side">

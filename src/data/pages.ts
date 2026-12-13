@@ -19,10 +19,10 @@ export interface PageMeta {
 const core: PageMeta[] = [
   {
     path: "/",
-    title: "CRM & GoHighLevel Automation for Trade Businesses",
+    title: "Business Systems, CRM and Automation for Service Businesses",
     description:
-      "CRM, GoHighLevel and automation that carry a lead from enquiry to paid job, for home-improvement, trade, rental and home-service firms in the UK, US and Australia.",
-    og: { kicker: "For trade, rental and home-service businesses", title: "Connected systems. Automated workflows. Better-run businesses." },
+      "ASMC designs, builds and connects business systems: CRM and GoHighLevel implementation, automation, marketing infrastructure, migration and reporting for service businesses in the UK, US and Australia.",
+    og: { kicker: "Business systems and technical implementation", title: "Connected systems. Automated workflows. Better-run businesses." },
     section: "core",
     priority: 1,
   },
@@ -30,17 +30,17 @@ const core: PageMeta[] = [
     path: "/solutions/",
     title: "Solutions: Connected CRM, Automation and Reporting Systems",
     description:
-      "Seven systems ASMC builds for service businesses: GoHighLevel CRM, migration, integrations, reporting, knowledge capture and AI-assisted admin, done for you.",
-    og: { kicker: "Solutions", title: "Systems you can see before you buy them" },
+      "Seven connected systems ASMC builds for service businesses: GoHighLevel CRM, integrations, marketing to revenue, reporting, modernisation, AI-assisted administration and knowledge capture.",
+    og: { kicker: "Solutions", title: "Business infrastructure solutions" },
     section: "solution",
     priority: 0.95,
   },
   {
     path: "/research/",
-    title: "How We Research Platforms Before Building on Them",
+    title: "Research and Development: The Business Systems Intelligence Library",
     description:
-      "ASMC's research method: platform atlases, documentation checks, read-only inspection, made-up test data and five evidence levels, so claims never outrun proof.",
-    og: { kicker: "Research and development", title: "We study a platform before we build on it" },
+      "ASMC's research programme: platform architecture atlases, vendor documentation analysis, authorised inspection, capability mapping, test fixtures and independent quality assurance.",
+    og: { kicker: "Research and development", title: "Research and development" },
     section: "solution",
     priority: 0.6,
   },
@@ -48,8 +48,8 @@ const core: PageMeta[] = [
     path: "/services/",
     title: "Services: CRM, GoHighLevel, Automation and Operations",
     description:
-      "CRM implementation, GoHighLevel setup and management, workflow automation, speed-to-lead marketing systems and operations systems for trade and home-service businesses.",
-    og: { kicker: "Services", title: "Systems from first enquiry to paid job" },
+      "CRM implementation and migration, GoHighLevel, automation and integration, marketing infrastructure, reporting, payments integration, AI-assisted operations and technical management.",
+    og: { kicker: "Services", title: "Business systems and technical implementation" },
     section: "core",
     priority: 0.9,
   },
@@ -57,26 +57,26 @@ const core: PageMeta[] = [
     path: "/industries/",
     title: "Industries: Home Improvement, Trades, Rentals and Home Services",
     description:
-      "CRM and automation for home-improvement and trade businesses, property rentals and home services in the UK, the US and Australia: built around jobs, not just leads.",
-    og: { kicker: "Industries", title: "Built for businesses that run on jobs" },
+      "Industry-specific CRM and automation solutions for trades and home improvement, property rentals and home services in the UK, the US and Australia.",
+    og: { kicker: "Industries", title: "Industry-specific solutions" },
     section: "core",
     priority: 0.8,
   },
   {
     path: "/case-studies/",
-    title: "Case Studies: CRM and GoHighLevel Work",
+    title: "Selected Projects: CRM, GoHighLevel and Migration Work",
     description:
-      "CRM, GoHighLevel and operations work for home-improvement, installation and property rental businesses in the UK and the US, plus a working speed-to-lead demo.",
-    og: { kicker: "Case studies", title: "What we built, and what's true today" },
+      "Selected ASMC projects: GoHighLevel builds, a CRM migration, marketing infrastructure, a payments knowledge base and ASMC's own ERP, for service businesses in the UK and the US.",
+    og: { kicker: "Our work", title: "Selected projects" },
     section: "core",
     priority: 0.8,
   },
   {
     path: "/process/",
-    title: "How We Work: Call, Scope, Build, Handover",
+    title: "Our Implementation Process",
     description:
-      "How an ASMC project runs: a free discovery call, a written scope and quote, a build tested with sample records, a documented handover, and optional managed support.",
-    og: { kicker: "Process", title: "Call, scope, build, handover" },
+      "How ASMC delivers a project: business and systems assessment, solution design, implementation and integration, testing and deployment, documentation and training, and technical management.",
+    og: { kicker: "Process", title: "Our implementation process" },
     section: "core",
     priority: 0.7,
   },
@@ -84,8 +84,8 @@ const core: PageMeta[] = [
     path: "/about/",
     title: "About ASMC and Aaron Suarez",
     description:
-      "ASMC is a small CRM and automation practice led by Aaron Suarez, built on more than ten years in technical support, payments operations and CRM work.",
-    og: { kicker: "About", title: "A small practice that does the work itself" },
+      "AS Multi-Task Collective is a business systems implementation and technical consultancy founded by Aaron Suarez, with more than ten years in technical support, payments operations and CRM work.",
+    og: { kicker: "About", title: "Business systems implementation and technical consultancy" },
     section: "core",
     priority: 0.7,
   },
@@ -93,8 +93,8 @@ const core: PageMeta[] = [
     path: "/faq/",
     title: "FAQ: Working with ASMC",
     description:
-      "Answers about working with ASMC: who does the work, which businesses we help, pricing, access to your systems, ownership, ads and lead guarantees, and how we use AI.",
-    og: { kicker: "FAQ", title: "Straight answers before you book" },
+      "Answers about working with ASMC: engagements, proposals and pricing, platforms, access to your systems, ownership, support and how we use AI.",
+    og: { kicker: "FAQ", title: "Frequently asked questions" },
     section: "core",
     priority: 0.6,
   },
@@ -102,17 +102,17 @@ const core: PageMeta[] = [
     path: "/health-check/",
     title: "Free Business Systems Health Check",
     description:
-      "A free health check of how leads and jobs move through your business: enquiries, follow-up, CRM ownership, handoffs and reporting, with a written reply from ASMC.",
-    og: { kicker: "Free health check", title: "Where are your leads and jobs slipping?" },
+      "A free assessment of how enquiries and jobs move through your business systems: capture, response, ownership, follow-up, handoffs, payment and reporting, with a written review.",
+    og: { kicker: "Free health check", title: "Business systems health check" },
     section: "core",
     priority: 0.8,
   },
   {
     path: "/contact/",
-    title: "Contact ASMC and Book a Free Call",
+    title: "Contact ASMC and Book a Consultation",
     description:
-      "Book a free discovery call with ASMC or send a message about your CRM, GoHighLevel account, automation or operations systems.",
-    og: { kicker: "Contact", title: "Book a free call" },
+      "Book a consultation with ASMC about your CRM, GoHighLevel account, automation, migration or operations systems.",
+    og: { kicker: "Contact", title: "Book a consultation" },
     section: "core",
     priority: 0.8,
   },
@@ -120,17 +120,17 @@ const core: PageMeta[] = [
     path: "/insights/",
     title: "Insights: CRM, GoHighLevel and Automation Guides",
     description:
-      "Short, practical guides from ASMC on CRM after the sale, speed to lead, GoHighLevel audits and choosing automation tools, for trade and home-service businesses.",
-    og: { kicker: "Insights", title: "Practical guides from the work" },
+      "Guides from ASMC on CRM after the sale, speed to lead, GoHighLevel audits and choosing automation tools, for service businesses.",
+    og: { kicker: "Insights", title: "Insights" },
     section: "core",
     priority: 0.6,
   },
   {
     path: "/dworkbench/",
-    title: "D'Workbench: the Job-Centred System for Trades (Alpha)",
+    title: "D'Workbench: ASMC's Job-Centred ERP for Trades (Alpha)",
     description:
-      "D'Workbench is ASMC's job-centred system for trade businesses: every email, call and note on the right job. An alpha, with demos on practice data.",
-    og: { kicker: "D'Workbench · alpha", title: "Every email, call and note, on the right job" },
+      "D'Workbench is ASMC's job-centred ERP for trade businesses: a shared inbox and CRM that files every email, call and note to its customer and job. In alpha development.",
+    og: { kicker: "D'Workbench · alpha", title: "A job-centred ERP for trade businesses" },
     section: "product",
     priority: 0.5,
   },
@@ -157,10 +157,10 @@ const core: PageMeta[] = [
 export const UNLISTED: PageMeta[] = [
   {
     path: "/thank-you/",
-    title: "Your Call Is Booked",
+    title: "Your Consultation Is Booked",
     description:
-      "Thanks for booking a call with ASMC. Your confirmation email has the time and the video link. Here is how to get the most from the call.",
-    og: { kicker: "Booked", title: "Your call is booked" },
+      "Your consultation with ASMC is booked. The confirmation email has the time and the video link.",
+    og: { kicker: "Booked", title: "Your consultation is booked" },
     section: "core",
   },
 ];

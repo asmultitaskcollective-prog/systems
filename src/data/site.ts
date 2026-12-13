@@ -9,7 +9,7 @@ export const SITE = {
   facebook: "https://www.facebook.com/profile.php?id=61578736109932",
   linkedin: "https://www.linkedin.com/company/108138408/",
   /** The brand line, as on the Facebook Page. */
-  tagline: "CRM and automation systems that carry a lead from first enquiry to paid job, for service businesses.",
+  tagline: "Business systems, automation and technical implementation for service businesses in the UK, the US and Australia.",
   /** The brand's eyebrow line, as on the Facebook cover. */
   disciplines: "CRM · Automation · Marketing and sales operations",
   short: "ASMC",
@@ -18,11 +18,11 @@ export const SITE = {
   location: "Valencia City, Philippines",
   country: "PH",
   timezone: "UTC+8",
-  hours: "UK, US or Australian business hours, by arrangement",
+  hours: "Covering UK, US and Australian business hours",
   areaServed: ["United Kingdom", "United States", "Australia"],
-  pricing: "Every project is scoped and quoted after a free call.",
+  pricing: "Every project is scoped after an initial consultation and set out in a written proposal.",
   status:
-    "ASMC is a small practice led by Aaron Suarez, open to clients in the UK, the US and Australia. Our client work so far is with home-improvement, trade and property rental businesses.",
+    "ASMC is a business systems implementation and technical consultancy founded by Aaron Suarez, working with businesses in the UK and the US and welcoming Australian businesses. Our client work includes home-improvement, trade, roofing and property rental businesses.",
 };
 
 // Aaron's personal site, The Working Library. Its "Work with me" section is ASMC's
@@ -70,28 +70,32 @@ export const GHL = {
 
 export const NAV = [
   {
-    label: "Solutions",
-    href: "/solutions/",
-    children: [
-      { label: "The connected service business", href: "/solutions/service-business-crm/" },
-      { label: "Connected business systems", href: "/solutions/connected-systems/" },
-      { label: "Management reporting hub", href: "/solutions/management-reporting/" },
-      { label: "Marketing to revenue", href: "/solutions/marketing-to-revenue/" },
-      { label: "Systems modernisation", href: "/solutions/systems-modernisation/" },
-      { label: "AI-assisted administration", href: "/solutions/ai-assisted-admin/" },
-      { label: "Knowledge capture", href: "/solutions/knowledge-capture/" },
-      { label: "How we research platforms", href: "/research/" },
-    ],
-  },
-  {
     label: "Services",
     href: "/services/",
     children: [
-      { label: "CRM implementation", href: "/services/crm-implementation/" },
-      { label: "GoHighLevel setup and management", href: "/services/gohighlevel/" },
-      { label: "Workflow automation", href: "/services/workflow-automation/" },
-      { label: "Marketing systems and speed to lead", href: "/services/speed-to-lead/" },
-      { label: "Operations systems", href: "/services/operations-systems/" },
+      { label: "CRM implementation and migration", href: "/services/crm-implementation/" },
+      { label: "GoHighLevel implementation", href: "/services/gohighlevel/" },
+      { label: "Automation and software integration", href: "/services/workflow-automation/" },
+      { label: "Marketing infrastructure", href: "/services/speed-to-lead/" },
+      { label: "Administration and operations", href: "/services/operations-systems/" },
+      { label: "Software and data migration", href: "/solutions/systems-modernisation/" },
+      { label: "Business intelligence and reporting", href: "/solutions/management-reporting/" },
+      { label: "Payments and financial integration", href: "/solutions/connected-systems/" },
+      { label: "AI-assisted operations", href: "/solutions/ai-assisted-admin/" },
+      { label: "Documentation and knowledge management", href: "/solutions/knowledge-capture/" },
+    ],
+  },
+  {
+    label: "Solutions",
+    href: "/solutions/",
+    children: [
+      { label: "GoHighLevel service business infrastructure", href: "/solutions/service-business-crm/" },
+      { label: "Connected business systems", href: "/solutions/connected-systems/" },
+      { label: "Marketing-to-revenue systems", href: "/solutions/marketing-to-revenue/" },
+      { label: "Management intelligence hub", href: "/solutions/management-reporting/" },
+      { label: "Business systems modernisation", href: "/solutions/systems-modernisation/" },
+      { label: "AI-assisted administration", href: "/solutions/ai-assisted-admin/" },
+      { label: "Knowledge capture", href: "/solutions/knowledge-capture/" },
     ],
   },
   {
@@ -99,11 +103,11 @@ export const NAV = [
     href: "/industries/",
     children: [
       { label: "Trades and home improvement", href: "/industries/trades-home-improvement/" },
+      { label: "Property rentals", href: "/industries/property-rentals/" },
       { label: "Home services", href: "/industries/home-services/" },
     ],
   },
-  { label: "Case studies", href: "/case-studies/" },
-  { label: "Process", href: "/process/" },
+  { label: "Our work", href: "/case-studies/" },
+  { label: "R&D", href: "/research/" },
   { label: "About", href: "/about/" },
-  { label: "Insights", href: "/insights/" },
 ];
