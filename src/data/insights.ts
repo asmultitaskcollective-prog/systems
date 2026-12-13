@@ -166,7 +166,7 @@ export const INSIGHTS: Insight[] = [
       {
         h: "n8n: for control over hosting and custom logic",
         p: [
-          "n8n can be self-hosted and extended with code. It suits businesses with technical support available, or with specific requirements about where data is stored. ASMC builds n8n flows for data clean-up, scheduled digests and error monitoring, alongside GoHighLevel workflows and Zapier.",
+          "n8n can be self-hosted and extended with code. It suits businesses with technical support available, or with specific requirements about where data is stored. ASMC has built and tested n8n flows for data clean-up, scheduled digests and error monitoring, alongside GoHighLevel workflows and Zapier.",
         ],
       },
       {

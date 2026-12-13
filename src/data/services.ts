@@ -140,7 +140,7 @@ export const SERVICES: Service[] = [
     cases: ["us-home-improvement", "uk-installer-migrations", "ai-operations-pilot"],
     faq: [
       { q: "Which automation platform should we use: Zapier, Make or n8n?", a: "It depends on the work and who will maintain it. Zapier is quick to set up and hand over, Make handles branching and data transformation well, and n8n suits teams that want self-hosting and code-level control. We recommend a platform in the proposal based on your requirements." },
-      { q: "How is AI used in your automations?", a: "For drafting replies, summarising records and checking work for exceptions, using the approval controls described above." },
+      { q: "How is AI used in your automations?", a: "For drafting replies, summarising records and checking work for exceptions, with an approval checkpoint before anything is sent or changed, and each decision logged." },
       { q: "What happens if an automation fails?", a: "Each automation includes failure alerts that create a task or notification for the right person, and the runbook explains what the automation does and how to resolve common faults." },
       { q: "Can you connect software that has no native integration?", a: "Often, yes, through webhooks, APIs or a middleware platform such as Zapier, Make or n8n. We confirm what each system supports during scoping." },
     ],

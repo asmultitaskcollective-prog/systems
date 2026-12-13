@@ -26,7 +26,7 @@ const process = [
   { name: "Documentation and training", detail: "SOPs and guides for the people who run the system." },
   { name: "Technical management", detail: "Maintenance and continued development, if agreed." },
 ];
-const ecosystem = ["Salesforce", "HubSpot", "Zoho", "Keap", "n8n", "Zapier", "Make", "Power BI", "Excel", "Supabase", "Xero", "QuickBooks", "Stripe", "Meta", "Google Ads", "Notion"];
+const ecosystem = ["Salesforce", "Keap", "n8n", "Zapier", "Make", "Google Apps Script", "Looker Studio", "Google Analytics 4", "Meta lead forms", "Supabase", "Excel", "Google Sheets", "Xero", "Notion"];
 const proof = CASES.slice(0, 3);
 const schema = [
   faqPage(Astro.site, "/", HOME_FAQ),
@@ -50,8 +50,8 @@ const schema = [
       <li><span class="dot dot-red"></span><div>New enquiry, no owner yet<small>web form 19:42 · roof repair · auto-reply sent</small></div><span class="tag">assign</span></li>
       <li><span class="dot dot-amber"></span><div>Quote sent 6 days ago<small>no reply · follow-up due today</small></div><span class="tag">chase</span></li>
       <li><span class="dot dot-amber"></span><div>Supplier hasn't confirmed the order<small>fitting booked Thursday</small></div><span class="tag">blocked</span></li>
-      <li><span class="dot dot-blue"></span><div>Survey booked from the reply link<small>chase sequence stopped</small></div><span class="tag">booked</span></li>
-      <li><span class="dot dot-green"></span><div>Job fitted, invoice paid<small>review request queued</small></div><span class="tag">done</span></li>
+      <li><span class="dot dot-blue"></span><div>Survey booked from the reply link<small>follow-up sequence stopped</small></div><span class="tag">booked</span></li>
+      <li><span class="dot dot-green"></span><div>Job installed, invoice paid<small>review request queued</small></div><span class="tag">done</span></li>
     </ul>
     <figcaption class="panel-foot">Demonstration data. Every record has <b>one owner and one dated next step.</b></figcaption>
   </figure>
@@ -131,9 +131,9 @@ const schema = [
     <div class="section-head">
       <span class="eyebrow">Technology</span>
       <h2>Built around your business</h2>
-      <p>Our approach is platform-independent. Whether you are implementing your first CRM, improving an existing Salesforce or HubSpot environment, integrating accounting software or moving operations off spreadsheets, we assess the requirements and design the solution that fits. Where your current software can do the job, we improve and connect it.</p>
+      <p>Our approach is platform-independent. Whether you are implementing your first CRM, improving an existing Salesforce environment, integrating accounting software or moving operations off spreadsheets, we assess the requirements and design the solution that fits. Where your current software can do the job, we improve and connect it.</p>
     </div>
-    <ul class="chip-list" aria-label="Platforms we work with">
+    <ul class="chip-list" aria-label="Platforms we implement and integrate">
       <li class="chip chip-flagship">GoHighLevel</li>
       {ecosystem.map((p) => <li class="chip">{p}</li>)}
     </ul>
@@ -146,7 +146,7 @@ const schema = [
     <div class="section-head">
       <span class="eyebrow">Industries</span>
       <h2>Industry-specific solutions</h2>
-      <p>Our client work includes trades, home improvement, roofing, property rentals and home services. The same architecture applies to any business where an enquiry passes through several people before it is paid.</p>
+      <p>Our client work includes trades, home improvement, roofing and property rentals in the UK and the US. The same architecture applies to home-service businesses and to any business where an enquiry passes through several people before it is paid.</p>
     </div>
     <div class="ind-grid">
       {INDUSTRIES.map((ind) => (
@@ -194,7 +194,7 @@ const schema = [
       <li><b>Platform atlases</b> for CRM, ERP, automation, finance, marketing and BI platforms.</li>
       <li><b>Capability mapping</b> of each platform's interface and API.</li>
       <li><b>Implementation patterns</b> reused and refined across projects.</li>
-      <li><b>Independent quality assurance</b> on every build.</li>
+      <li><b>A separate review</b> of every build before handover.</li>
     </ul>
   </div>
 </section>

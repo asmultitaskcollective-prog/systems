@@ -19,7 +19,7 @@ export function baseGraph(site: URL | undefined) {
       image: abs("/og/home.png", site),
       email: SITE.email,
       description:
-        "CRM, GoHighLevel and workflow automation for trade, home-improvement and home-service businesses: the systems that carry a lead from first enquiry to paid job.",
+        "Business systems implementation and technical consultancy: CRM and GoHighLevel implementation, automation and integration, marketing infrastructure, migration and reporting for service businesses.",
       slogan: "Every enquiry answered. Every job followed through.",
       founder: { "@id": `${origin}#founder` },
       address: { "@type": "PostalAddress", addressLocality: "Valencia City", addressCountry: SITE.country },
@@ -42,7 +42,7 @@ export function baseGraph(site: URL | undefined) {
       "@type": "Person",
       "@id": `${origin}#founder`,
       name: SITE.founder,
-      jobTitle: "Founder, CRM and automation",
+      jobTitle: "Founder and technical lead",
       worksFor: { "@id": `${origin}#organization` },
       homeLocation: { "@type": "Place", name: SITE.location },
       url: LIBRARY.about,

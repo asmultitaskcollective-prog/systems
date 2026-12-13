@@ -22,7 +22,7 @@ export const SITE = {
   areaServed: ["United Kingdom", "United States", "Australia"],
   pricing: "Every project is scoped after an initial consultation and set out in a written proposal.",
   status:
-    "ASMC is a business systems implementation and technical consultancy founded by Aaron Suarez, serving clients in the UK and the US and welcoming Australian businesses. Our client work includes home-improvement, trade, roofing and property rental businesses.",
+    "ASMC is a business systems implementation and technical consultancy founded by Aaron Suarez, working with businesses in the UK and the US and welcoming Australian businesses. Our client work includes home-improvement, trade, roofing and property rental businesses.",
 };
 
 // Aaron's personal site, The Working Library. Its "Work with me" section is ASMC's
