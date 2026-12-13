@@ -70,6 +70,20 @@ export const GHL = {
 
 export const NAV = [
   {
+    label: "Solutions",
+    href: "/solutions/",
+    children: [
+      { label: "The connected service business", href: "/solutions/service-business-crm/" },
+      { label: "Connected business systems", href: "/solutions/connected-systems/" },
+      { label: "Management reporting hub", href: "/solutions/management-reporting/" },
+      { label: "Marketing to revenue", href: "/solutions/marketing-to-revenue/" },
+      { label: "Systems modernisation", href: "/solutions/systems-modernisation/" },
+      { label: "AI-assisted administration", href: "/solutions/ai-assisted-admin/" },
+      { label: "Knowledge capture", href: "/solutions/knowledge-capture/" },
+      { label: "How we research platforms", href: "/research/" },
+    ],
+  },
+  {
     label: "Services",
     href: "/services/",
     children: [

@@ -5,13 +5,14 @@ import { SERVICES } from "./services";
 import { INDUSTRIES } from "./industries";
 import { CASES } from "./cases";
 import { INSIGHTS } from "./insights";
+import { SHOWCASES } from "./showcases";
 
 export interface PageMeta {
   path: string;
   title: string; // the <title>, without the brand suffix
   description: string;
   og: { kicker: string; title: string };
-  section: "core" | "service" | "industry" | "case" | "insight" | "product" | "legal";
+  section: "core" | "solution" | "service" | "industry" | "case" | "insight" | "product" | "legal";
   priority?: number;
 }
 
@@ -21,9 +22,27 @@ const core: PageMeta[] = [
     title: "CRM & GoHighLevel Automation for Trade Businesses",
     description:
       "CRM, GoHighLevel and automation that carry a lead from enquiry to paid job, for home-improvement, trade, rental and home-service firms in the UK, US and Australia.",
-    og: { kicker: "For trade, rental and home-service businesses", title: "Every enquiry answered. Every job followed through." },
+    og: { kicker: "For trade, rental and home-service businesses", title: "Connected systems. Automated workflows. Better-run businesses." },
     section: "core",
     priority: 1,
+  },
+  {
+    path: "/solutions/",
+    title: "Solutions: Connected CRM, Automation and Reporting Systems",
+    description:
+      "Seven systems ASMC builds for service businesses: GoHighLevel CRM, migration, integrations, reporting, knowledge capture and AI-assisted admin, done for you.",
+    og: { kicker: "Solutions", title: "Systems you can see before you buy them" },
+    section: "solution",
+    priority: 0.95,
+  },
+  {
+    path: "/research/",
+    title: "How We Research Platforms Before Building on Them",
+    description:
+      "ASMC's research method: platform atlases, documentation checks, read-only inspection, made-up test data and five evidence levels, so claims never outrun proof.",
+    og: { kicker: "Research and development", title: "We study a platform before we build on it" },
+    section: "solution",
+    priority: 0.6,
   },
   {
     path: "/services/",
@@ -148,6 +167,14 @@ export const UNLISTED: PageMeta[] = [
 
 export const PAGES: PageMeta[] = [
   ...core,
+  ...SHOWCASES.map((s): PageMeta => ({
+    path: `/solutions/${s.slug}/`,
+    title: s.seoTitle,
+    description: s.description,
+    og: { kicker: `Solution · ${s.kicker}`, title: s.name },
+    section: "solution",
+    priority: 0.9,
+  })),
   ...SERVICES.map((s): PageMeta => ({
     path: `/services/${s.slug}/`,
     title: s.seoTitle,

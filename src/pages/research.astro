@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { LIBRARY } from "../data/site";
+
+const method = [
+  { t: "Platform atlases", d: "A structured map of each platform's features, settings and limits, written before we build on it." },
+  { t: "Vendor documentation", d: "Read at the source, with dates, so we know what the platform says it does today." },
+  { t: "Read-only inspection", d: "With permission, we look around a real account without changing anything." },
+  { t: "Capability mapping", d: "What can be done through the screens, what through the API, and what can't be done at all." },
+  { t: "Process reconstruction", d: "How your business really runs, written as stages, owners and rules." },
+  { t: "Reusable patterns", d: "Designs that worked before, adapted rather than reinvented." },
+  { t: "Made-up test data", d: "Fictional customers who behave like real ones, so testing never touches real people." },
+  { t: "Independent checking", d: "A separate review of the work before it's called finished." },
+  { t: "Documentation", d: "Change logs with undo steps, manuals and SOPs, so the system can be run or rebuilt without us." },
+];
+const ladder = [
+  { t: "Reference", d: "An atlas exists, mapped from documentation." },
+  { t: "Source-checked", d: "Claims checked against the vendor's own current documentation." },
+  { t: "Observed", d: "Seen working in a real account, read-only." },
+  { t: "Tested", d: "Built and tested end to end with made-up customers." },
+  { t: "Proven in use", d: "Running in a real business." },
+];
+---
+<Base path="/research/" crumbs={[{ name: "Solutions", path: "/solutions/" }, { name: "Research", path: "/research/" }]}>
+<PageHero
+  eyebrow="Research and development"
+  title="We study a platform"
+  accent="before we build on it."
+  lede="Behind every system we build is an internal research library: maps of the platforms our clients use, tested patterns, and the evidence for each. It's how a small practice can work across many tools without guessing."
+  primary={{ label: "See what we build", href: "/solutions/" }}
+  secondary={{ label: "Book a free call", href: "/contact/" }}
+/>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The method</span>
+      <h2>Nine habits behind every build.</h2>
+    </div>
+    <ol class="steps steps-3">
+      {method.map((m) => <li><h3>{m.t}</h3><p>{m.d}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Evidence levels</span>
+      <h2>We say how sure we are.</h2>
+      <p>Knowing about a platform isn't the same as having run it in a business. We keep five levels apart in our own records. The solution pages use a simpler four-badge version for each part: delivered, built and tested, in development, or built to order.</p>
+    </div>
+    <ol class="ladder">
+      {ladder.map((l) => <li><h3>{l.t}</h3><p>{l.d}</p></li>)}
+    </ol>
+    <p class="boundary"><b>No overclaiming:</b> holding an atlas for a platform doesn't mean mastery, certification or production experience. On a project, we tell you which level applies to each part of your system.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">What we share</span>
+      <h2 class="h2">The method, in the open.</h2>
+      <ul class="check">
+        <li>The approach and evidence levels on this page</li>
+        <li>Illustrative systems on the <a href="/solutions/">solutions pages</a>, built with made-up records</li>
+        <li>Field guides and working demos on <a href={LIBRARY.home}>The Working Library</a>, Aaron's own site</li>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">What stays private</span>
+      <h2 class="h2">Your business stays yours.</h2>
+      <ul class="check">
+        <li>Client names, records and configurations</li>
+        <li>Access details of any kind</li>
+        <li>The full internal library</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<CtaBand />
+</Base>

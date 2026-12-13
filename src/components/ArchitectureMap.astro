@@ -1,0 +1,81 @@
+---
+// An explorable map of a showcase's layers, top to bottom by tier. Each layer links to its
+// detail card below. Without JavaScript the links jump to the cards; with it, choosing a layer
+// shows just that card beside the map.
+import { TIERS, STATUS, type Layer, type Tier } from "../data/showcases";
+
+interface Props {
+  id: string;
+  layers: Layer[];
+  label: string;
+}
+const { id, layers, label } = Astro.props;
+const tiers = (Object.keys(TIERS) as Tier[]).filter((t) => layers.some((l) => l.tier === t));
+const cardId = (l: Layer) => `${id}-${l.id}`;
+---
+<div class="arch" data-arch>
+  <div class="arch-map" role="group" aria-label={label}>
+    {tiers.map((tier, i) => (
+      <div class:list={["arch-tier", `arch-${tier}`]}>
+        <span class="arch-tier-name">{TIERS[tier]}</span>
+        <div class="arch-nodes">
+          {layers.filter((l) => l.tier === tier).map((l) => (
+            <a class="arch-node" href={`#${cardId(l)}`} data-target={cardId(l)} aria-controls={cardId(l)}>
+              <b>{l.name}</b>
+              <small>{l.platforms}</small>
+              <span class:list={["status", `status-${l.status}`]}>{STATUS[l.status].label}</span>
+            </a>
+          ))}
+        </div>
+        {i < tiers.length - 1 && <span class="arch-arrow" aria-hidden="true"></span>}
+      </div>
+    ))}
+  </div>
+  <div class="arch-details" aria-live="polite">
+    {layers.map((l) => (
+      <article class="arch-card" id={cardId(l)} tabindex="-1">
+        <span class="eyebrow">{TIERS[l.tier]}</span>
+        <h3>{l.name}</h3>
+        <p>{l.role}</p>
+        <p class="arch-platforms"><span>Platforms:</span> {l.platforms}</p>
+        <p class="arch-status"><span class:list={["status", `status-${l.status}`]}>{STATUS[l.status].label}</span> {STATUS[l.status].detail}</p>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Progressive enhancement: show one layer's card at a time, chosen from the map.
+  for (const root of document.querySelectorAll<HTMLElement>("[data-arch]")) {
+    const nodes = [...root.querySelectorAll<HTMLAnchorElement>(".arch-node")];
+    const cards = [...root.querySelectorAll<HTMLElement>(".arch-card")];
+    const show = (target: string, focus: boolean) => {
+      for (const n of nodes) {
+        const on = n.dataset.target === target;
+        n.classList.toggle("is-active", on);
+        if (on) n.setAttribute("aria-current", "true");
+        else n.removeAttribute("aria-current");
+      }
+      for (const c of cards) c.hidden = c.id !== target;
+      if (focus) root.querySelector<HTMLElement>(`#${target}`)?.focus({ preventScroll: true });
+    };
+    root.classList.add("arch-live");
+    for (const n of nodes) {
+      n.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = n.dataset.target!;
+        history.replaceState(null, "", `#${target}`);
+        show(target, true);
+        if (window.matchMedia("(max-width: 860px)").matches) {
+          root.querySelector(".arch-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+    const fromHash = cards.find((c) => `#${c.id}` === location.hash)?.id;
+    show(fromHash ?? nodes[0]?.dataset.target ?? "", false);
+    window.addEventListener("hashchange", () => {
+      const id = cards.find((c) => `#${c.id}` === location.hash)?.id;
+      if (id) show(id, true);
+    });
+  }
+</script>

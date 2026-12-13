@@ -1,0 +1,155 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { SHOWCASES, STATUS, PLATFORM_MATRIX, type Status } from "../../data/showcases";
+import { itemList } from "../../lib/seo";
+
+const flagship = SHOWCASES.find((s) => s.flagship)!;
+const rest = SHOWCASES.filter((s) => !s.flagship);
+const counts = (slug: string) => {
+  const s = SHOWCASES.find((x) => x.slug === slug)!;
+  return (["live", "tested", "prototype", "proposed"] as Status[])
+    .map((st) => ({ st, n: s.layers.filter((l) => l.status === st).length }))
+    .filter((x) => x.n);
+};
+const catalogue = [
+  { want: "A CRM that people actually keep up to date", get: "CRM implementation and improvement", service: "/services/crm-implementation/", show: "service-business-crm" },
+  { want: "GoHighLevel set up properly, or looked after", get: "GoHighLevel setup and management", service: "/services/gohighlevel/", show: "service-business-crm" },
+  { want: "To know what's working before changing anything", get: "Business systems assessment", service: "/health-check/", show: "systems-modernisation" },
+  { want: "Less retyping between tools", get: "Workflow automation and software integration", service: "/services/workflow-automation/", show: "connected-systems" },
+  { want: "Every lead answered and traced to a paid job", get: "Lead management and speed to lead", service: "/services/speed-to-lead/", show: "marketing-to-revenue" },
+  { want: "The numbers to run the business on", get: "Operational reporting", service: "/services/operations-systems/", show: "management-reporting" },
+  { want: "Off spreadsheets and old systems, safely", get: "Systems modernisation and migration", service: "/services/crm-implementation/", show: "systems-modernisation" },
+  { want: "Help with admin, without losing control", get: "AI-assisted administration", service: "/services/workflow-automation/", show: "ai-assisted-admin" },
+  { want: "Your team's know-how written down", get: "Knowledge capture, SOPs and training", service: "/services/operations-systems/", show: "knowledge-capture" },
+  { want: "A system your team can run without us", get: "Documentation, training and handover", service: "/process/", show: "" },
+];
+const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name: s.name, path: `/solutions/${s.slug}/` })))];
+---
+<Base path="/solutions/" crumbs={[{ name: "Solutions", path: "/solutions/" }]} schema={schema}>
+<PageHero
+  eyebrow="Solutions"
+  title="Systems you can see"
+  accent="before you buy them."
+  lede="Seven connected systems we build for service businesses, shown as working architecture rather than theory. GoHighLevel is our flagship platform, but we work with the software you already use, and we do the technical work for you."
+  primary={{ label: "See the flagship system", href: `/solutions/${flagship.slug}/` }}
+  secondary={{ label: "Book a free call", href: "/contact/" }}
+/>
+
+<section class="section">
+  <div class="wrap">
+    <a class="card card-accent card-feature" href={`/solutions/${flagship.slug}/`}>
+      <span class="kicker">{flagship.kicker}</span>
+      <h2 class="h2">{flagship.name}</h2>
+      <p>{flagship.summary}</p>
+      <ol class="lifecycle lifecycle-dark" aria-label="Lifecycle">{flagship.lifecycle.map((x) => <li>{x}</li>)}</ol>
+      <span class="card-more">Explore the architecture <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="card-grid card-grid-gap">
+      {rest.map((s) => (
+        <a class="card" href={`/solutions/${s.slug}/`}>
+          <span class="kicker">{s.kicker}</span>
+          <h3>{s.name}</h3>
+          <p>{s.summary}</p>
+          <p class="card-status">{counts(s.slug).map((c) => <span class:list={["status", `status-${c.st}`]}>{c.n} {STATUS[c.st].label.toLowerCase()}</span>)}</p>
+          <span class="card-more">See the system <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Done for you</span>
+      <h2>Running on Excel and WhatsApp? We'll handle the technical part.</h2>
+      <p>Most owners don't want to become system builders, and shouldn't have to. Moving between systems, capturing what your team knows and building custom CRMs are processes we've done many times. AI now speeds up the work, and a person still checks every step.</p>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="/solutions/systems-modernisation/">
+        <span class="kicker">Migration</span>
+        <h3>Moving systems? No problem.</h3>
+        <p>From spreadsheets, chat threads or an old CRM into one system, with statuses, owners and history carried across and checked.</p>
+        <span class="card-more">How we migrate <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/solutions/knowledge-capture/">
+        <span class="kicker">Knowledge capture</span>
+        <h3>Know-how stuck in people's heads? We'll write it down.</h3>
+        <p>Procedures, troubleshooting, onboarding and escalation paths, turned into a knowledge base your team and your AI tools can use.</p>
+        <span class="card-more">How we capture it <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/solutions/service-business-crm/">
+        <span class="kicker">Custom builds</span>
+        <h3>Need a CRM built around you? We'll build it.</h3>
+        <p>GoHighLevel first, other platforms where they fit better, and a custom build when nothing off the shelf will do.</p>
+        <span class="card-more">See the flagship build <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What you can hire us for</span>
+      <h2>Start from what you want to fix.</h2>
+      <p>No prices are published: every project is scoped and quoted after a call. Ongoing support is available where it's agreed separately.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead><tr><th scope="col">You want</th><th scope="col">What we deliver</th><th scope="col">See it as a system</th></tr></thead>
+        <tbody>
+          {catalogue.map((c) => {
+            const s = SHOWCASES.find((x) => x.slug === c.show);
+            return (
+              <tr>
+                <th scope="row">{c.want}</th>
+                <td><a href={c.service}>{c.get}</a></td>
+                <td>{s ? <a href={`/solutions/${s.slug}/`}>{s.name}</a> : <span class="none">Part of every project</span>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="platforms">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Tool-agnostic by design</span>
+      <h2>We build around your business, not around one vendor.</h2>
+      <p>The same architecture can run on different platforms. Where your current software can do the job, we improve and connect it. Where it can't, we compare options and recommend a move only if it's justified.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th scope="col">Layer</th>
+            <th scope="col">Flagship: where we build first</th>
+            <th scope="col">Used in real work</th>
+            <th scope="col">Mapped and ready to build in</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PLATFORM_MATRIX.map((r) => (
+            <tr>
+              <th scope="row">{r.layer}</th>
+              <td>{r.flagship || <span class="none">None yet</span>}</td>
+              <td>{r.used || <span class="none">None yet</span>}</td>
+              <td>{r.researched || <span class="none">None yet</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="boundary"><b>Custom builds on other platforms:</b> before we build on a platform, we map it in detail: its features, settings, limits and API. That's how we take on builds outside our flagship tools with confidence. On every project we tell you plainly which parts we've built before and which are new for you. Using something not listed? We map it at the start.</p>
+    <p class="more-link"><a href="/research/">How we research platforms <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<CtaBand title="Not sure which of these you need?" text="Most businesses need one or two pieces, not all seven. A free call will tell you which, and whether the software you already have can do the job." />
+</Base>

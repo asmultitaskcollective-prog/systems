@@ -7,6 +7,7 @@ import Testimonials from "../components/Testimonials.astro";
 import { SERVICES } from "../data/services";
 import { INDUSTRIES } from "../data/industries";
 import { CASES } from "../data/cases";
+import { SHOWCASES } from "../data/showcases";
 import { HOME_FAQ } from "../data/faq";
 import { LIBRARY, SITE } from "../data/site";
 import { faqPage, itemList } from "../lib/seo";
@@ -26,11 +27,12 @@ const schema = [
 <Base path="/" schema={schema}>
 <PageHero
   eyebrow={SITE.disciplines}
-  title="Every enquiry answered."
-  accent="Every job followed through."
-  lede="ASMC builds the CRM, GoHighLevel and automation systems that carry a lead from first enquiry to paid job, for home-improvement, trade, rental and home-service businesses. That includes the part most agencies skip: everything after “Won”."
-  primary={{ label: "Book a free call", href: "/contact/" }}
-  secondary={{ label: "Get the free health check", href: "/health-check/" }}
+  title="Connected systems. Automated workflows."
+  accent="Better-run businesses."
+  sub="Every enquiry answered. Every job followed through."
+  lede="We design, build and connect the systems behind your business, from enquiries and CRM to daily operations, reporting and automation. GoHighLevel is our flagship platform for service businesses, but we start from the software you already use and recommend a change only when it's worth it."
+  primary={{ label: "Explore our solutions", href: "/solutions/" }}
+  secondary={{ label: "Book a free call", href: "/contact/" }}
   journey={["Enquiry", "Follow-up", "Booked", "Paid"]}
 >
   <figure class="panel" aria-label="Example: a CRM's exceptions list on a weekday morning">
@@ -55,7 +57,28 @@ const schema = [
   </div>
 </section>
 
-<section class="section" id="problem">
+<section class="section" id="solutions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we build</span>
+      <h2>Complete systems, built for you.</h2>
+      <p>Running the business on Excel, WhatsApp and an old CRM? You don't have to become a system builder. We migrate, capture what your team knows and build the CRM around you. Here are seven systems we build, shown layer by layer.</p>
+    </div>
+    <div class="card-grid card-grid-4">
+      {SHOWCASES.map((s) => (
+        <a class:list={["card", { "card-accent card-span-2": s.flagship }]} href={`/solutions/${s.slug}/`}>
+          <span class="kicker">{s.kicker}</span>
+          <h3>{s.name}</h3>
+          <p>{s.summary}</p>
+          <span class="card-more">See the system <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+    <p class="more-link"><a href="/solutions/#platforms">Already using other software? See the platforms we work with <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section tint" id="problem">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">The problem</span>
@@ -72,7 +95,7 @@ const schema = [
   </div>
 </section>
 
-<section class="section tint" id="services">
+<section class="section" id="services">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Services</span>
