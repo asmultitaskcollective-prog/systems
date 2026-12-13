@@ -1,31 +1,28 @@
-// Checks the built site (dist/) for links to Aaron's personal site, The Working Library.
+// Checks the built site (dist/) reads as the collective's site, not a personal portfolio.
 // Run after `npm run build`: `npm run check:portfolio`. Exits non-zero on any failure.
 //
-// Owner correction, 13 December 2026: the ASMC site pushed visitors to the portfolio too
-// hard (footer column, home, insights, every service, industry and case page). The
-// portfolio may link to ASMC freely; ASMC links back only from the About page, once, as a
-// passing mention: no heading or section of its own, and the name appears once.
-// Structured data (JSON-LD) is not a visible link and is ignored.
+// Owner corrections:
+// - 13 December 2026: the site pushed visitors to the portfolio too hard.
+// - 14 December 2026: ASMC (AS Multi-Task Collective) is a group of friends' effort, and the
+//   site was focused on one person. So: no links to or mentions of the personal site
+//   anywhere (structured data included), no founder framing, no he/his, and no personal name
+//   on any page, the privacy and terms pages included ("that belongs to the portfolio").
+// Text is read from the page body AND from attribute values (alt, title, aria-label, meta
+// descriptions, og: tags), with HTML entities decoded, so a name can't hide in either.
 import fs from "node:fs";
 import path from "node:path";
 
 const dist = path.resolve("dist");
 
-// The portfolio address comes from the site settings, so a move to a new domain is still caught.
-const siteTs = fs.readFileSync(path.resolve("src/data/site.ts"), "utf8");
-const lib = (siteTs.match(/const LIB = "([^"]+)"/) || [])[1];
-if (!lib) {
-  console.error("ERROR could not read LIB from src/data/site.ts");
-  process.exit(1);
-}
-const host = new URL(lib).host.replace(/[.*+?^${}()|[\]\\]/g, (c) => "\\" + c);
-// Any quote style, with or without a scheme, any case; HTML attributes and Markdown links.
-const PORTFOLIO = new RegExp(`(href|src|action)\\s*=\\s*["']?(https?:)?//${host}|\\]\\((https?:)?//${host}`, "gi");
-// Headings that would give the portfolio a section of its own.
-const HEADING = /working library|own writing|own site|personal site/i;
-// Any way of naming the portfolio counts as a mention, linked or not.
+// The personal site, at any address it's deployed to (dlibrary-*.vercel.app and so on).
+const PORTFOLIO = /\bdlibrary[\w-]*\.[a-z.]+/gi;
 const MENTION = /working library|aaron's own site|his own site|personal site/gi;
-const ALLOWED = new Map([["/about/index.html", 1]]); // page → most links allowed
+// The full name counts once; either part on its own also counts.
+const NAME = /\baaron(?:\s+(?:roy\s+)?suarez)?\b|\bsuarez\b/gi;
+// "founder-led businesses" describes clients, so it's allowed.
+const FOUNDER = /\b(co-?)?founders?\b(?!-led)|\bfounded by\b|technical lead/gi;
+// One person behind ASMC, in the third person.
+const PRONOUN = /\b(he|his|him|himself)\b/gi;
 
 const files = [];
 (function walk(dir) {
@@ -36,29 +33,48 @@ const files = [];
   }
 })(dist);
 
+const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', hellip: "…", ndash: "–", mdash: "—" };
+const decode = (t) =>
+  t
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? (/^([a-z])(acute|grave|circ|uml|tilde)$/i.test(n) ? n[0] : m))
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+// Page text plus every attribute value, scripts and styles left out.
+const visible = (html) => {
+  const body = html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+  const attrs = [...body.matchAll(/\s[\w:-]+\s*=\s*("([^"]*)"|'([^']*)')/g)].map((m) => m[2] ?? m[3]);
+  return decode(body.replace(/<[^>]+>/g, " ") + " " + attrs.join(" "));
+};
+const jsonLd = (html) => (html.match(/<script\b[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi) || []).join("\n");
+
 const errors = [];
 for (const file of files) {
   const rel = "/" + path.relative(dist, file).replace(/\\/g, "/");
-  const text = fs.readFileSync(file, "utf8").replace(/<script\b[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi, "");
-  const count = (text.match(PORTFOLIO) || []).length;
-  const allowed = ALLOWED.get(rel) ?? 0;
-  if (count > allowed) errors.push(`${rel}: ${count} link(s) to the portfolio, ${allowed} allowed`);
-  // A passing mention, never its own heading or section (owner correction, 13 December 2026).
-  for (const m of text.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)) {
-    const heading = m[1].replace(/<[^>]+>/g, "").trim();
-    if (HEADING.test(heading)) errors.push(`${rel}: heading "${heading}" gives the portfolio its own section`);
-  }
-  const mentions = (text.replace(/<[^>]+>/g, " ").match(MENTION) || []).length;
-  if (mentions > allowed) errors.push(`${rel}: the portfolio is mentioned ${mentions} time(s), ${allowed} allowed`);
-  // On About, the one link must sit in the founder box, not in a section of its own.
-  if (rel === "/about/index.html" && count) {
-    const box = (text.match(/<div class="side-box">[\s\S]*?<\/div>\s*<\/aside>/) || [""])[0];
-    if ((box.match(PORTFOLIO) || []).length !== count) errors.push(`${rel}: the portfolio link must be the passing mention in the founder box`);
-  }
+  const raw = fs.readFileSync(file, "utf8");
+  const text = visible(raw);
+  const markup = jsonLd(raw);
+
+  const links = (raw.match(PORTFOLIO) || []).length;
+  if (links) errors.push(`${rel}: ${links} reference(s) to the personal site (none allowed)`);
+  const mentions = (text.match(MENTION) || []).length;
+  if (mentions) errors.push(`${rel}: the personal site is mentioned ${mentions} time(s) (none allowed)`);
+
+  const names = (text.match(NAME) || []).length;
+  if (names) errors.push(`${rel}: the personal name appears ${names} time(s) (none allowed)`);
+  if ((decode(markup).match(NAME) || []).length) errors.push(`${rel}: the personal name is in the structured data`);
+  if (/"@type"\s*:\s*"Person"|"founder"\s*:/.test(markup)) errors.push(`${rel}: structured data has a founder or Person entity`);
+
+  const founder = text.match(FOUNDER) || [];
+  if (founder.length) errors.push(`${rel}: founder framing ("${founder[0]}"); ASMC is presented as a collective`);
+  const pronoun = text.match(PRONOUN) || [];
+  if (pronoun.length) errors.push(`${rel}: "${pronoun[0]}" describes one person; write as the collective ("we")`);
 }
+
 if (errors.length) {
   console.error(errors.map((e) => `ERROR ${e}`).join("\n"));
-  console.error(`\n${errors.length} file(s) push to the portfolio. Only About may link to it, once.`);
+  console.error(`\n${errors.length} problem(s) in ${files.length} file(s).`);
   process.exit(1);
 }
-console.log(`Checked ${files.length} files. Portfolio linked only from About.`);
+console.log(`OK ${files.length} file(s): no personal-site links or mentions, no founder framing, no personal name.`);

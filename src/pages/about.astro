@@ -3,14 +3,7 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Testimonials from "../components/Testimonials.astro";
-import { SITE, LIBRARY } from "../data/site";
-
-const timeline = [
-  { years: "2024 to now", what: "Founder, AS Multi-Task Collective", detail: "CRM, automation and operations work for home-improvement, roofing, installation and property rental businesses in the UK and the US." },
-  { years: "2025 to 2026", what: "Payments operations specialist", detail: "Merchant onboarding, account administration across processors, and the internal knowledge base for troubleshooting and escalation." },
-  { years: "2019 to 2024", what: "Payments support specialist and trainer", detail: "Merchant point-of-sale and payments support, training, and helping set up a risk department." },
-  { years: "2013 to 2019", what: "Technical support and dispute resolution", detail: "Phone technical support, payment-terminal and merchant support, disputes and chargebacks." },
-];
+import { SITE } from "../data/site";
 ---
 <Base path="/about/" crumbs={[{ name: "About", path: "/about/" }]}>
 <PageHero
@@ -31,8 +24,6 @@ const timeline = [
     </div>
     <aside class="side">
       <div class="side-box">
-        <h2 class="h3">Aaron Suarez</h2>
-        <p>Founder and technical lead. CRM, GoHighLevel and automation. Also writes at <a href={LIBRARY.home}>The Working Library</a>.</p>
         <dl class="facts-list">
           <div><dt>Based in</dt><dd>{SITE.location} ({SITE.timezone})</dd></div>
           <div><dt>Hours</dt><dd>{SITE.hours}</dd></div>
@@ -44,14 +35,6 @@ const timeline = [
   </div>
 </section>
 <section class="section tint">
-  <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Background</span><h2>Founder background</h2><p>Aaron Suarez brings more than ten years in customer support, technical support and payments operations. That background shapes how ASMC works: documented processes, clear ownership of every case and early escalation.</p></div>
-    <ol class="cv">
-      {timeline.map((t) => <li><span>{t.years}</span><div><h3>{t.what}</h3><p>{t.detail}</p></div></li>)}
-    </ol>
-  </div>
-</section>
-<section class="section">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">How we work</span><h2>Implementation standards</h2></div>
     <div class="inc-grid">

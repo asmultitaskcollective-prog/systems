@@ -1,7 +1,8 @@
-// JSON-LD builders. One Organization entity (#organization) and one founder Person
-// (#founder) are defined on every page and referenced by @id everywhere else.
+// JSON-LD builders. One Organization entity (#organization) is defined on every page and
+// referenced by @id everywhere else. No founder Person: ASMC is presented as a collective
+// (owner, 14 December 2026).
 // Rules: markup only describes what is visible on the page; no ratings or reviews.
-import { SITE, LIBRARY } from "../data/site";
+import { SITE } from "../data/site";
 import type { QA } from "../data/services";
 
 export const abs = (path: string, site: URL | undefined) => new URL(path, site).href;
@@ -21,7 +22,6 @@ export function baseGraph(site: URL | undefined) {
       description:
         "Business systems implementation and technical consultancy: CRM and GoHighLevel implementation, automation and integration, marketing infrastructure, migration and reporting for service businesses.",
       slogan: "Every enquiry answered. Every job followed through.",
-      founder: { "@id": `${origin}#founder` },
       address: { "@type": "PostalAddress", addressLocality: "Valencia City", addressCountry: SITE.country },
       areaServed: SITE.areaServed.map((name) => ({ "@type": "Country", name })),
       knowsAbout: [
@@ -37,16 +37,6 @@ export function baseGraph(site: URL | undefined) {
         "Property rental and letting CRM",
       ],
       sameAs: [SITE.facebook, SITE.linkedin],
-    },
-    {
-      "@type": "Person",
-      "@id": `${origin}#founder`,
-      name: SITE.founder,
-      jobTitle: "Founder and technical lead",
-      worksFor: { "@id": `${origin}#organization` },
-      homeLocation: { "@type": "Place", name: SITE.location },
-      url: LIBRARY.about,
-      sameAs: [LIBRARY.about, LIBRARY.work],
     },
     {
       "@type": "WebSite",
@@ -126,7 +116,7 @@ export function article(site: URL | undefined, path: string, headline: string, d
     description,
     datePublished: published,
     dateModified: published,
-    author: { "@id": `${origin}#founder` },
+    author: { "@id": `${origin}#organization` },
     publisher: { "@id": `${origin}#organization` },
     mainEntityOfPage: { "@id": `${abs(path, site)}#webpage` },
     image: abs(`/og/${path.replace(/^\/|\/$/g, "").replace(/\//g, "-")}.png`, site),

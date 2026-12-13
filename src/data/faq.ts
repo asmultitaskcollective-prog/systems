@@ -7,7 +7,6 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
   {
     title: "Working with ASMC",
     items: [
-      { q: "Who is behind ASMC?", a: "AS Multi-Task Collective (ASMC) is an international business systems implementation and technical consultancy, founded by Aaron Suarez, its technical lead. ASMC builds, integrates and improves the software behind a business's marketing, sales, administration and daily operations." },
       { q: "What services does ASMC provide?", a: "CRM implementation and migration, GoHighLevel implementation and management, automation and software integration, marketing infrastructure, and administration, operations and technical management. Projects can also cover data migration, business reporting, payments integration, AI-assisted operations, and SOPs and knowledge management." },
       { q: "Which businesses do you work with?", a: "Trade and home-improvement businesses, property rental and letting businesses, and home-service businesses are ASMC's main sectors, with industry-specific systems for each. The same approach applies to other businesses that need a reliable CRM, connected tools and documented processes." },
       { q: "Where is ASMC based, and which hours do you cover?", a: "ASMC is based in Valencia City, Philippines, and works with businesses in the UK and the US. We welcome Australian businesses, and cover UK, US and Australian business hours." },
