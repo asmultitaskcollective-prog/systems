@@ -37,8 +37,9 @@ export function createDiagram(container, { onSelect, onChange, fmtLen }) {
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
   const controls = new OrbitControls(camera, renderer.domElement);
   // A plain mouse wheel scrolls the page; Ctrl/Cmd + wheel (and a trackpad pinch, which sends ctrlKey) zooms.
-  // Runs in the capture phase, before OrbitControls' own wheel handler reads enableZoom.
-  const onWheel = (e) => { controls.enableZoom = e.ctrlKey || e.metaKey; };
+  // Plain wheel events are stopped here, in the capture phase, before they reach OrbitControls on the canvas.
+  // enableZoom is never touched, so pinch on touch screens and middle-button zoom keep working.
+  const onWheel = (e) => { if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); };
   container.addEventListener('wheel', onWheel, { capture: true, passive: true });
   controls.enableDamping = true;
   controls.maxPolarAngle = Math.PI / 2 - 0.05;
