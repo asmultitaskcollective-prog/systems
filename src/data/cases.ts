@@ -144,7 +144,7 @@ export const CASES: CaseStudy[] = [
   },
   {
     slug: "uk-installer-migrations",
-    client: "A UK window and door installer",
+    client: "A UK installation business",
     kicker: "CRM migration · UK",
     title: "Two system moves, and no job lost on the way",
     seoTitle: "Case Study: CRM Migration and GoHighLevel Rebuild for a UK Installer",
@@ -171,7 +171,7 @@ export const CASES: CaseStudy[] = [
     status: "Migration completed. GoHighLevel rebuild built and tested.",
     outcome: [
       "Live work moved between systems with its statuses, owners and history intact.",
-      "The GoHighLevel rebuild replaces reminders people had to remember with tasks, emails and alerts the system sends itself.",
+      "The GoHighLevel rebuild is designed to replace reminders people had to remember with tasks, emails and alerts the system sends itself.",
       "We don't publish customer names, prices or figures from this engagement.",
     ],
     services: ["crm-implementation", "gohighlevel"],
@@ -182,7 +182,7 @@ export const CASES: CaseStudy[] = [
     slug: "payments-knowledge-base",
     client: "A payments company",
     kicker: "Knowledge capture · payments",
-    title: "Expert know-how turned into a knowledge base the team can use",
+    title: "What experienced staff knew, turned into a knowledge base",
     seoTitle: "Case Study: Knowledge Base and SOPs for a Payments Company",
     description:
       "Knowledge capture for a payment processing company: processor guides, troubleshooting, onboarding and escalation workflows written into one internal knowledge base.",
@@ -190,7 +190,7 @@ export const CASES: CaseStudy[] = [
       "An internal knowledge base for a payments support team: processor guides, troubleshooting, onboarding and escalation paths, written up from what experienced staff knew.",
     challenge: [
       "Support answers depended on a few experienced people and scattered notes.",
-      "New team members needed weeks of shadowing, and escalations were handled differently each time.",
+      "New team members learned by shadowing, and escalations were handled differently each time.",
     ],
     built: [
       "Processor guides covering what the team needs to know about each payment provider.",
@@ -204,7 +204,7 @@ export const CASES: CaseStudy[] = [
       "Kept sensitive details out of shared pages.",
     ],
     tools: ["Knowledge base", "SOPs", "Troubleshooting guides", "Escalation paths"],
-    role: "Wrote and organised the knowledge base, working inside the support team.",
+    role: "Wrote and organised the knowledge base as part of the company's support team.",
     status: "Completed project.",
     outcome: [
       "The team has one place to look for procedures, troubleshooting and escalation.",

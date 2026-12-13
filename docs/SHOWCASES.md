@@ -1,6 +1,6 @@
 # Solution showcases: sources for every status
 
-The six showcases under `/solutions/` come from `src/data/showcases.ts`. Each layer carries a
+The seven showcases under `/solutions/` come from `src/data/showcases.ts`. Each layer carries a
 status badge. This file says where each badge comes from, so a reviewer can check it. Records
 named here are internal: never copy client names or settings from them onto the site.
 
@@ -23,6 +23,14 @@ Owner correction, 13 December 2026: rebuilds and migrations, such as the install
 Client names, the rentals campaign name and its city stay off the site.
 
 ## Sources (internal, December 2026)
+
+Current badges, after the owner's corrections and the independent review on 13 December 2026:
+- **Delivered:** GoHighLevel CRM, forms, pipelines, booking, calls and SMS (the US sunroom build), delivery stages, source tracking and channel reporting (the UK rentals build), the daily exceptions summary (the UK installer), the migration steps (the move between job-management systems), knowledge base and SOP writing (the payments knowledge base), and supervised AI checks.
+- **Built and tested:** quotes and deposits (payments not connected), least-privilege API connections, supplier-problem alerts, the n8n error watch and scheduled refresh, and AI-ready answers.
+- **In development:** D'Workbench, and the AI enquiry sorter (its AI step is off).
+- **Built to order:** accounting and payment connections, Power BI analysis, ad-platform conversion feedback, and keeping a knowledge base current as a routine.
+
+The history below uses the original labels (In real use, Prototype, Proposed, Researched). It is kept as the record.
 
 - **GoHighLevel pipelines, workflows, booking, quotes and deposits (Built and tested):** the GHL Map lab test report: 19 scenarios with made-up customers, every gap fixed and retested, 10 and 11 December 2026. Phone, SMS, Stripe, Xero, the sending domain and Google reviews were **not** connected, so the call and message and finance layers are Proposed.
 - **Website forms into the CRM (In real use):** ASMC's own GoHighLevel CRM ("ASMC on GHL — CRM set-up, tests and change log"), live since 11 December 2026.

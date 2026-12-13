@@ -14,13 +14,13 @@ const tiers = (Object.keys(TIERS) as Tier[]).filter((t) => layers.some((l) => l.
 const cardId = (l: Layer) => `${id}-${l.id}`;
 ---
 <div class="arch" data-arch>
-  <nav class="arch-map" aria-label={label}>
+  <div class="arch-map" role="group" aria-label={label}>
     {tiers.map((tier, i) => (
       <div class:list={["arch-tier", `arch-${tier}`]}>
         <span class="arch-tier-name">{TIERS[tier]}</span>
         <div class="arch-nodes">
           {layers.filter((l) => l.tier === tier).map((l) => (
-            <a class="arch-node" href={`#${cardId(l)}`} data-target={cardId(l)}>
+            <a class="arch-node" href={`#${cardId(l)}`} data-target={cardId(l)} aria-controls={cardId(l)}>
               <b>{l.name}</b>
               <small>{l.platforms}</small>
               <span class:list={["status", `status-${l.status}`]}>{STATUS[l.status].label}</span>
@@ -30,8 +30,8 @@ const cardId = (l: Layer) => `${id}-${l.id}`;
         {i < tiers.length - 1 && <span class="arch-arrow" aria-hidden="true"></span>}
       </div>
     ))}
-  </nav>
-  <div class="arch-details">
+  </div>
+  <div class="arch-details" aria-live="polite">
     {layers.map((l) => (
       <article class="arch-card" id={cardId(l)} tabindex="-1">
         <span class="eyebrow">{TIERS[l.tier]}</span>
@@ -63,7 +63,9 @@ const cardId = (l: Layer) => `${id}-${l.id}`;
     for (const n of nodes) {
       n.addEventListener("click", (e) => {
         e.preventDefault();
-        show(n.dataset.target!, window.matchMedia("(max-width: 860px)").matches);
+        const target = n.dataset.target!;
+        history.replaceState(null, "", `#${target}`);
+        show(target, true);
         if (window.matchMedia("(max-width: 860px)").matches) {
           root.querySelector(".arch-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
@@ -71,5 +73,9 @@ const cardId = (l: Layer) => `${id}-${l.id}`;
     }
     const fromHash = cards.find((c) => `#${c.id}` === location.hash)?.id;
     show(fromHash ?? nodes[0]?.dataset.target ?? "", false);
+    window.addEventListener("hashchange", () => {
+      const id = cards.find((c) => `#${c.id}` === location.hash)?.id;
+      if (id) show(id, true);
+    });
   }
 </script>
