@@ -9,15 +9,14 @@ export const GET: APIRoute = ({ site }) => {
     PAGES.filter((p) => p.section === section).map((p) => `- [${p.title}](${link(p.path)}): ${p.description}`).join("\n");
   const body = `# ${SITE.name} (${SITE.short})
 
-> ${SITE.name} builds CRM, GoHighLevel and workflow automation systems that carry a lead from first enquiry to paid job, for home-improvement, trade, property rental and home-service businesses in the UK, the US and Australia.
+> ${SITE.name} is a business systems implementation and technical consultancy. It designs, builds and connects CRM, GoHighLevel, automation, marketing infrastructure, migration, reporting and AI-assisted operations for service businesses in the UK, the US and Australia. GoHighLevel is its flagship platform; its approach is tool-agnostic.
 
 Key facts:
 - ${SITE.status}
-- Led by ${SITE.founder}, working remotely from ${SITE.location} (${SITE.timezone}), ${SITE.hours}.
+- Founded by ${SITE.founder}, based in ${SITE.location} (${SITE.timezone}). ${SITE.hours}.
 - Pricing: ${SITE.pricing} No prices are published.
-- Does not run ads or social media, does not resell software, and does not guarantee lead volume.
 - Clients are never named in public case studies.
-- Contact: ${SITE.email}, or book a call at ${link("/contact/")}.
+- Contact: ${SITE.email}, or book a consultation at ${link("/contact/")}.
 
 ## Core pages
 ${group("core")}
@@ -31,7 +30,7 @@ ${group("service")}
 ## Industries
 ${group("industry")}
 
-## Case studies
+## Selected projects
 ${group("case")}
 
 ## Insights

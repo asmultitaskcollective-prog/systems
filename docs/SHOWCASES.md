@@ -32,7 +32,7 @@ Current badges, after the owner's corrections and the independent review on 13 D
 
 The history below uses the original labels (In real use, Prototype, Proposed, Researched). It is kept as the record.
 
-- **GoHighLevel pipelines, workflows, booking, quotes and deposits (Built and tested):** the GHL Map lab test report: 19 scenarios with made-up customers, every gap fixed and retested, 10 and 11 December 2026. Phone, SMS, Stripe, Xero, the sending domain and Google reviews were **not** connected, so the call and message and finance layers are Proposed.
+- **GoHighLevel pipelines, workflows, booking, quotes and deposits (Built and tested):** the GHL Map lab test report: 19 scenarios with demonstration customers, every gap fixed and retested, 10 and 11 December 2026. Phone, SMS, Stripe, Xero, the sending domain and Google reviews were **not** connected, so the call and message and finance layers are Proposed.
 - **Website forms into the CRM (In real use):** ASMC's own GoHighLevel CRM ("ASMC on GHL — CRM set-up, tests and change log"), live since 11 December 2026.
 - **n8n flows (Built and tested):** error alert, lead intake with clean-up and dedupe, the daily stuck-jobs digest, and the purchase-order alert. All were tested on test data only ("Where it stands, Fri 11 Dec"). The AI enquiry sorter works, but its AI step is switched off, so it is a Prototype.
 - **Daily exceptions summary (In real use):** the UK installer case study's daily end-of-day summary (ongoing engagement).
@@ -44,7 +44,7 @@ The history below uses the original labels (In real use, Prototype, Proposed, Re
 
 ## Rules
 
-- Illustrative screens use made-up records, and are labelled "sample data" and "illustrative".
+- Interface previews use demonstration records and are labelled "demonstration data" (see docs/VOICE.md).
 - No client names, campaign names, cities or a client's own software names (`npm run check:claims` fails on them).
 - Australia is a market we welcome, never one with past clients (also checked).
 - Don't publish a count of atlases until the owner confirms it.

@@ -2,32 +2,34 @@ import type { QA } from "./services";
 
 // Site-wide questions for /faq/ and the home page. Answers are visible on the page,
 // word for word, wherever FAQPage markup is used.
+// FAQ_GROUPS[1] is also shown on /process/, so keep "How projects run" second.
 export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
   {
     title: "Working with ASMC",
     items: [
-      { q: "Who is behind ASMC?", a: "ASMC (AS Multi-Task Collective) is a small practice led by Aaron Suarez, who works remotely from Valencia City in the Philippines. Aaron does the CRM and automation work himself, so the person on the call is the person doing the work." },
-      { q: "Which businesses do you work with?", a: "Home-improvement and trade businesses (roofing, windows and doors, sunrooms and installations), property rental and letting businesses, and home-service businesses: usually small teams with an owner who still carries a lot of the admin." },
-      { q: "Where are your clients?", a: "We work with businesses in the UK and the US, and we're glad to welcome Australian businesses too. We're based in the Philippines, so our working day overlaps with Australian business hours, and we cover UK or US hours by arrangement." },
-      { q: "What does it cost?", a: "Every project is scoped and quoted after a free call. The quote lists the deliverables and boundaries before any work starts." },
-      { q: "Are you taking on new clients?", a: "Yes, a small number at a time, so each one gets proper attention. Book a call and we'll tell you honestly whether we're a good fit." },
+      { q: "Who is behind ASMC?", a: "AS Multi-Task Collective (ASMC) is an international business systems implementation and technical consultancy, founded by Aaron Suarez, its technical lead. ASMC builds, integrates and improves the software behind a business's marketing, sales, administration and daily operations." },
+      { q: "What services does ASMC provide?", a: "CRM implementation and migration, GoHighLevel implementation and management, automation and software integration, marketing infrastructure, and administration, operations and technical management. Projects can also cover data migration, business reporting, payments integration, AI-assisted operations, and SOPs and knowledge management." },
+      { q: "Which businesses do you work with?", a: "Trade and home-improvement businesses, property rental and letting businesses, and home-service businesses are ASMC's main sectors, with industry-specific systems for each. The same approach applies to other businesses that need a reliable CRM, connected tools and documented processes." },
+      { q: "Where is ASMC based, and which hours do you cover?", a: "ASMC is based in Valencia City, Philippines, and works with businesses in the UK and the US. We welcome Australian businesses, and cover UK, US and Australian business hours." },
+      { q: "How is a project priced?", a: "Every project is scoped after an initial consultation and set out in a written proposal covering the deliverables, timeline and fees before work begins." },
+      { q: "Are you taking on new projects?", a: "Yes. Book a consultation to discuss your systems and requirements, and we will follow up with a written proposal." },
     ],
   },
   {
     title: "How projects run",
     items: [
-      { q: "What happens on the first call?", a: "We talk through what you sell, how leads and jobs move through the business, and where they slip. There's no pitch deck. If we can help, we follow up with a written scope and quote." },
-      { q: "Do we need to give you access to our systems?", a: "For an audit, read-only access is enough, and nothing in your account changes. For a build, we ask for the least access the work needs, and you can remove it at any time." },
-      { q: "Who owns what you build?", a: "You do. We work inside your own accounts, so your data and workflows stay yours, and the handover notes are written so another person could take over." },
-      { q: "Do we have to sign up for monthly support?", a: "No. Projects are scoped one at a time. Managed support is optional, and its monthly scope is agreed in writing." },
+      { q: "What happens in the initial consultation?", a: "We discuss what you sell, how leads and jobs move through the business, which systems you use, and where improvements would have the greatest effect. We then prepare a written proposal with the scope, deliverables and timeline." },
+      { q: "Do we need to give you access to our systems?", a: "For an audit, read-only access is usually sufficient. For a build, we request the access the work requires and agree it with you at the start." },
+      { q: "Who owns what you build?", a: "You do. ASMC builds inside your own accounts, so the data, workflows and documentation belong to your business." },
+      { q: "Do you offer ongoing support?", a: "Yes. Ongoing technical management is available after any project, with a monthly scope agreed in writing covering maintenance, changes, data checks and reporting." },
     ],
   },
   {
-    title: "What we do and don't do",
+    title: "Services and technology",
     items: [
-      { q: "Do you run ads or social media?", a: "No. We build the systems that capture, answer, book and track leads. Campaigns and creative stay with you or your ad agency, and we're glad to work alongside them." },
-      { q: "Do you guarantee more leads or sales?", a: "No. We make sure the leads you already get are answered, booked and followed through, and that you can see what happens to them. Anyone promising guaranteed numbers before seeing your business is guessing." },
-      { q: "Do you use AI?", a: "Where it helps, for drafting and checking work, always with a person approving anything that is sent or changed. Nothing runs unattended on your customers." },
+      { q: "Which platforms do you work with?", a: "GoHighLevel is ASMC's flagship implementation platform. We also work with trade job-management systems, other CRMs, Zapier, Make, n8n and Google Workspace, and we assess the tools you already use before recommending any change." },
+      { q: "Do you build marketing systems?", a: "Yes. ASMC builds marketing infrastructure connected to your CRM: funnels and landing pages, lead capture, instant response and booking, tracking and attribution, email and SMS automation, and marketing reporting." },
+      { q: "How do you use AI?", a: "For drafting, summarising and checking work within your systems. AI steps run behind approval checkpoints, so a person reviews anything before it is sent to a customer or changes a record, and each decision is logged." },
     ],
   },
 ];
@@ -35,7 +37,7 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
 export const HOME_FAQ: QA[] = [
   FAQ_GROUPS[0].items[0],
   FAQ_GROUPS[0].items[1],
-  FAQ_GROUPS[0].items[3],
+  FAQ_GROUPS[0].items[2],
+  FAQ_GROUPS[0].items[4],
   FAQ_GROUPS[2].items[0],
-  FAQ_GROUPS[1].items[2],
 ];

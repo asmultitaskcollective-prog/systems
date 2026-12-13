@@ -16,26 +16,26 @@ const timeline = [
 <PageHero
   compact
   eyebrow="About ASMC"
-  title="A small practice that does the work itself."
-  lede="AS Multi-Task Collective (ASMC) builds CRM, GoHighLevel and automation systems for home-improvement, trade, rental and home-service businesses. It is led by Aaron Suarez, working remotely from Valencia City in the Philippines with businesses in the UK and the US, and welcoming Australian businesses too."
-  primary={{ label: "Book a free call", href: "/contact/" }}
+  title="Business systems implementation and technical consultancy"
+  lede="AS Multi-Task Collective (ASMC) designs, builds and connects the systems behind service businesses: CRM, GoHighLevel, automation, marketing infrastructure, reporting and operations. We serve clients in the UK and the US, and welcome Australian businesses."
+  primary={{ label: "Book a consultation", href: "/contact/" }}
 />
 <section class="section">
   <div class="wrap two-col">
     <div class="prose">
-      <h2>Why ASMC exists</h2>
-      <p>Most small businesses don't lack software. They lack someone who decides how the software should follow the business: who owns each lead, what each stage means, what happens after the sale, and what the report should say at the end of the day.</p>
-      <p>ASMC started by repairing exactly that inside other people's systems: CRMs, automations and handoffs that had drifted until nobody trusted them. The same failures kept appearing, so they became the methods we use on every project.</p>
-      <h2>What's true today</h2>
+      <h2>What ASMC does</h2>
+      <p>ASMC implements, integrates and improves the software that runs a service business: the CRM at the centre, the automation and integrations around it, the marketing infrastructure that brings enquiries in, and the reporting management relies on.</p>
+      <p>Our work starts with how the business operates. We map who owns each lead and job, what each stage means and what happens after the sale, then configure the systems to match. That method came from years of repairing CRMs, automations and handoffs inside existing businesses, and it now underpins every project.</p>
+      <h2>Clients and industries</h2>
       <p>{SITE.status}</p>
     </div>
     <aside class="side">
       <div class="side-box">
         <h2 class="h3">Aaron Suarez</h2>
-        <p>Founder. CRM, GoHighLevel and automation. Also writes at <a href={LIBRARY.home}>The Working Library</a>.</p>
+        <p>Founder and technical lead. CRM, GoHighLevel and automation. Also writes at <a href={LIBRARY.home}>The Working Library</a>.</p>
         <dl class="facts-list">
           <div><dt>Based in</dt><dd>{SITE.location} ({SITE.timezone})</dd></div>
-          <div><dt>Works</dt><dd>{SITE.hours}</dd></div>
+          <div><dt>Hours</dt><dd>{SITE.hours}</dd></div>
           <div><dt>Clients</dt><dd>UK and US, welcoming Australian businesses</dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
         </dl>
@@ -45,7 +45,7 @@ const timeline = [
 </section>
 <section class="section tint">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Background</span><h2>More than ten years of support and operations first.</h2><p>Customer support, technical support and payments operations taught the habits ASMC runs on: write every process down, own every case to the end, and escalate before something breaks.</p></div>
+    <div class="section-head"><span class="eyebrow">Background</span><h2>Founder background</h2><p>Aaron Suarez brings more than ten years in customer support, technical support and payments operations. That background shapes how ASMC works: documented processes, clear ownership of every case and early escalation.</p></div>
     <ol class="cv">
       {timeline.map((t) => <li><span>{t.years}</span><div><h3>{t.what}</h3><p>{t.detail}</p></div></li>)}
     </ol>
@@ -53,12 +53,12 @@ const timeline = [
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">How we work</span><h2>Principles.</h2></div>
+    <div class="section-head"><span class="eyebrow">How we work</span><h2>Implementation standards</h2></div>
     <div class="inc-grid">
-      <div class="inc"><h3>One owner, one next step</h3><p>Every lead and job has a named owner and a dated next step. Everything else follows from that.</p></div>
-      <div class="inc"><h3>Rules before automation</h3><p>We write the process down and agree it before we automate any of it.</p></div>
-      <div class="inc"><h3>People approve AI</h3><p>AI drafts and checks. A person approves anything that is sent or changed.</p></div>
-      <div class="inc"><h3>You own it</h3><p>We work in your accounts and leave documentation, so you're never dependent on us.</p></div>
+      <div class="inc"><h3>Clear ownership</h3><p>Every lead and job has a named owner and a dated next step.</p></div>
+      <div class="inc"><h3>Documented processes</h3><p>Processes are written down and agreed before they are automated.</p></div>
+      <div class="inc"><h3>AI governance and approval controls</h3><p>AI drafts and checks. A person approves anything sent or changed.</p></div>
+      <div class="inc"><h3>Client ownership</h3><p>We build in your accounts, and you keep the data and full documentation.</p></div>
     </div>
     <div style="margin-top:3rem"><Testimonials /></div>
   </div>

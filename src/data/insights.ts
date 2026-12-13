@@ -19,34 +19,34 @@ export const INSIGHTS: Insight[] = [
     title: "What should happen in your CRM after “Won”",
     seoTitle: "What Should Happen in Your CRM After a Job Is Won",
     description:
-      "For trade and home-improvement businesses the CRM's job starts at “Won”. The stages, owners and checks that carry a sold job through survey, order, fitting and invoice.",
+      "For trade and home-improvement businesses, much of the CRM's work starts at “Won”. The stages, owners and checks that carry a sold job through survey, order, installation and invoice.",
     published: "2026-12-10",
     readMinutes: 4,
     lede:
-      "Most CRM setups treat “Won” as the finish line. For a trade business it is the start of the expensive part: the survey, the order, the fitting and the invoice. If the CRM stops paying attention at the sale, the job is carried by memory from then on.",
+      "Many CRM set-ups treat “Won” as the final stage. For a trade business, the sale is followed by the survey, the supplier order, the installation and the invoice, and each of those steps involves different people and deadlines. Extending the CRM past the sale keeps every job visible until it is paid.",
     sections: [
       {
-        h: "Give every stage after the sale an owner",
+        h: "Assign an owner to every stage after the sale",
         p: [
-          "A sold job passes between the office, a surveyor, a supplier and a fitting team. Each of those handoffs needs a named owner and a date. Without them, a job can sit at “Awaiting survey” for a fortnight and nobody notices, because nobody was supposed to.",
+          "A sold job typically passes between the office, a surveyor, a supplier and an installation team. Each handoff needs a named owner and a due date. With both in place, a job waiting for a survey appears on someone's task list and in the reports, rather than depending on someone remembering it.",
         ],
       },
       {
-        h: "The stages that usually matter",
-        p: ["Names vary by trade, but most installers need a version of these, each with a clear entry rule:"],
+        h: "Typical post-sale stages",
+        p: ["Stage names vary by trade, but most installers need a version of the following, each with a clear entry rule:"],
         list: [
           "Survey booked, then survey complete (with measurements attached)",
           "Order placed, then order confirmed by the supplier",
-          "Fitting booked, then fitted",
+          "Installation booked, then installed",
           "Remedials open, then closed",
           "Invoiced, then paid",
         ],
       },
       {
-        h: "Check for what's missing, not just what's there",
+        h: "Reporting on exceptions",
         p: [
-          "A pipeline report counts jobs in each stage. The more useful report lists the exceptions: jobs with no owner, jobs past their next-step date, and orders with no supplier confirmation. A short end-of-day summary of those beats any dashboard nobody opens.",
-          "Tools differ in how far they go. Trade job-management systems are built around jobs; GoHighLevel is strongest before the sale. Whichever you use, the rules come first and the configuration second.",
+          "A standard pipeline report counts jobs in each stage. An exceptions report is often more useful day to day: it lists jobs with no owner, jobs past their next-step date and orders without supplier confirmation. A short end-of-day summary of those items gives the office a clear list of what to act on.",
+          "Platforms differ in how far they support this. Trade job-management systems are built around the job, while GoHighLevel is strongest in sales and follow-up and can be extended with delivery pipelines. In either case, we define the stage rules first and then configure the platform to match.",
         ],
       },
     ],
@@ -57,37 +57,37 @@ export const INSIGHTS: Insight[] = [
     title: "Speed to lead: what the first hour after an enquiry should look like",
     seoTitle: "Speed to Lead: The First Hour After an Enquiry",
     description:
-      "A practical speed-to-lead setup for trade and home-service businesses: the instant reply, the booking link, the named owner and the chase that stops when the lead books.",
+      "A practical speed-to-lead set-up for trade and home-service businesses: the instant reply, the booking link, the named owner and follow-up that stops when the lead books.",
     published: "2026-12-10",
     readMinutes: 4,
     lede:
-      "Speed to lead is the time between an enquiry arriving and a real reply. For a business whose owner is on a roof or under a sink all day, that gap is usually the biggest leak in the whole marketing budget, and it is fixable with systems rather than more staff.",
+      "Speed to lead is the time between an enquiry arriving and a meaningful reply. For trade and home-service businesses, where the owner and team are often on site during the day, a well-configured CRM can reply immediately, assign the enquiry and keep follow-up running without adding staff.",
     sections: [
       {
-        h: "Minute zero: a reply that is actually useful",
+        h: "The first reply",
         p: [
-          "An automatic “thanks, we'll be in touch” doesn't count. A useful first reply confirms what they asked for, says who will handle it, and offers a way to book a survey or a call straight away.",
+          "A useful first reply confirms what the customer asked for, says who will handle it, and offers a link to book a survey or a call straight away. A generic acknowledgement does not give the customer a next step.",
         ],
       },
       {
-        h: "The same minute: an owner and a task",
+        h: "Assigning an owner and a task",
         p: [
-          "Every new enquiry should create a task for a named person, with a due time. Notifications are easy to ignore; an owned task that turns overdue is not.",
+          "Every new enquiry should create a task for a named person, with a due time. Notifications can be missed; an assigned task becomes overdue and appears in reporting if it is not completed.",
         ],
       },
       {
-        h: "The rest of the hour, and the days after",
-        p: ["A short chase sequence covers the leads who didn't book straight away. Three rules keep it honest:"],
+        h: "Follow-up over the following days",
+        p: ["A short follow-up sequence covers leads who did not book straight away. It should follow three rules:"],
         list: [
-          "It stops the moment the lead books or replies.",
-          "It respects consent and opt-outs, and keeps enquiry replies separate from marketing.",
-          "It records the lead's source once, at the start, so you can see which campaigns turn into booked work.",
+          "It stops as soon as the lead books or replies.",
+          "It respects consent and opt-outs, and keeps enquiry replies separate from marketing messages.",
+          "It records the lead's source once, at the start, so you can see which campaigns produce booked work.",
         ],
       },
       {
-        h: "Test it like a customer",
+        h: "Testing the process",
         p: [
-          "Fill in your own form from your phone, out of hours. Time the reply, try the booking link, and check who got the task. Most gaps show up on the first try.",
+          "Submit your own enquiry form from a phone, outside business hours. Time the reply, use the booking link and check who received the task. This test identifies most configuration gaps quickly.",
         ],
       },
     ],
@@ -98,43 +98,43 @@ export const INSIGHTS: Insight[] = [
     title: "A GoHighLevel audit checklist for service businesses",
     seoTitle: "GoHighLevel Audit Checklist for Service Businesses",
     description:
-      "What to check when a GoHighLevel account has grown messy: workflows, pipeline stages, ownership, tags and fields, forms and calendars, and reporting you can trust.",
+      "What to check when a GoHighLevel account has grown complex: workflows, pipeline stages, ownership, tags and fields, forms and calendars, and reliable reporting.",
     published: "2026-12-10",
     readMinutes: 5,
     lede:
-      "Most GoHighLevel accounts don't need rebuilding. They need someone to find out what is actually running, what each stage and tag means, and where leads stall. This is the checklist we start from.",
+      "Most GoHighLevel accounts can be improved without a full rebuild. An audit establishes what is running, what each stage and tag means, and where leads stall. This is the checklist we use as a starting point.",
     sections: [
       {
         h: "Workflows",
-        p: ["List every published workflow and answer three questions for each: what triggers it, what it does, and who would notice if it stopped."],
+        p: ["List every published workflow and record three things for each: what triggers it, what it does, and who would be affected if it stopped."],
         list: [
           "Workflows still published but no longer needed",
-          "Two workflows reacting to the same trigger",
-          "Sequences that don't stop when the lead books or replies",
+          "Two workflows responding to the same trigger",
+          "Sequences that do not stop when the lead books or replies",
         ],
       },
       {
         h: "Pipelines and ownership",
-        p: ["Each stage should mean one thing, with a rule for entering and leaving it."],
+        p: ["Each stage should have a single meaning, with a rule for entering and leaving it."],
         list: [
           "Open opportunities with no assigned owner",
           "Opportunities with no task or next-step date",
-          "Stages used for two different meanings",
+          "Stages used for two different purposes",
         ],
       },
       {
         h: "Tags, fields and sources",
-        p: ["Reporting is only as good as the data underneath it."],
+        p: ["Reporting accuracy depends on the data underneath it."],
         list: [
           "Duplicate or near-duplicate tags",
-          "Custom fields nobody fills in",
+          "Custom fields that are rarely completed",
           "Lead source overwritten after the contact was created",
         ],
       },
       {
         h: "Forms, calendars and consent",
         p: [
-          "Submit each form and book each calendar yourself. Check the contact is created once, tagged correctly, assigned, and that the consent wording matches the messages you send afterwards.",
+          "Submit each form and book each calendar as a test. Check that the contact is created once, tagged correctly and assigned, and that the consent wording matches the messages sent afterwards.",
         ],
       },
     ],
@@ -142,37 +142,37 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "zapier-make-or-n8n",
-    title: "Zapier, Make or n8n: choosing automation for a small service business",
-    seoTitle: "Zapier vs Make vs n8n for Small Service Businesses",
+    title: "Zapier, Make or n8n: choosing automation for a service business",
+    seoTitle: "Zapier vs Make vs n8n for Service Businesses",
     description:
-      "How a small trade or home-service business should choose between Zapier, Make and n8n: who will repair it, how complex the logic is, and where the data should live.",
+      "How a trade or home-service business can choose between Zapier, Make and n8n: who will maintain it, how complex the logic is, and where the data should be hosted.",
     published: "2026-12-10",
     readMinutes: 4,
     lede:
-      "The best automation tool for a small business is the one your team can repair when it breaks. Features matter less than who will be looking at it on the morning it fails.",
+      "Choosing an automation platform depends on three factors: who will maintain the automations, how complex the logic is, and where the data needs to be hosted. Zapier, Make and n8n each suit a different combination of those factors.",
     sections: [
       {
-        h: "Zapier: the easiest to hand over",
+        h: "Zapier: the simplest to hand over",
         p: [
-          "Zapier's step-by-step layout is the most readable for non-technical staff, and it connects to almost everything. It suits simple, linear automations: a form submission creates a contact, a booking sends a message.",
+          "Zapier's step-by-step layout is the most readable for non-technical staff, and it connects to a very wide range of applications. It suits simple, linear automations: a form submission creates a contact, a booking sends a message.",
         ],
       },
       {
-        h: "Make: better for branching and shaping data",
+        h: "Make: suited to branching logic and data transformation",
         p: [
-          "Make shows a scenario as a visual map, and handles branches, loops and data transformation well. It suits automations with several paths, and it rewards someone who is comfortable with a little logic.",
+          "Make presents each scenario as a visual map and handles branches, loops and data transformation well. It suits automations with several paths, maintained by someone comfortable with conditional logic.",
         ],
       },
       {
-        h: "n8n: for teams who want control",
+        h: "n8n: for control over hosting and custom logic",
         p: [
-          "n8n can be self-hosted and extended with code. It suits a team with someone technical on hand, or strict rules about where data lives. We're still learning n8n, so we'll say when it's the better fit and bring in help where needed.",
+          "n8n can be self-hosted and extended with code. It suits businesses with technical support available, or with specific requirements about where data is stored. ASMC builds n8n flows for data clean-up, scheduled digests and error monitoring, alongside GoHighLevel workflows and Zapier.",
         ],
       },
       {
-        h: "Before you choose any of them",
+        h: "Before choosing a platform",
         p: [
-          "Write the process down first. If a step depends on someone's judgment, automate the reminder, not the decision. And give every automation an owner and a failure alert, whichever tool runs it.",
+          "Document the process first. Where a step depends on a person's judgement, automate the reminder and leave the decision with that person. Whichever platform you choose, give every automation a named owner and a failure alert.",
         ],
       },
     ],

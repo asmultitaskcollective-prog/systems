@@ -16,6 +16,7 @@
     "check:csp": "node scripts/check-csp.mjs",
     "check:portfolio": "node scripts/check-portfolio-links.mjs",
     "check:uniform": "node scripts/check-uniform.mjs",
+    "check:voice": "node scripts/check-voice.mjs",
     "ghl": "astro build && node scripts/ghl-export.mjs",
     "icons": "node scripts/make-icons.mjs"
   },

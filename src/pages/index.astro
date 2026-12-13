@@ -4,7 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import FaqList from "../components/FaqList.astro";
 import Testimonials from "../components/Testimonials.astro";
-import { SERVICES } from "../data/services";
+import { CATALOGUE } from "../data/catalogue";
 import { INDUSTRIES } from "../data/industries";
 import { CASES } from "../data/cases";
 import { SHOWCASES } from "../data/showcases";
@@ -13,15 +13,24 @@ import { SITE } from "../data/site";
 import { faqPage, itemList } from "../lib/seo";
 
 const flow = [
-  { name: "Capture", detail: "Forms, listings and calls create the contact, tag the source and open an opportunity. No lead waits in an inbox." },
-  { name: "Convert", detail: "An instant reply with a booking link, a named owner, and follow-up that stops the moment the lead books." },
-  { name: "Deliver", detail: "Survey, order, fitting and remedials as stages with owners and dates, so the sale becomes a finished job." },
-  { name: "Get paid and retain", detail: "Invoices followed through, review requests, aftercare and repeat-service reminders. Nothing closes by accident." },
+  { name: "Capture", detail: "Website forms, campaign landing pages, listings and calls create the contact, record the source and open an opportunity in the CRM." },
+  { name: "Convert", detail: "An instant reply with a booking link, an assigned owner and a follow-up sequence that stops when the customer books or replies." },
+  { name: "Deliver", detail: "Survey, order, scheduling, installation and aftercare run as pipeline stages, each with an owner and a due date." },
+  { name: "Invoice and retain", detail: "Invoices and balances are tracked to payment, followed by review requests, aftercare and repeat-service reminders." },
 ];
+const process = [
+  { name: "Assessment", detail: "Your current software, workflows and requirements." },
+  { name: "Solution design", detail: "The architecture, platforms and integrations we recommend." },
+  { name: "Implementation", detail: "Configuration, migration, automation and integration." },
+  { name: "Testing and deployment", detail: "Validation against your requirements on demonstration data." },
+  { name: "Documentation and training", detail: "SOPs and guides for the people who run the system." },
+  { name: "Technical management", detail: "Maintenance and continued development, if agreed." },
+];
+const ecosystem = ["Salesforce", "HubSpot", "Zoho", "Keap", "n8n", "Zapier", "Make", "Power BI", "Excel", "Supabase", "Xero", "QuickBooks", "Stripe", "Meta", "Google Ads", "Notion"];
 const proof = CASES.slice(0, 3);
 const schema = [
   faqPage(Astro.site, "/", HOME_FAQ),
-  itemList(Astro.site, "/", SERVICES.map((s) => ({ name: s.name, path: `/services/${s.slug}/` }))),
+  itemList(Astro.site, "/", CATALOGUE.map((s) => ({ name: s.name, path: s.href }))),
 ];
 ---
 <Base path="/" schema={schema}>
@@ -30,9 +39,9 @@ const schema = [
   title="Connected systems. Automated workflows."
   accent="Better-run businesses."
   sub="Every enquiry answered. Every job followed through."
-  lede="We design, build and connect the systems behind your business, from enquiries and CRM to daily operations, reporting and automation. GoHighLevel is our flagship platform for service businesses, but we start from the software you already use and recommend a change only when it's worth it."
+  lede="We design, build and connect the systems behind your business, from customer acquisition and CRM to daily operations, reporting and automation. GoHighLevel is our flagship platform for service businesses. We also work across the CRM, automation, finance and reporting tools you already use."
   primary={{ label: "Explore our solutions", href: "/solutions/" }}
-  secondary={{ label: "Book a free call", href: "/contact/" }}
+  secondary={{ label: "Book a consultation", href: "/contact/" }}
   journey={["Enquiry", "Follow-up", "Booked", "Paid"]}
 >
   <figure class="panel" aria-label="Example: a CRM's exceptions list on a weekday morning">
@@ -44,25 +53,25 @@ const schema = [
       <li><span class="dot dot-blue"></span><div>Survey booked from the reply link<small>chase sequence stopped</small></div><span class="tag">booked</span></li>
       <li><span class="dot dot-green"></span><div>Job fitted, invoice paid<small>review request queued</small></div><span class="tag">done</span></li>
     </ul>
-    <figcaption class="panel-foot">Sample data. Every record has <b>one owner and one dated next step.</b></figcaption>
+    <figcaption class="panel-foot">Demonstration data. Every record has <b>one owner and one dated next step.</b></figcaption>
   </figure>
 </PageHero>
 
 <section class="facts" aria-label="ASMC at a glance">
   <div class="wrap">
-    <p><b>Small and hands-on</b>A practice led by Aaron Suarez, who does the work himself.</p>
-    <p><b>UK, US and Australia</b>Working with businesses in the UK and US, and welcoming Australian businesses too.</p>
-    <p><b>Your systems</b>GoHighLevel, trade job-management tools, Zapier, Make and more.</p>
-    <p><b>Quoted after a call</b>A written scope with deliverables and price before any work starts.</p>
+    <p><b>GoHighLevel implementation</b>Our flagship platform for service businesses.</p>
+    <p><b>Tool-agnostic</b>CRM, automation, finance and reporting platforms, and spreadsheets.</p>
+    <p><b>UK, US and Australia</b>Covering UK, US and Australian business hours.</p>
+    <p><b>Written proposal</b>Deliverables and price agreed before work starts.</p>
   </div>
 </section>
 
 <section class="section" id="solutions">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">What we build</span>
-      <h2>Complete systems, built for you.</h2>
-      <p>Running on spreadsheets and chat groups, stuck with software that no longer fits, or putting off a migration? You don't have to become a system builder. We migrate, capture what your team knows and build the CRM around you. Here are seven systems we build, shown layer by layer.</p>
+      <span class="eyebrow">Solutions</span>
+      <h2>Complete business systems, built for you</h2>
+      <p>Each solution is a complete system rather than a single workflow: the platforms involved, how information moves between them, where people approve, and what you receive. Explore each one layer by layer.</p>
     </div>
     <div class="card-grid card-grid-4">
       {SHOWCASES.map((s) => (
@@ -70,67 +79,65 @@ const schema = [
           <span class="kicker">{s.kicker}</span>
           <h3>{s.name}</h3>
           <p>{s.summary}</p>
-          <span class="card-more">See the system <span aria-hidden="true">→</span></span>
+          <span class="card-more">Explore the system <span aria-hidden="true">→</span></span>
         </a>
       ))}
     </div>
-    <p class="more-link"><a href="/solutions/#platforms">Already using other software? See the platforms we work with <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
-<section class="section tint" id="problem">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">The problem</span>
-      <h2>Leads rarely get lost in the marketing. They get lost in the handoffs.</h2>
-      <p>In a busy trade or home-service business, follow-up lands on whoever is least busy, which is nobody. The cost doesn't show up as admin. It shows up as work you paid to win and never got paid for.</p>
-    </div>
-    <div class="leak-grid">
-      <div class="leak"><b>Lost</b><h3>The enquiry nobody answered</h3><p>It came in during an install. By the time anyone looked, they had booked someone else.</p></div>
-      <div class="leak"><b>Stalled</b><h3>The quote nobody chased</h3><p>Sent, then forgotten. A two-line follow-up might have closed it.</p></div>
-      <div class="leak"><b>Rework</b><h3>The supplier delay found on fitting day</h3><p>Materials weren't there, the customer took a day off, and the van went home.</p></div>
-      <div class="leak"><b>Unpaid</b><h3>The invoice that slipped</h3><p>The job was done and the customer was happy. Nobody asked for the balance.</p></div>
-    </div>
-    <p class="callout">Buying software doesn't fix this on its own. Someone has to decide who owns each step, set the system up to match, and keep it honest. That's the work ASMC does.</p>
-  </div>
-</section>
-
-<section class="section" id="services">
+<section class="section tint" id="services">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Services</span>
-      <h2>Five ways we help, one aim: nothing slips.</h2>
-      <p>Take one service on its own, or combine them into a single project. Every engagement starts with a free call and a written scope.</p>
+      <h2>Our services</h2>
+      <p>Engage us for a single service or combine several into one implementation project. Each service is delivered with documentation and handover for the people who will run it.</p>
     </div>
     <div class="card-grid">
-      {SERVICES.map((s) => (
-        <a class="card" href={`/services/${s.slug}/`}>
+      {CATALOGUE.map((s) => (
+        <a class="card" href={s.href}>
           <h3>{s.name}</h3>
-          <p>{s.short}</p>
-          <span class="card-more">How it works <span aria-hidden="true">→</span></span>
+          <p>{s.detail}</p>
+          <span class="card-more">Learn more <span aria-hidden="true">→</span></span>
         </a>
       ))}
       <a class="card card-accent" href="/health-check/">
-        <h3>Not sure where to start?</h3>
-        <p>Take the free business systems health check. We'll reply in writing with where leads and jobs are most likely slipping.</p>
-        <span class="card-more">Start the health check <span aria-hidden="true">→</span></span>
+        <h3>Systems health check</h3>
+        <p>Answer a short set of questions about how enquiries and jobs move through your business. We reply in writing with the areas we'd improve first.</p>
+        <span class="card-more">Request a health check <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section" id="path">
+<section class="section" id="gohighlevel">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">From enquiry to payment</span>
-      <h2>Most agencies stop at the lead. We follow the job.</h2>
-      <p>A CRM that only tracks leads goes quiet at exactly the point where a trade business starts spending money. We build the whole path, in the tools you already use.</p>
+      <span class="eyebrow">Flagship platform</span>
+      <h2>GoHighLevel implementation for service businesses</h2>
+      <p>GoHighLevel brings contacts, opportunities, conversations, calendars, funnels and automation into one platform. We configure it around the full customer lifecycle, connect it to your finance and operations tools with n8n, Zapier or direct API integrations, and add the reporting management needs.</p>
     </div>
     <ol class="flow">
       {flow.map((f, i) => (
         <li><span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{f.name}</h3><p>{f.detail}</p></li>
       ))}
     </ol>
+    <p class="more-link"><a href="/solutions/service-business-crm/">Explore the GoHighLevel service business infrastructure <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section tint" id="platforms">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Technology</span>
+      <h2>Built around your business</h2>
+      <p>Our approach is platform-independent. Whether you are implementing your first CRM, improving an existing Salesforce or HubSpot environment, integrating accounting software or moving operations off spreadsheets, we assess the requirements and design the solution that fits. Where your current software can do the job, we improve and connect it.</p>
+    </div>
+    <ul class="chip-list" aria-label="Platforms we work with">
+      <li class="chip chip-flagship">GoHighLevel</li>
+      {ecosystem.map((p) => <li class="chip">{p}</li>)}
+    </ul>
+    <p class="more-link"><a href="/solutions/#platforms">See the full platform matrix <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -138,15 +145,15 @@ const schema = [
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Industries</span>
-      <h2>Built for businesses that run on jobs.</h2>
-      <p>Roofing, windows and doors, home improvement, rentals: wherever an enquiry passes through several hands before it's paid, the same methods apply.</p>
+      <h2>Industry-specific solutions</h2>
+      <p>Our client work includes trades, home improvement, roofing, property rentals and home services. The same architecture applies to any business where an enquiry passes through several people before it is paid.</p>
     </div>
     <div class="ind-grid">
       {INDUSTRIES.map((ind) => (
         <a class="ind" href={`/industries/${ind.slug}/`}>
           <h3>{ind.name}</h3>
           <p>{ind.trades.join(" · ")}</p>
-          <span class="card-more">See how we help <span aria-hidden="true">→</span></span>
+          <span class="card-more">View the solution <span aria-hidden="true">→</span></span>
         </a>
       ))}
     </div>
@@ -156,9 +163,9 @@ const schema = [
 <section class="section" id="work">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Case studies</span>
-      <h2>Real work, described honestly.</h2>
-      <p>Clients stay unnamed, and we don't publish their customers, prices or figures. What we built and its status are stated plainly.</p>
+      <span class="eyebrow">Our work</span>
+      <h2>Selected projects</h2>
+      <p>CRM builds, migrations, marketing systems and knowledge bases delivered for service businesses in the UK and the US. Client names are withheld.</p>
     </div>
     <div class="case-grid">
       {proof.map((c) => (
@@ -170,48 +177,62 @@ const schema = [
         </a>
       ))}
     </div>
-    <p class="more-link"><a href="/case-studies/">All case studies <span aria-hidden="true">→</span></a></p>
+    <p class="more-link"><a href="/case-studies/">All projects <span aria-hidden="true">→</span></a></p>
     <Testimonials />
   </div>
 </section>
 
-<section class="section tint" id="process">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">How we work</span>
-      <h2>Call, scope, build, handover.</h2>
-    </div>
-    <ol class="steps steps-4">
-      <li><h3>Free discovery call</h3><p>What you sell, how leads arrive, and where they slip.</p></li>
-      <li><h3>Scope and quote</h3><p>A written scope with deliverables and price, before any work starts.</p></li>
-      <li><h3>Build and test</h3><p>Approved changes only, tested with sample records before anything goes live.</p></li>
-      <li><h3>Handover</h3><p>Documentation your team can follow, and managed support if you want it.</p></li>
-    </ol>
-    <p class="more-link"><a href="/process/">The full process <span aria-hidden="true">→</span></a></p>
-  </div>
-</section>
-
-<section class="section" id="about">
+<section class="section tint" id="research">
   <div class="wrap about-teaser">
     <div>
-      <span class="eyebrow">Who you'll work with</span>
-      <h2>A small practice, led by the person who does the work.</h2>
-      <p>ASMC is led by Aaron Suarez. Before CRM and automation, Aaron spent more than ten years in customer support, technical support and payments operations, which is where the habit of writing every process down comes from.</p>
-      <p class="more-link"><a href="/about/">About ASMC <span aria-hidden="true">→</span></a></p>
+      <span class="eyebrow">Research and development</span>
+      <h2>A research programme behind every build</h2>
+      <p>ASMC maintains a Business Systems Intelligence Library: platform architecture references, vendor documentation analysis, authorised software inspection, integration mapping, reusable implementation patterns and test fixtures. It lets us evaluate unfamiliar environments quickly and design integrations across different technology ecosystems.</p>
+      <p class="more-link"><a href="/research/">Our research and development <span aria-hidden="true">→</span></a></p>
     </div>
     <ul class="principles">
-      <li><b>One owner, one next step.</b> Every lead and job, always.</li>
-      <li><b>Rules before automation.</b> We write the process down, then build it.</li>
-      <li><b>Tested before live.</b> Sample records first, never your customers.</li>
-      <li><b>No inflated promises.</b> No guaranteed leads, no invented numbers.</li>
-      <li><b>You own it.</b> Your accounts, your data, your documentation.</li>
+      <li><b>Platform atlases</b> for CRM, ERP, automation, finance, marketing and BI platforms.</li>
+      <li><b>Capability mapping</b> of each platform's interface and API.</li>
+      <li><b>Implementation patterns</b> reused and refined across projects.</li>
+      <li><b>Independent quality assurance</b> on every build.</li>
     </ul>
   </div>
 </section>
 
-<section class="section tint" id="faq">
+<section class="section" id="process">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Questions</span><h2>Before you book.</h2></div>
+    <div class="section-head">
+      <span class="eyebrow">How we work</span>
+      <h2>Our implementation process</h2>
+    </div>
+    <ol class="steps steps-3">
+      {process.map((p) => <li><h3>{p.name}</h3><p>{p.detail}</p></li>)}
+    </ol>
+    <p class="more-link"><a href="/process/">The implementation process in detail <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section tint" id="about">
+  <div class="wrap about-teaser">
+    <div>
+      <span class="eyebrow">About ASMC</span>
+      <h2>Business systems and technical implementation</h2>
+      <p>AS Multi-Task Collective was founded by Aaron Suarez, who leads its technical work. Aaron brings more than ten years in customer support, technical support and payments operations to CRM implementation, automation and systems migration.</p>
+      <p class="more-link"><a href="/about/">About ASMC <span aria-hidden="true">→</span></a></p>
+    </div>
+    <ul class="principles">
+      <li><b>One owner and one dated next step</b> for every lead and job.</li>
+      <li><b>Documented processes</b> before automation.</li>
+      <li><b>Testing on demonstration data</b> before go-live.</li>
+      <li><b>AI governance and approval controls</b> on anything sent or changed.</li>
+      <li><b>Your accounts, data and documentation</b> remain yours.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>Frequently asked questions</h2></div>
     <FaqList items={HOME_FAQ} />
     <p class="more-link"><a href="/faq/">All questions <span aria-hidden="true">→</span></a></p>
   </div>

@@ -1,8 +1,8 @@
 ---
 interface Props { title?: string; text?: string; }
 const {
-  title = "Tell us where leads or jobs are slipping.",
-  text = "A free, no-pressure call. We'll ask how enquiries and jobs move through your business, and say honestly whether we can help. Every project is scoped and quoted after the call.",
+  title = "Discuss your requirements with us.",
+  text = "Book an initial consultation. We'll review the systems you use today and how work moves through your business, then set out what we'd build, connect or improve in a written proposal.",
 } = Astro.props;
 ---
 <section class="cta-band">
@@ -12,8 +12,8 @@ const {
       <p>{text}</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-primary" href="/contact/">Book a free call</a>
-      <a class="btn btn-ghost" href="/health-check/">Get the free health check</a>
+      <a class="btn btn-primary" href="/contact/">Book a consultation</a>
+      <a class="btn btn-ghost" href="/health-check/">Request a systems health check</a>
     </div>
   </div>
 </section>

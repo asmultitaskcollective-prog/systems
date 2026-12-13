@@ -31,11 +31,10 @@ const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name
 <Base path="/solutions/" crumbs={[{ name: "Solutions", path: "/solutions/" }]} schema={schema}>
 <PageHero
   eyebrow="Solutions"
-  title="Systems you can see"
-  accent="before you buy them."
-  lede="Seven connected systems we build for service businesses, shown as working architecture rather than theory. GoHighLevel is our flagship platform, but we work with the software you already use, and we do the technical work for you."
+  title="Business infrastructure solutions"
+  lede="Seven connected systems we build for service businesses, each shown as a working architecture: the platforms involved, how information moves between them and what you receive. GoHighLevel is our flagship platform, and each architecture can be implemented on the software you already use."
   primary={{ label: "See the flagship system", href: `/solutions/${flagship.slug}/` }}
-  secondary={{ label: "Book a free call", href: "/contact/" }}
+  secondary={{ label: "Book a consultation", href: "/contact/" }}
 />
 
 <section class="section">
@@ -64,27 +63,27 @@ const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name
 <section class="section tint">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Done for you</span>
-      <ProblemRotator label="Stuck with scattered tools, lock-in or an old system you keep meaning to leave? We'll handle the technical part." lead="Stuck with" mark="?" tail="We'll handle the technical part." />
-      <p>Most owners don't want to become system builders, and shouldn't have to. Moving between systems, capturing what your team knows and building custom CRMs are processes we've done before. AI now speeds up the work, and a person still checks every step.</p>
+      <span class="eyebrow">Technical implementation</span>
+      <ProblemRotator label="Stuck with scattered tools, lock-in or an old system you keep meaning to leave? We handle the technical implementation." lead="Stuck with" mark="?" tail="We handle the technical implementation." />
+      <p>We take on the technical work of moving between systems, capturing your team's knowledge and building CRMs around your operations. These are established, repeatable processes for us, accelerated by AI-assisted tooling with a person reviewing every step.</p>
     </div>
     <div class="card-grid">
       <a class="card" href="/solutions/systems-modernisation/">
         <span class="kicker">Migration</span>
-        <h3>Moving systems? No problem.</h3>
+        <h3>Software and data migration</h3>
         <p>From spreadsheets, chat threads or an old CRM into one system, with statuses, owners and history carried across and checked.</p>
         <span class="card-more">How we migrate <span aria-hidden="true">→</span></span>
       </a>
       <a class="card" href="/solutions/knowledge-capture/">
         <span class="kicker">Knowledge capture</span>
-        <h3>Know-how stuck in people's heads? We'll write it down.</h3>
-        <p>Procedures, troubleshooting, onboarding and escalation paths, turned into a knowledge base your team and your AI tools can use.</p>
+        <h3>Knowledge capture</h3>
+        <p>Procedures, troubleshooting, onboarding and escalation paths documented in a knowledge base for your team and your AI tools.</p>
         <span class="card-more">How we capture it <span aria-hidden="true">→</span></span>
       </a>
       <a class="card" href="/solutions/service-business-crm/">
         <span class="kicker">Custom builds</span>
-        <h3>Need a CRM built around you? We'll build it.</h3>
-        <p>GoHighLevel first, other platforms where they fit better, and a custom build when nothing off the shelf will do.</p>
+        <h3>Custom CRM builds</h3>
+        <p>GoHighLevel as the flagship, other platforms where they suit your requirements better, and custom builds where an off-the-shelf product falls short.</p>
         <span class="card-more">See the flagship build <span aria-hidden="true">→</span></span>
       </a>
     </div>
@@ -94,9 +93,9 @@ const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name
 <section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">What you can hire us for</span>
-      <h2>Start from what you want to fix.</h2>
-      <p>No prices are published: every project is scoped and quoted after a call. Ongoing support is available where it's agreed separately.</p>
+      <span class="eyebrow">Services</span>
+      <h2>Services by business requirement</h2>
+      <p>Every project is scoped after an initial consultation and set out in a written proposal. Ongoing technical management is available under a separate agreement.</p>
     </div>
     <div class="table-scroll">
       <table class="matrix">
@@ -121,9 +120,9 @@ const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name
 <section class="section tint" id="platforms">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Tool-agnostic by design</span>
-      <h2>We build around your business, not around one vendor.</h2>
-      <p>The same architecture can run on different platforms. Where your current software can do the job, we improve and connect it. Where it can't, we compare options and recommend a move only if it's justified.</p>
+      <span class="eyebrow">Tool-agnostic</span>
+      <h2>Built around your business</h2>
+      <p>Each architecture can run on different platforms. Where your current software meets the requirements, we improve and integrate it. Where it doesn't, we evaluate alternatives and recommend a migration when the case for it is clear.</p>
     </div>
     <div class="table-scroll">
       <table class="matrix">
@@ -147,10 +146,10 @@ const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name
         </tbody>
       </table>
     </div>
-    <p class="boundary"><b>Custom builds on other platforms:</b> before we build on a platform, we map it in detail: its features, settings, limits and API. That's how we take on builds outside our flagship tools with confidence. On every project we tell you plainly which parts we've built before and which are new for you. Using something not listed? We map it at the start.</p>
-    <p class="more-link"><a href="/research/">How we research platforms <span aria-hidden="true">→</span></a></p>
+    <p class="boundary"><b>Custom builds on other platforms:</b> before building on a platform, we map its modules, settings and API in our platform atlas, which lets us take on builds beyond our flagship tools with confidence. Each proposal identifies which components draw on previous implementations. Platforms not listed here are mapped at the start of the project.</p>
+    <p class="more-link"><a href="/research/">Our research and development <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
-<CtaBand title="Not sure which of these you need?" text="Most businesses need one or two pieces, not all seven. A free call will tell you which, and whether the software you already have can do the job." />
+<CtaBand title="Discuss which solution fits your business" text="Book an initial consultation. We'll review your current software and requirements and recommend the components that fit, in a written proposal." />
 </Base>
