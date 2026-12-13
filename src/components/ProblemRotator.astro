@@ -2,6 +2,7 @@
 // A headline whose middle part cycles through everyday problems.
 // Screen readers get one fixed sentence (label); the rotating words are hidden from them.
 // Without JavaScript, or with reduced motion, the first problem stays put.
+// Anything in the default slot (e.g. the hero's sub line) sits between the heading and the button.
 // The script is a file, not inline, because the CSP blocks inline scripts.
 import { PROBLEMS } from "../data/problems";
 interface Props {
@@ -9,10 +10,12 @@ interface Props {
   label: string;
   lead: string;
   tail: string;
+  /** Punctuation straight after the rotating phrase, e.g. "?". */
+  mark?: string;
   items?: string[];
   class?: string;
 }
-const { tag: Tag = "h2", label, lead, tail, items = PROBLEMS, class: cls } = Astro.props;
+const { tag: Tag = "h2", label, lead, tail, mark = "", items = PROBLEMS, class: cls } = Astro.props;
 ---
 <div class="rotator-wrap" data-rotator>
   <Tag class:list={["rotator-heading", cls]}>
@@ -20,11 +23,12 @@ const { tag: Tag = "h2", label, lead, tail, items = PROBLEMS, class: cls } = Ast
     <span aria-hidden="true">
       <span class="rotator-lead">{lead}</span>
       <span class="rotator">
-        {items.map((t, i) => <span class:list={["rotator-item", { "is-on": i === 0 }]}>{t}</span>)}
+        {items.map((t, i) => <span class:list={["rotator-item", { "is-on": i === 0 }]}>{t}{mark}</span>)}
       </span>
       <span class="rotator-tail">{tail}</span>
     </span>
   </Tag>
-  <button type="button" class="rotator-toggle" hidden>Pause examples</button>
+  <slot />
+  <button type="button" class="rotator-toggle" aria-label="Pause the rotating examples in the heading">Pause examples</button>
 </div>
 <script is:inline src="/js/rotator.js" defer></script>
