@@ -75,7 +75,7 @@ There is deliberately no Review or AggregateRating markup. `docs/SEO.md` explain
 - No prices: every project is quoted after a call.
 - No certificates, and the word "expert" is never used.
 - Testimonials appear only anonymised.
-- The ASMC status line says ASMC is "a small practice led by Aaron Suarez, open to clients in the UK and the US". Aaron confirmed on ten December 2026 that ASMC is no longer a pilot.
+- Since fourteen December 2026 the site names no person and has no founder framing: see No personal framing in `docs/DECISIONS.md`. Aaron confirmed on ten December 2026 that ASMC is no longer a pilot.
 - The D'Workbench page lost its founding-partner discount, its London hosting claim, its ChatGPT mention and its mailto form.
 
 **Removed.**

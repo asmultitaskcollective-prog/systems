@@ -82,9 +82,9 @@ const core: PageMeta[] = [
   },
   {
     path: "/about/",
-    title: "About ASMC and Aaron Suarez",
+    title: "About AS Multi-Task Collective",
     description:
-      "AS Multi-Task Collective is a business systems implementation and technical consultancy founded by Aaron Suarez, with more than ten years in technical support, payments operations and CRM work.",
+      "AS Multi-Task Collective (ASMC) designs, builds and connects the systems behind service businesses: CRM, GoHighLevel, automation, marketing infrastructure, reporting and operations.",
     og: { kicker: "About", title: "Business systems implementation and technical consultancy" },
     section: "core",
     priority: 0.7,

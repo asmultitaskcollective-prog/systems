@@ -34,7 +34,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 ) : (
   <div class="ghl-fallback" role="note" data-ghl-slot={kind}>
     <p class="ghl-fallback-title">{kind === "booking" ? "Online booking opens soon." : "The online form opens soon."}</p>
-    <p>Until then, email <a href={mail}>{SITE.email}</a> with your name, your business and {kind === "health" ? "a line on where leads or jobs slip" : "what you'd like help with"}. Aaron replies personally.</p>
+    <p>Until then, email <a href={mail}>{SITE.email}</a> with your name, your business and {kind === "health" ? "a line on where leads or jobs slip" : "what you'd like help with"}.</p>
     <a class="btn btn-outline" href={mail}>Email ASMC</a>
   </div>
 )}

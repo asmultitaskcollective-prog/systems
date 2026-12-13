@@ -14,7 +14,6 @@ export const SITE = {
   disciplines: "CRM · Automation · Marketing and sales operations",
   short: "ASMC",
   email: "asmultitaskcollective@gmail.com",
-  founder: "Aaron Suarez",
   location: "Valencia City, Philippines",
   country: "PH",
   timezone: "UTC+8",
@@ -22,34 +21,9 @@ export const SITE = {
   areaServed: ["United Kingdom", "United States", "Australia"],
   pricing: "Every project is scoped after an initial consultation and set out in a written proposal.",
   status:
-    "ASMC is a business systems implementation and technical consultancy founded by Aaron Suarez, working with businesses in the UK and the US and welcoming Australian businesses. Our client work includes home-improvement, trade, roofing and property rental businesses.",
+    "ASMC is a business systems implementation and technical consultancy working with businesses in the UK and the US and welcoming Australian businesses. Our client work includes home-improvement, trade, roofing and property rental businesses.",
 };
 
-// Aaron's personal site, The Working Library. Its "Work with me" section is ASMC's
-// second entry point; these pages link to it, and it links back here.
-const LIB = "https://dlibrary-omega.vercel.app";
-export const LIBRARY = {
-  home: `${LIB}/`,
-  about: `${LIB}/about/`,
-  work: `${LIB}/work/`,
-  hire: `${LIB}/work/hire/`,
-  services: `${LIB}/work/services/`,
-  caseStudies: `${LIB}/work/case-studies/`,
-  ghl: `${LIB}/work/gohighlevel/`,
-  crm: `${LIB}/work/crm-automation/`,
-  marketing: `${LIB}/work/marketing-systems/`,
-  notes: `${LIB}/notes/`,
-  note: (slug: string) => `${LIB}/notes/${slug}/`,
-  ghl101: `${LIB}/grimoires/003-ghl-101.html`,
-  ghlAdmin: `${LIB}/grimoires/015-ghl-admin-build.html`,
-  crmEngine: `${LIB}/grimoires/001-asmc-crm-engine.html`,
-  automations101: `${LIB}/grimoires/006-automations-101.html`,
-  zapier101: `${LIB}/grimoires/005-zapier-101.html`,
-  dworkbenchManual: `${LIB}/grimoires/019-dworkbench-job-centred-erp.html`,
-  tradesCrmLab: `${LIB}/lab/trades-crm.html`,
-  exceptionAuditLab: `${LIB}/lab/crm-exception-audit.html`,
-  aiAuditLab: `${LIB}/lab/ai-approval-audit-guard.html`,
-};
 
 // GoHighLevel embeds. The ASMC sub-account's form, survey and calendar are being set up
 // in GoHighLevel (see docs/GHL-BUILD-GUIDE.md). Paste each widget URL here when it exists;

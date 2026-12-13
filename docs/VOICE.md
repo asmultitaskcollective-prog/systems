@@ -37,7 +37,7 @@ Avoid:
 - artificially conversational phrasing, and deliberate informality
 - announcing honesty or transparency ("described honestly", "we'll say plainly", "we'd rather")
 - volunteering limits or what we don't do or promise: "we don't run ads", "we don't guarantee leads", "you're never dependent on us", "if we're not the right fit", "nothing runs unattended". Contractual scope belongs in the proposal and the terms.
-- describing ASMC as small, a "practice", or a one-person operation. Aaron Suarez is the founder and technical lead.
+- describing ASMC as small, a "practice", or a one-person operation. Don't name a founder or lead, write bylines for a person, or explain who is behind ASMC ("a group of friends", "the name says"). Lead with services, work and proof (owner, fourteen December 2026).
 - explaining or justifying the location. Valencia City, Philippines is a business detail on the About and contact pages, and in the footer. ASMC covers UK, US and Australian business hours: say that as a fact, not "by arrangement".
 - repeated reassurance about who does the work, approvals or permissions on sales pages. Say it once where it's a feature (for example, AI governance and approval controls).
 

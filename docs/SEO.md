@@ -10,7 +10,7 @@ How the site is set up to rank in Google and Bing and to be cited by AI answer e
 | Titles and descriptions | Unique per page, titles under about 65 characters, descriptions between 70 and 160 | checked by `npm run check:seo` |
 | One H1 per page | The hero component holds the only H1; everything else is H2 or H3 | `src/components/PageHero.astro` |
 | Canonical URLs | Every page names itself, from `SITE_URL` | `src/layouts/Base.astro` |
-| Structured data | One `@graph` per page: Organization and ProfessionalService (`#organization`), the founder Person (`#founder`), WebSite, WebPage and BreadcrumbList on every page; Service on each service and industry page and the health check; FAQPage wherever questions are shown; ItemList on hubs; BlogPosting on articles | `src/lib/seo.ts` |
+| Structured data | One `@graph` per page: Organization and ProfessionalService (`#organization`, also the author of every article; no founder Person since fourteen December 2026), WebSite, WebPage and BreadcrumbList on every page; Service on each service and industry page and the health check; FAQPage wherever questions are shown; ItemList on hubs; BlogPosting on articles | `src/lib/seo.ts` |
 | FAQ markup matches the page | Every FAQPage answer is the visible answer, word for word; the check fails if not | `scripts/check-seo.mjs` |
 | No review markup | No Review or AggregateRating anywhere; the check fails if any appears | `scripts/check-seo.mjs` |
 | Share images | A 1200 x 630 Open Graph image per page, generated at build | `src/pages/og/[key].png.ts` |
@@ -35,7 +35,7 @@ GoHighLevel is now the host, so some of this depends on its builder. `docs/GHL-B
 
 ## What we deliberately don't do
 
-Aaron asked about "borderline dark" techniques. Each one below breaks Google's spam policies or Bing's webmaster guidelines. Today they lead to manual penalties or algorithmic demotion, AI answer engines discount them, and recovering takes months. For a small practice whose whole pitch is honesty, a penalty or a caught fake review would also cost more in trust than any ranking gain.
+Aaron asked about "borderline dark" techniques. Each one below breaks Google's spam policies or Bing's webmaster guidelines. Today they lead to manual penalties or algorithmic demotion, AI answer engines discount them, and recovering takes months. For a business whose whole pitch is honesty, a penalty or a caught fake review would also cost more in trust than any ranking gain.
 
 | Tactic | What it is | Why it's out |
 |---|---|---|
