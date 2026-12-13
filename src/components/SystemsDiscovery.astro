@@ -1,0 +1,172 @@
+---
+import { OPTIONS } from "../lib/discovery";
+const tools = ["Spreadsheets", "CRM / job software", "ERP / accounting", "Marketing tools", "Email / calendar", "Paper / manual"];
+const areas = ["Enquiries and quotes", "Scheduling and handovers", "Duplicate entry", "Reporting and ownership", "Marketing and attribution", "Integration or migration", "Finance, HR or payroll"];
+const categories = ["CRM and sales", "Operations and ERP", "Spreadsheets and databases", "Accounting", "HR and payroll", "Communication", "Marketing", "Website and ecommerce", "Analytics", "Automation", "Projects", "Documents and storage", "AI", "Custom and legacy", "Paper and manual"];
+---
+<section class="section tint" id="discovery" aria-labelledby="discovery-title">
+  <div class="wrap discovery-shell">
+    <div class="section-head">
+      <span class="eyebrow">Start with your business</span>
+      <h2 id="discovery-title">Understand your business systems.</h2>
+      <p>Tell us how work runs today. Get a preliminary brief to keep, then choose whether to talk it through. No sign-up or appointment needed.</p>
+      <p class="privacy-note" id="discovery-privacy">Your answers stay in this tab. They are not saved or sent to ASMC. Leave out names of customers or employees, passwords and confidential records. Refreshing clears your answers.</p>
+    </div>
+    <div class="discovery-board">
+      <aside class="discovery-rail" aria-label="Questionnaire progress">
+        <span class="eyebrow">Your working brief</span>
+        <ol id="discovery-progress"><li>Business and goal</li><li>Systems you use</li><li>Where work gets stuck</li><li>Priorities and timing</li></ol>
+        <p>Skip optional questions or choose unknown. There is no score and no automatic sales pitch.</p>
+        <a href="/contact/">Prefer a conversation? Book a free call →</a>
+      </aside>
+      <div class="discovery-content">
+        <noscript><p class="callout">This private preview needs JavaScript. You can still read the questions below or <a href="/contact/">book a discovery call</a>.</p></noscript>
+        <form id="systems-discovery" aria-describedby="discovery-privacy" autocomplete="off">
+          <fieldset data-step>
+            <legend>01 / Business and goal</legend>
+            <p class="step-intro">A little context helps us ask better questions. Fields marked * are required.</p>
+            <div class="field-pair">
+              <label>Industry *<select name="industry" required><option value="">Choose an industry</option>{["Glazing / windows", "Roofing", "HVAC", "Construction", "Property rentals", "Home services", "Other"].map(v => <option>{v}</option>)}</select></label>
+              <label>Team size *<select name="team" required><option value="">Choose a team size</option>{["1–4", "5–10", "11–25", "26–50", "51+", "Unknown"].map(v => <option>{v}</option>)}</select></label>
+            </div>
+            <label>What would you most like to improve? *<select name="goal" required><option value="">Choose your main goal</option>{["Reduce administration", "Manage leads", "Improve visibility", "Connect systems", "Explore migration", "Explore options"].map(v => <option>{v}</option>)}</select></label>
+            <label>Country or market <span>Optional</span><input name="market" maxlength="80" placeholder="For example, UK or Australia" /></label>
+          </fieldset>
+          <fieldset data-step>
+            <legend>02 / Systems you use</legend>
+            <p class="step-intro">Choose the types of tools you use. Leave blank if you are unsure.</p>
+            <div class="choice-grid">{tools.map(v => <label class="choice"><input type="checkbox" name="tools" value={v} /><span>{v}</span></label>)}</div>
+            <div data-branch="spreadsheet"><label>How do spreadsheets fit in?<select name="spreadsheet"><option>Unknown</option>{["Lists and reporting", "Linked workbooks", "Core business system", "Macros or queries"].map(v => <option>{v}</option>)}</select></label></div>
+            <div data-branch="crm"><label>How is your CRM or operations software working?<select name="crm"><option>Unknown</option>{["Works well / small improvements", "Needs integration", "Considering replacement"].map(v => <option>{v}</option>)}</select></label></div>
+            <label>Which record do people trust as the source of truth? <span>Optional</span><input name="source" maxlength="180" placeholder="For example, the job system; or unknown" /></label>
+            <details class="inventory"><summary>Add your daily software by category <span>Optional</span></summary>
+              <p>Names and what you use them for are enough. Enter none or unknown where helpful; no technical inventory is needed.</p>
+              <label class="inventory-search" hidden>Find a category<input type="search" id="inventory-search" placeholder="Try accounting, AI or documents" /></label>
+              <div id="inventory-categories">{categories.map(category => <label data-category={category}>{category}<input name={`stack:${category}`} maxlength="180" placeholder="Tool name and purpose; none or unknown" /></label>)}</div>
+              <p id="inventory-empty" hidden>No matching category. Clear the search to see all categories.</p>
+            </details>
+          </fieldset>
+          <fieldset data-step>
+            <legend>03 / Where work gets stuck</legend>
+            <p class="step-intro">Which areas are worth a closer look? Select any that apply, or continue without selecting.</p>
+            <div class="choice-grid">{areas.map(v => <label class="choice"><input type="checkbox" name="areas" value={v} /><span>{v}</span></label>)}</div>
+            <div data-branch="marketing"><label>Marketing priority<select name="marketing"><option>Unknown</option>{["Capture enquiries", "Follow-up", "Source attribution", "Connect marketing and operations"].map(v => <option>{v}</option>)}</select></label></div>
+            <label>Describe one recurring issue <span>Optional</span><textarea name="issue" maxlength="600" rows="3" placeholder="For example: quotes are sent, but nobody owns the next follow-up."></textarea></label>
+          </fieldset>
+          <fieldset data-step>
+            <legend>04 / Priorities and timing</legend>
+            <p class="step-intro">Estimates help prepare a conversation. Unknown is useful too. We do not calculate savings or recommend a vendor from these answers.</p>
+            <div class="field-pair">
+              <label>Monthly enquiries<select name="volume"><option>Unknown</option>{["Under 25", "25–100", "101–250", "251–500", "500+"].map(v => <option>{v}</option>)}</select></label>
+              <label>Timeline<select name="timeline"><option>Unknown</option>{["Exploring", "1–3 months", "3–6 months", "Urgent"].map(v => <option>{v}</option>)}</select></label>
+            </div>
+            <label>Preferred approach<select name="approach">{["Open to recommendations", "Optimise what we have", "Integrate existing tools", "Explore migration"].map(v => <option>{v}</option>)}</select></label>
+            <details class="inventory"><summary>Add cost and time context <span>Optional</span></summary>
+              <label>Estimated monthly software cost, including currency<input name="cost" maxlength="80" placeholder="For example, GBP 180 per month; or unknown" /></label>
+              <label>Time for one recurring task, including units<input name="effort" maxlength="180" placeholder="For example, entering an enquiry takes 10 minutes; or unknown" /></label>
+              <p>These are self-reported estimates, not verified costs or measured savings.</p>
+            </details>
+          </fieldset>
+          <p id="discovery-error" role="alert"></p>
+          <div class="discovery-actions" id="discovery-controls" hidden>
+            <button class="btn btn-outline" type="button" id="discovery-back" hidden>Back</button>
+            <button class="btn btn-primary" type="button" id="discovery-next">Continue →</button>
+            <button class="btn btn-primary" type="submit" id="discovery-submit" hidden>Build my preliminary brief →</button>
+            <button class="text-button" type="button" id="discovery-clear">Clear answers</button>
+          </div>
+        </form>
+        <article id="discovery-result" tabindex="-1" hidden aria-labelledby="brief-title">
+          <span class="eyebrow">Your preliminary brief</span>
+          <h3 id="brief-title">A starting point for a better conversation.</h3>
+          <p class="result-note">Based only on what you entered. This is not an audit, diagnosis or verified recommendation. No answers have been sent.</p>
+          <dl id="brief-facts"></dl>
+          <h4>What to explore first</h4><ul id="brief-priorities"></ul>
+          <h4>Three options to compare</h4><div class="option-list">{OPTIONS.map(o => <div><strong>{o.name}</strong><p>{o.detail}</p></div>)}</div>
+          <h4>What is still unknown</h4><p>Actual workflow rules, system access and feature availability, data quality, measured task times, costs and the safest transition path need checking. Your answers do not establish savings or a reason to replace your tools.</p>
+          <div class="discovery-actions"><button type="button" class="btn btn-outline" id="discovery-edit">Edit answers</button><button type="button" class="btn btn-outline" id="discovery-export">Download my brief</button></div>
+          <div class="next-step"><h4>Want a person to look at it?</h4><p>Choose a written health check or a free discovery call. Your private answers are not attached automatically. You can keep the brief and share only what you choose.</p><a class="btn btn-primary" href="#check">Request a free written health check</a><a class="result-call" href="/contact/">Book a discovery call →</a><p><a href="/privacy/">How ASMC handles information you choose to send</a></p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { DISCOVERY_VERSION, discussionPriorities, OPTIONS, type DiscoveryAnswers } from "../lib/discovery";
+  const form = document.querySelector<HTMLFormElement>("#systems-discovery")!;
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>("[data-step]")];
+  const progress = [...document.querySelectorAll<HTMLElement>("#discovery-progress li")];
+  const result = document.querySelector<HTMLElement>("#discovery-result")!;
+  const error = document.querySelector<HTMLElement>("#discovery-error")!;
+  const back = document.querySelector<HTMLButtonElement>("#discovery-back")!;
+  const next = document.querySelector<HTMLButtonElement>("#discovery-next")!;
+  const submit = document.querySelector<HTMLButtonElement>("#discovery-submit")!;
+  let step = 0;
+  let brief: Record<string, unknown> | null = null;
+  const value = (name: string) => String(new FormData(form).get(name) ?? "").trim();
+  const selected = (name: string) => new FormData(form).getAll(name).map(String);
+  function branches() {
+    const tools = selected("tools");
+    const visibility: Record<string, boolean> = { spreadsheet: tools.includes("Spreadsheets"), crm: tools.includes("CRM / job software") || tools.includes("ERP / accounting"), marketing: tools.includes("Marketing tools") || selected("areas").includes("Marketing and attribution") || value("goal") === "Manage leads" };
+    form.querySelectorAll<HTMLElement>("[data-branch]").forEach(branch => {
+      const visible = visibility[branch.dataset.branch!];
+      branch.hidden = !visible;
+      branch.querySelectorAll<HTMLSelectElement>("select").forEach(input => { input.disabled = !visible; if (!visible) input.selectedIndex = 0; });
+    });
+  }
+  function show(index: number, focus = true) {
+    step = index;
+    steps.forEach((field, i) => { field.hidden = i !== step; });
+    progress.forEach((item, i) => { item.toggleAttribute("data-current", i === step); if (i === step) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current"); });
+    back.hidden = step === 0; next.hidden = step === steps.length - 1; submit.hidden = !next.hidden;
+    error.textContent = "";
+    branches();
+    if (focus) { const legend = steps[step].querySelector("legend")!; legend.tabIndex = -1; legend.focus(); }
+  }
+  function validate() {
+    for (const field of steps[step].querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input,select,textarea")) {
+      if (!field.disabled && !field.checkValidity()) { error.textContent = "Please complete the required fields before continuing."; field.reportValidity(); return false; }
+    }
+    return true;
+  }
+  next.addEventListener("click", () => { if (validate()) show(step + 1); });
+  back.addEventListener("click", () => show(step - 1));
+  form.addEventListener("change", () => { branches(); brief = null; });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!validate()) return;
+    if (step < steps.length - 1) { show(step + 1); return; }
+    branches();
+    const answers: DiscoveryAnswers = { industry: value("industry"), team: value("team"), goal: value("goal"), tools: selected("tools"), areas: selected("areas"), spreadsheet: value("spreadsheet"), crm: value("crm"), marketing: value("marketing"), approach: value("approach") };
+    const data = new FormData(form);
+    const stack = [...data.entries()].filter(([key, v]) => key.startsWith("stack:") && String(v).trim()).map(([key, v]) => ({ category: key.slice(6), description: String(v).trim(), evidence: "self-reported" }));
+    const facts: [string, string][] = [["Business", `${answers.industry} · ${answers.team} people`], ["Main goal", answers.goal], ["Market", value("market") || "Unknown"], ["Current systems", answers.tools.join(", ") || "Not specified"], ["Source of truth", value("source") || "Unknown"], ["Areas to explore", answers.areas.join(", ") || "Not specified"], ["Recurring issue", value("issue") || "Not specified"], ["Monthly enquiries", value("volume")], ["Approach", value("approach")], ["Timeline", value("timeline")], ["Monthly software cost", value("cost") || "Unknown"], ["Task time", value("effort") || "Unknown"]];
+    for (const [key, label] of [["spreadsheet", "Spreadsheet use"], ["crm", "Current software status"], ["marketing", "Marketing priority"]]) { if (value(key)) facts.push([label, value(key)]); }
+    stack.forEach(tool => facts.push([tool.category, tool.description]));
+    const dl = document.querySelector("#brief-facts")!; dl.replaceChildren();
+    facts.forEach(([label, text]) => { const dt = document.createElement("dt"); dt.textContent = label; const dd = document.createElement("dd"); dd.textContent = text; dl.append(dt, dd); });
+    const priorities = discussionPriorities(answers);
+    const list = document.querySelector("#brief-priorities")!; list.replaceChildren();
+    priorities.forEach(text => { const li = document.createElement("li"); li.textContent = text; list.append(li); });
+    brief = { version: DISCOVERY_VERSION, createdAt: new Date().toISOString(), status: "Preliminary, self-reported; not submitted", answers, context: Object.fromEntries(facts), dailySoftware: stack, discussionPriorities: priorities, options: OPTIONS, unknowns: "Workflow rules, costs, data quality, task times, feature availability and transition risk remain unverified." };
+    form.hidden = true; result.hidden = false; result.focus();
+  });
+  document.querySelector("#discovery-edit")!.addEventListener("click", () => { result.hidden = true; form.hidden = false; show(0); });
+  document.querySelector("#discovery-clear")!.addEventListener("click", () => { form.reset(); brief = null; result.hidden = true; document.querySelector("#brief-facts")!.replaceChildren(); document.querySelector("#brief-priorities")!.replaceChildren(); filterInventory(); show(0); });
+  document.querySelector("#discovery-export")!.addEventListener("click", () => {
+    if (!brief) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(brief, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a"); link.href = url; link.download = "asmc-preliminary-brief.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  const search = document.querySelector<HTMLInputElement>("#inventory-search")!;
+  function filterInventory() { let matches = 0; form.querySelectorAll<HTMLElement>("[data-category]").forEach(label => { label.hidden = !label.dataset.category!.toLowerCase().includes(search.value.trim().toLowerCase()); if (!label.hidden) matches++; }); document.querySelector<HTMLElement>("#inventory-empty")!.hidden = matches > 0; }
+  search.addEventListener("input", filterInventory);
+  document.querySelector<HTMLElement>(".inventory-search")!.hidden = false;
+  document.querySelector<HTMLElement>("#discovery-controls")!.hidden = false;
+  form.noValidate = true;
+  show(0, false);
+</script>
+<style>
+  [hidden]{display:none!important}.discovery-board{display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--surface);border:1px solid var(--line-md);border-radius:var(--r);overflow:hidden;box-shadow:0 20px 60px #0f766e0b}.discovery-rail{padding:2rem;background:var(--dark);color:var(--dark-ink)}.discovery-rail .eyebrow{color:var(--teal)}.discovery-rail ol{padding:0;list-style:none;counter-reset:step;display:grid;gap:.6rem;margin:1.5rem 0}.discovery-rail li{counter-increment:step;padding:.8rem;border-left:2px solid var(--dark-line);font-size:.9rem;color:var(--dark-muted)}.discovery-rail li::before{content:counter(step,decimal-leading-zero) ' / ';font-family:var(--mono)}.discovery-rail li[data-current]{border-color:var(--teal);color:white;background:#ffffff09}.discovery-rail p{font-size:.85rem;color:var(--dark-muted);margin:1.5rem 0}.discovery-rail a{color:var(--teal);font-size:.9rem}.discovery-content{padding:clamp(1.2rem,4vw,3rem);min-width:0}fieldset{padding:0;border:0;min-width:0}legend{font-size:1.35rem;font-weight:750;letter-spacing:-.02em}.step-intro{color:var(--muted);margin:1rem 0 1.5rem}.privacy-note{font-size:.88rem;color:var(--muted);max-width:65ch}label{display:block;font-size:.94rem;font-weight:650;margin:1rem 0}label>span:not(:only-child){font-weight:400;color:var(--muted);font-size:.85rem}input:not([type=checkbox]),select,textarea{display:block;width:100%;font:inherit;font-weight:400;color:var(--ink);background:white;border:1px solid #8a9aa9;border-radius:7px;padding:.8rem;margin-top:.4rem;min-height:48px}textarea{resize:vertical}.field-pair,.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}.choice{display:flex;align-items:flex-start;gap:.7rem;border:1px solid var(--line-md);border-radius:8px;padding:1rem;margin:.35rem 0;min-height:54px;cursor:pointer}.choice:has(input:checked){background:var(--tint);border-color:var(--accent)}.choice input{width:20px;height:20px;flex:0 0 20px;margin:.1rem 0;accent-color:var(--accent)}.choice span{font-size:.94rem!important;color:var(--ink)!important}.inventory{border-top:1px solid var(--line-md);margin-top:1.5rem;padding:1.2rem 0}.inventory summary{cursor:pointer;min-height:44px;font-weight:650}.inventory summary span{display:block;color:var(--muted);font-size:.8rem;font-weight:400}.inventory p{font-size:.9rem;color:var(--muted)}#inventory-categories{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}.discovery-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1.5rem}.text-button{background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;padding:.8rem;cursor:pointer}.discovery-content button{cursor:pointer}.discovery-content h3{font-size:1.65rem;margin:.7rem 0 1rem}.discovery-content h4{font-size:1.1rem;margin:1.7rem 0 .8rem}.result-note{background:var(--tint);padding:1rem;border-left:3px solid var(--accent);font-size:.9rem}#brief-facts{display:grid;grid-template-columns:1fr 2fr;gap:.5rem 1rem;font-size:.93rem;margin:1.5rem 0}#brief-facts dt{font-weight:650}#brief-facts dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}#brief-priorities{padding-left:1.2rem}#brief-priorities li{margin:.7rem 0}.option-list{display:grid;gap:.7rem}.option-list>div{padding:1rem;border:1px solid var(--line-md);border-radius:8px}.option-list p{font-size:.9rem;color:var(--muted);margin-top:.4rem}.next-step{margin-top:2rem;padding-top:.5rem;border-top:1px solid var(--line-md)}.next-step p{font-size:.9rem;margin-bottom:1rem}.result-call{display:block;margin:1rem 0}#discovery-error{color:var(--red);font-weight:650}#discovery-result:focus{outline:none}
+  @media(max-width:800px){.discovery-board{grid-template-columns:1fr}.discovery-rail{padding:1.2rem}.discovery-rail ol{grid-template-columns:1fr 1fr;gap:.25rem;margin:.8rem 0}.discovery-rail li{font-size:.8rem;padding:.5rem}.discovery-rail p{margin:.5rem 0}.discovery-rail>a{display:inline-block;margin-top:.5rem}}
+  @media(max-width:520px){.field-pair,.choice-grid,#inventory-categories{grid-template-columns:1fr}#brief-facts{grid-template-columns:1fr;gap:.2rem}#brief-facts dd{margin-bottom:.7rem}.discovery-actions .btn{width:100%;text-align:center}.discovery-content{padding:1.1rem}}
+</style>

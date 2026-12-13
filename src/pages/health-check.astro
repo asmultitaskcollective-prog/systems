@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import SystemsDiscovery from "../components/SystemsDiscovery.astro";
 import PageHero from "../components/PageHero.astro";
 import GhlEmbed from "../components/GhlEmbed.astro";
 import FaqList from "../components/FaqList.astro";
@@ -19,7 +20,7 @@ const qa = [
   { q: "Is the health check really free?", a: "Yes. There's no charge and no obligation. If we think we can help, we'll say how in the reply; if we can't, we'll say that too." },
   { q: "Do you need access to our CRM?", a: "No. The health check works from your answers alone. Nothing in your systems is touched." },
   { q: "What do we get back?", a: "A written reply from Aaron that points out where leads and jobs are most likely slipping, and what we'd look at first. It's yours to use whether or not you work with us." },
-  { q: "What happens to our answers?", a: "They're stored in ASMC's CRM so we can reply, and used only for that. See the privacy policy for details." },
+  { q: "What happens to our answers?", a: "The private questionnaire stays in your browser tab and is not sent to ASMC. If you choose the separate written-review form, the information you submit there is stored in ASMC's CRM so we can reply. See the privacy policy for details." },
 ];
 const path = "/health-check/";
 const schema = [
@@ -31,19 +32,21 @@ const schema = [
 <PageHero
   eyebrow="Free business systems health check"
   title="Where are your leads and jobs slipping?"
-  lede="Answer a short set of questions about how enquiries, follow-up and jobs run in your business. Aaron reads every answer and replies in writing with where things are most likely leaking, and what to fix first. Free, with no obligation."
-  primary={{ label: "Start the health check", href: "#check" }}
+  lede="Understand how enquiries, tools and handoffs fit together. Start with a private, four-step systems check and leave with a preliminary brief. Request a free written review or book a call when you're ready."
+  primary={{ label: "Explore my systems", href: "#discovery" }}
+  secondary={{ label: "Request a written review", href: "#check" }}
 >
   <div class="pattern-card">
     <span class="eyebrow">You get</span>
     <ul class="pattern-list">
-      <li>A written reply, from a person</li>
-      <li>The gaps we'd look at first</li>
+      <li>An immediate private brief to keep</li>
+      <li>Discussion priorities, based on your answers</li>
       <li>Free, with no obligation</li>
       <li>Nothing touched in your systems</li>
     </ul>
   </div>
 </PageHero>
+<SystemsDiscovery />
 <section class="section">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">What we look at</span><h2>Eight places where work goes quiet.</h2><p>The questions follow a job from first enquiry to payment. Most businesses are strong in some and leaking in others.</p></div>
@@ -54,7 +57,7 @@ const schema = [
 </section>
 <section class="section tint" id="check">
   <div class="wrap narrow">
-    <div class="section-head"><span class="eyebrow">The health check</span><h2>Start here.</h2><p>Takes a few minutes. Answer as honestly as you can; there are no wrong answers.</p></div>
+    <div class="section-head"><span class="eyebrow">Optional written review</span><h2>Ask Aaron to take a look.</h2><p>Use the separate form to request a written health check. Your private questionnaire answers are not attached automatically; share only the context you want reviewed. Prefer to talk? <a href="/contact/">Book a free discovery call</a>.</p></div>
     <GhlEmbed kind="health" title="ASMC business systems health check" subject="Systems health check" />
   </div>
 </section>
