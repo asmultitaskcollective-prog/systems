@@ -34,6 +34,20 @@ const IDENTIFYING = [
   /built inside glazing work/i,
 ];
 
+// 3. No limits or "what we don't do" talk in the body of the site (owner correction,
+//    13 December 2026: "we don't talk about limits on the site body of all places").
+//    Scope and terms belong in the written quote, the FAQ and the terms page.
+const LIMITS = [
+  /what we don.t do/i,
+  /clear boundaries/i,
+  /honest about limits/i,
+  /<b>Boundary:<\/b>/i,
+  /no overclaiming/i,
+  /look bigger than we are/i,
+  /isn.t our strength/i,
+  /we don.t run ads/i,
+];
+
 // A sentence that mentions Australia alongside a client claim must also say "welcome"
 // or "open to"; anything else reads as a claim of past Australian clients.
 const CLAIM = /\b(clients?|work(?:ing)? with|worked with|with (?:businesses|clients|companies)|our [a-z ]*work)\b/i;
@@ -56,6 +70,10 @@ for (const file of files) {
   for (const re of IDENTIFYING) {
     const m = raw.match(re);
     if (m) errors.push(`${rel}: identifying text "${m[0]}"`);
+  }
+  for (const re of LIMITS) {
+    const m = raw.match(re);
+    if (m) errors.push(`${rel}: limits talk in the page body "${m[0].replace(/<[^>]+>/g, "")}"`);
   }
   for (const m of raw.matchAll(/<dt>\s*Clients\s*<\/dt>\s*<dd>([^<]*)<\/dd>/gi)) {
     if (/Australia/.test(m[1]) && !OPEN.test(m[1])) errors.push(`${rel}: "Clients" list includes Australia`);

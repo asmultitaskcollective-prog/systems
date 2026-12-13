@@ -16,7 +16,6 @@ export interface Service {
   includes: { title: string; detail: string }[];
   deliverables: string[];
   approach: string[];
-  boundary: string;
   tools: string[];
   cases: string[];
   faq: QA[];
@@ -55,7 +54,6 @@ export const SERVICES: Service[] = [
       "Build and test with sample records; migrate only after a sample check.",
       "Hand over with documentation your team can follow.",
     ],
-    boundary: "No mass deletion or migration without a backup, a sample check and your written approval.",
     tools: ["GoHighLevel", "Trade job-management systems", "Keap", "Salesforce Sales Cloud", "Google Sheets"],
     cases: ["us-home-improvement", "uk-glazing-installer", "uk-property-rentals"],
     faq: [
@@ -97,7 +95,6 @@ export const SERVICES: Service[] = [
       "Build in a test path with sample contacts, then switch it on.",
       "Leave a workflow register so the next person can run it.",
     ],
-    boundary: "We build the CRM and automation side. We don't run ads, and we don't promise lead volume.",
     tools: ["GoHighLevel workflows", "Forms and surveys", "Calendars", "SMS and email", "Dashboards", "Webhooks"],
     cases: ["us-home-improvement", "speed-to-lead-demo"],
     faq: [
@@ -139,7 +136,6 @@ export const SERVICES: Service[] = [
       "Test every path, including the failure paths.",
       "Report on exceptions, not just totals.",
     ],
-    boundary: "Nothing sends to a customer or changes a system of record without a test first, and AI steps always keep a person in the approval loop.",
     tools: ["Zapier", "Make", "Webhooks", "GoHighLevel workflows", "Google Apps Script", "Claude Code"],
     cases: ["ai-operations-pilot", "uk-glazing-installer"],
     faq: [
@@ -180,7 +176,6 @@ export const SERVICES: Service[] = [
       "Tag the source once, at the start, and never overwrite it.",
       "Measure response and booking, not only volume.",
     ],
-    boundary: "We don't manage ad campaigns or social media, and we don't guarantee lead volume.",
     tools: ["GoHighLevel forms and calendars", "SMS and email", "Google Analytics 4", "Meta lead forms", "Looker Studio"],
     cases: ["speed-to-lead-demo", "us-home-improvement"],
     faq: [
@@ -222,7 +217,6 @@ export const SERVICES: Service[] = [
       "Use the software you already have before adding another tool.",
       "Write each step down, so new staff can follow it.",
     ],
-    boundary: "Managed support covers an agreed monthly scope, in writing. Larger builds are quoted separately.",
     tools: ["Trade job-management systems", "GoHighLevel", "Google Workspace", "Notion", "Looker Studio"],
     cases: ["uk-glazing-installer", "ai-operations-pilot"],
     faq: [
