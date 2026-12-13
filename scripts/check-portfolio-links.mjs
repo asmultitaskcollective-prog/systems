@@ -22,7 +22,9 @@ const host = new URL(lib).host.replace(/[.*+?^${}()|[\]\\]/g, (c) => "\\" + c);
 // Any quote style, with or without a scheme, any case; HTML attributes and Markdown links.
 const PORTFOLIO = new RegExp(`(href|src|action)\\s*=\\s*["']?(https?:)?//${host}|\\]\\((https?:)?//${host}`, "gi");
 // Headings that would give the portfolio a section of its own.
-const HEADING = /working library|own writing|portfolio|personal site/i;
+const HEADING = /working library|own writing|own site|personal site/i;
+// Any way of naming the portfolio counts as a mention, linked or not.
+const MENTION = /working library|aaron's own site|his own site|personal site/gi;
 const ALLOWED = new Map([["/about/index.html", 1]]); // page → most links allowed
 
 const files = [];
@@ -46,8 +48,13 @@ for (const file of files) {
     const heading = m[1].replace(/<[^>]+>/g, "").trim();
     if (HEADING.test(heading)) errors.push(`${rel}: heading "${heading}" gives the portfolio its own section`);
   }
-  const mentions = (text.replace(/<[^>]+>/g, " ").match(/Working Library/g) || []).length;
-  if (mentions > allowed) errors.push(`${rel}: The Working Library named ${mentions} time(s), ${allowed} allowed`);
+  const mentions = (text.replace(/<[^>]+>/g, " ").match(MENTION) || []).length;
+  if (mentions > allowed) errors.push(`${rel}: the portfolio is mentioned ${mentions} time(s), ${allowed} allowed`);
+  // On About, the one link must sit in the founder box, not in a section of its own.
+  if (rel === "/about/index.html" && count) {
+    const box = (text.match(/<div class="side-box">[\s\S]*?<\/div>\s*<\/aside>/) || [""])[0];
+    if ((box.match(PORTFOLIO) || []).length !== count) errors.push(`${rel}: the portfolio link must be the passing mention in the founder box`);
+  }
 }
 if (errors.length) {
   console.error(errors.map((e) => `ERROR ${e}`).join("\n"));

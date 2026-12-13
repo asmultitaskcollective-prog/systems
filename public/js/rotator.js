@@ -14,15 +14,14 @@
       let paused = reduce;
       let hover = false;
       let focus = false;
-      const label = () => {
-        button.textContent = paused ? "Play examples" : "Pause examples";
-        button.setAttribute("aria-label", paused ? "Play the rotating examples in the heading" : "Pause the rotating examples in the heading");
-      };
+      const heading = root.querySelector(".rotator-heading") || root;
+      const label = () => { button.textContent = paused ? "Play examples" : "Pause examples"; };
       root.classList.add("is-live");
       label();
       button.addEventListener("click", () => { paused = !paused; label(); });
-      root.addEventListener("mouseenter", () => { hover = true; });
-      root.addEventListener("mouseleave", () => { hover = false; });
+      // Hovering the heading holds it still; hovering the button does not, so Play works at once.
+      heading.addEventListener("mouseenter", () => { hover = true; });
+      heading.addEventListener("mouseleave", () => { hover = false; });
       root.addEventListener("focusin", (e) => { focus = e.target !== button; });
       root.addEventListener("focusout", () => { focus = false; });
       setInterval(() => {
