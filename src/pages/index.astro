@@ -4,6 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import FaqList from "../components/FaqList.astro";
 import Testimonials from "../components/Testimonials.astro";
+import WorkflowWalkthrough from "../components/WorkflowWalkthrough.astro";
 import { SERVICES } from "../data/services";
 import { INDUSTRIES } from "../data/industries";
 import { CASES } from "../data/cases";
@@ -30,7 +31,7 @@ const schema = [
   accent="Every job followed through."
   lede="ASMC builds the CRM, GoHighLevel and automation systems that carry a lead from first enquiry to paid job, for home-improvement, trade, rental and home-service businesses. That includes the part most agencies skip: everything after “Won”."
   primary={{ label: "Book a free call", href: "/contact/" }}
-  secondary={{ label: "Get the free health check", href: "/health-check/" }}
+  secondary={{ label: "Explore your systems", href: "/health-check/#discovery" }}
   journey={["Enquiry", "Follow-up", "Booked", "Paid"]}
 >
   <figure class="panel" aria-label="Example: a CRM's exceptions list on a weekday morning">
@@ -88,9 +89,9 @@ const schema = [
         </a>
       ))}
       <a class="card card-accent" href="/health-check/">
-        <h3>Not sure where to start?</h3>
-        <p>Take the free business systems health check. We'll reply in writing with where leads and jobs are most likely slipping.</p>
-        <span class="card-more">Start the health check <span aria-hidden="true">→</span></span>
+        <h3>Understand your systems first.</h3>
+        <p>Walk through your goals, daily tools and handoffs. Get a private preliminary brief to keep, with an optional written review from Aaron.</p>
+        <span class="card-more">Explore your systems, no sign-up <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
@@ -110,6 +111,8 @@ const schema = [
     </ol>
   </div>
 </section>
+
+<WorkflowWalkthrough />
 
 <section class="section band" id="industries">
   <div class="wrap">

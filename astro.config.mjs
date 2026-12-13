@@ -8,6 +8,8 @@ import { defineConfig } from "astro/config";
 const site = process.env.SITE_URL || "https://asmcsystems.com";
 
 export default defineConfig({
+  // Keep the worksheet script external under the existing script-src policy.
+  vite: { build: { assetsInlineLimit: 0 } },
   site,
   base: "/",
   trailingSlash: "always",

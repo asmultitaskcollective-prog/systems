@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import WorkflowWalkthrough from "../../components/WorkflowWalkthrough.astro";
 import { CASES, type CaseStudy } from "../../data/cases";
 import { serviceBySlug } from "../../data/services";
 import { INDUSTRIES } from "../../data/industries";
@@ -23,6 +24,7 @@ const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
     <div><dt>Systems</dt><dd>{c.tools.join(" · ")}</dd></div>
   </dl>
 </PageHero>
+{c.slug === "speed-to-lead-demo" && <WorkflowWalkthrough />}
 <article class="section">
   <div class="wrap prose-grid">
     <div class="prose">
