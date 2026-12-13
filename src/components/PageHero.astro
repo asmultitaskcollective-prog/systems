@@ -19,8 +19,12 @@ interface Props {
 const { eyebrow, title, accent, sub, lede, primary, secondary, compact = false, journey, rotate } = Astro.props;
 const hasPicture = Astro.slots.has("default");
 import ProblemRotator from "./ProblemRotator.astro";
+import HeroScene from "./HeroScene.astro";
+import { sceneFor } from "../data/scenes";
+const variant = sceneFor(Astro.url.pathname);
 ---
-<section class:list={["hero", { "hero-compact": compact, "hero-solo": !hasPicture }]}>
+<section class:list={["hero", { "hero-compact": compact, "hero-solo": !hasPicture, "hero-has-scene": !!variant }]}>
+  {variant && <HeroScene variant={variant} />}
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow">{eyebrow}</span>

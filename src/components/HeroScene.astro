@@ -1,0 +1,12 @@
+---
+// A decorative three.js scene (see src/lib/hero-scene.ts) behind the hero or a dark band.
+// Hidden from assistive technology; the page reads the same without it.
+import type { Variant } from "../lib/hero-scene";
+interface Props { variant: Variant; placement?: "hero" | "band" }
+const { variant, placement = "hero" } = Astro.props;
+---
+<div class:list={["scene", `scene-${placement}`]} data-scene={variant} aria-hidden="true"><canvas></canvas></div>
+<script>
+  import { initHeroScenes } from "../lib/hero-scene";
+  initHeroScenes();
+</script>

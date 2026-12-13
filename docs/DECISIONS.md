@@ -76,6 +76,15 @@ The contact form, the discovery-call calendar and the health-check survey are Go
 - The Library's `/work/` section should link back to the agency site once the domain exists (a small change in the `library` repo: its services page and footer).
 - The Library's `/work/trades-home-improvement/` field guide isn't live yet, so this site links to the trades lab and the glazing note instead.
 
+## Visuals (14 December 2026)
+
+- Owner asked for visuals so the text isn't intimidating, using three.js.
+- A three.js scene sits behind the dark hero band and the closing call-to-action band: `flow` (enquiry to paid job), `network` (connected tools) or `layers` (data into reports). `src/data/scenes.ts` picks one per page; privacy and terms get none.
+- It is decoration only: hidden from screen readers, never covers a link, loads only when on screen, pauses off screen, draws one still frame for reduced motion, and is skipped without a capable GPU.
+- Sections and cards fade up as they scroll in (`src/lib/reveal.ts`). Nothing is hidden without JavaScript, in print, or with reduced motion.
+- `astro.config.mjs` sets `assetsInlineLimit: 0`, because the CSP blocks inline scripts and Vite inlines small ones.
+- Eyebrow labels were not made louder: the commercial constitution says to avoid them.
+
 ## Still to do
 
 The full list of open follow-ups, with who owns each one, is in `docs/HANDBOOK.md`, section 6. The first steps are to choose the domain, finish the GoHighLevel form, calendar and survey, and build the site in GoHighLevel.
