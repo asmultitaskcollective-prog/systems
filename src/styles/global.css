@@ -265,12 +265,6 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .timeline p { color: var(--ink-2); }
 .tl-you { margin-top: 0.6rem; font-size: 0.92rem; color: var(--muted) !important; }
 
-.cv { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 56rem; }
-.cv li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--line-md); }
-.cv span { font-weight: 650; color: var(--accent); font-size: 0.92rem; }
-.cv h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
-.cv p { color: var(--muted); font-size: 0.95rem; }
-@media (max-width: 560px) { .cv li { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; } }
 
 /* About teaser */
 .about-teaser { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }

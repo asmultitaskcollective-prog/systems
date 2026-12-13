@@ -20,7 +20,7 @@ const schema = [article(Astro.site, path, n.title, n.description, n.published)];
     <div class="wrap narrow">
       <span class="eyebrow">Insight · {n.readMinutes} minute read</span>
       <h1>{n.title}</h1>
-      <p class="byline">By <a href="/about/">Aaron Suarez</a>, ASMC · <time datetime={n.published}>{date}</time></p>
+      <p class="byline"><time datetime={n.published}>{date}</time></p>
       <p class="lede">{n.lede}</p>
     </div>
   </header>

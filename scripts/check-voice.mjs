@@ -27,6 +27,8 @@ const RULES = [
   [/\bhonest(ly)?\b|plainly|we.d rather|look bigger/i, "announces honesty"],
   // Slogans and manufactured lines.
   [/nothing slips|described honestly|call, scope, build, handover|simple to say and hard to keep|stop meaning anything|five ways we help/i, "slogan"],
+  // Explaining who is behind ASMC instead of showing the work (owner, 14 December 2026).
+  [/group of friends|the name says|run as a collective|a collective based|who is behind asmc|we reply personally/i, "explains who we are; lead with services, work and proof"],
   // Sales wording.
   [/free call/i, "say 'consultation', not 'free call'"],
   [/made-up/i, "say 'demonstration data'"],

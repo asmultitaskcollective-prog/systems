@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site }) => {
 
 Key facts:
 - ${SITE.status}
-- Founded by ${SITE.founder}, based in ${SITE.location} (${SITE.timezone}). ${SITE.hours}.
+- Based in ${SITE.location} (${SITE.timezone}). ${SITE.hours}.
 - Pricing: ${SITE.pricing} No prices are published.
 - Clients are never named in public case studies.
 - Contact: ${SITE.email}, or book a consultation at ${link("/contact/")}.
