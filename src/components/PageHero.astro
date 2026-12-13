@@ -13,16 +13,21 @@ interface Props {
   compact?: boolean;
   /** The brand's four-stop path under the actions (home page): enquiry to paid. */
   journey?: string[];
+  /** Optional rotating headline: lead, a cycling problem, then tail. `title` stays the screen-reader text. */
+  rotate?: { lead: string; tail: string };
 }
-const { eyebrow, title, accent, sub, lede, primary, secondary, compact = false, journey } = Astro.props;
+const { eyebrow, title, accent, sub, lede, primary, secondary, compact = false, journey, rotate } = Astro.props;
 const hasPicture = Astro.slots.has("default");
 const long = (title + (accent ?? "")).length > 48;
+import ProblemRotator from "./ProblemRotator.astro";
 ---
 <section class:list={["hero", { "hero-compact": compact, "hero-solo": !hasPicture }]}>
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow">{eyebrow}</span>
-      <h1 class:list={[{ "h1-long": long }]}>{title}{accent && <> <em>{accent}</em></>}</h1>
+      {rotate
+        ? <ProblemRotator tag="h1" class="h1-long" label={title} lead={rotate.lead} tail={rotate.tail} />
+        : <h1 class:list={[{ "h1-long": long }]}>{title}{accent && <> <em>{accent}</em></>}</h1>}
       {sub && <p class="hero-sub">{sub}</p>}
       {lede && <p class="hero-lede">{lede}</p>}
       {(primary || secondary) && (

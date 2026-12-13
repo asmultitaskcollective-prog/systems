@@ -43,6 +43,10 @@ export interface Showcase {
   seoTitle: string;
   description: string;
   h1: string;
+  /** Optional rotating headline (see ProblemRotator); h1 stays the fixed text screen readers hear. */
+  rotate?: { lead: string; tail: string };
+  /** Optional short line under the headline. */
+  sub?: string;
   lede: string;
   problem: string[];
   lifecycle: string[];
@@ -340,18 +344,21 @@ export const SHOWCASES: Showcase[] = [
   {
     slug: "systems-modernisation",
     name: "Business systems modernisation",
-    kicker: "Excel · WhatsApp · CRM migration",
+    kicker: "Migration · lock-in · scattered tools",
     flagship: false,
     summary:
-      "Running on spreadsheets, WhatsApp and an old CRM? We map how the business really works and move it into one system for you, with nothing lost on the way.",
+      "Scattered tools, a CRM nobody uses, or software you're locked into? We map how the business really works and move it into one system for you, with nothing lost on the way.",
     seoTitle: "Business Systems Modernisation and CRM Migration",
     description:
       "Move from spreadsheets and disconnected tools to one working system: discovery, process mapping, clean-up and a careful migration, only where a change is justified.",
-    h1: "From Excel and WhatsApp to one working system. We do the technical part.",
+    h1: "From scattered tools, lock-in or a stalled migration to one working system. We do the technical part.",
+    rotate: { lead: "From", tail: "to one working system." },
+    sub: "We do the technical part.",
     lede:
-      "Plenty of good businesses run on Excel, WhatsApp chats and a CRM nobody fully uses. Owners shouldn't have to become system builders to fix that. We find out how the work really flows, then migrate, rebuild or connect it for you, and we've moved businesses between systems before.",
+      "Plenty of good businesses run on spreadsheets and chat groups, software that no longer fits, or a CRM nobody fully uses. Owners shouldn't have to become system builders to fix that. We find out how the work really flows, then migrate, rebuild or connect it for you, and we've moved a business between systems before.",
     problem: [
-      "Jobs are agreed in WhatsApp and tracked in Excel.",
+      "Jobs are agreed in chats and tracked in spreadsheets.",
+      "You're locked into software that no longer fits.",
       "Key information lives in people's heads.",
       "The current system has features nobody switched on.",
       "Moving to new software feels risky, and nobody has time to do it.",

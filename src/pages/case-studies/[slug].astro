@@ -43,8 +43,10 @@ const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
           <h2 class="h3">Industry</h2>
           <ul><li><a href={`/industries/${industry.slug}/`}>{industry.name}</a></li></ul>
         </>}
-        <h2 class="h3">Further reading</h2>
-        <ul>{c.further.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        {c.further.length > 0 && <>
+          <h2 class="h3">Further reading</h2>
+          <ul>{c.further.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </>}
       </div>
       <a class="btn btn-primary" href="/contact/">Talk about a similar project</a>
     </aside>

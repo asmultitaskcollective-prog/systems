@@ -1,8 +1,6 @@
-import { LIBRARY } from "./site";
-import type { Link } from "./services";
 
-// Short, original ASMC articles. Each answers one question a client asks, and links to
-// the longer note or manual in The Working Library rather than copying it.
+// Short, original ASMC articles. Each answers one question a client asks and points to the
+// related ASMC service. No links out to the portfolio (owner correction, 13 December 2026).
 export interface Insight {
   slug: string;
   title: string;
@@ -13,7 +11,6 @@ export interface Insight {
   lede: string;
   sections: { h: string; p: string[]; list?: string[] }[];
   service: string;
-  further: Link[];
 }
 
 export const INSIGHTS: Insight[] = [
@@ -54,10 +51,6 @@ export const INSIGHTS: Insight[] = [
       },
     ],
     service: "operations-systems",
-    further: [
-      { href: LIBRARY.note("bespoke-glazing-workflow"), label: "The glazing workflow, enquiry to aftercare" },
-      { href: LIBRARY.note("crm-to-erp"), label: "From CRM to ERP" },
-    ],
   },
   {
     slug: "speed-to-lead-first-hour",
@@ -99,10 +92,6 @@ export const INSIGHTS: Insight[] = [
       },
     ],
     service: "speed-to-lead",
-    further: [
-      { href: LIBRARY.marketing, label: "Marketing systems that answer every enquiry" },
-      { href: LIBRARY.note("pipeline-stages-that-lie"), label: "Why pipeline stages lie" },
-    ],
   },
   {
     slug: "gohighlevel-audit-checklist",
@@ -150,11 +139,6 @@ export const INSIGHTS: Insight[] = [
       },
     ],
     service: "gohighlevel",
-    further: [
-      { href: LIBRARY.ghl, label: "GoHighLevel, built around how you sell" },
-      { href: LIBRARY.ghl101, label: "GHL 101: the button-to-button manual (G003)" },
-      { href: LIBRARY.note("system-vs-tool"), label: "System versus tool" },
-    ],
   },
   {
     slug: "zapier-make-or-n8n",
@@ -193,10 +177,5 @@ export const INSIGHTS: Insight[] = [
       },
     ],
     service: "workflow-automation",
-    further: [
-      { href: LIBRARY.automations101, label: "Automations 101 (G006)" },
-      { href: LIBRARY.zapier101, label: "Zapier 101 (G005)" },
-      { href: LIBRARY.note("automation-trap"), label: "The automation trap" },
-    ],
   },
 ];

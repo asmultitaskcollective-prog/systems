@@ -24,6 +24,8 @@ const schema = [service(Astro.site, path, s.name, s.description, s.name, "Trade,
 <PageHero
   eyebrow={`Solution · ${s.kicker}`}
   title={s.h1}
+  rotate={s.rotate}
+  sub={s.sub}
   lede={s.lede}
   primary={{ label: "Book a free call", href: "/contact/" }}
   secondary={{ label: "All solutions", href: "/solutions/" }}

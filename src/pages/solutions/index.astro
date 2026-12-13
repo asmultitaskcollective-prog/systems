@@ -1,4 +1,5 @@
 ---
+import ProblemRotator from "../../components/ProblemRotator.astro";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
@@ -64,8 +65,8 @@ const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Done for you</span>
-      <h2>Running on Excel and WhatsApp? We'll handle the technical part.</h2>
-      <p>Most owners don't want to become system builders, and shouldn't have to. Moving between systems, capturing what your team knows and building custom CRMs are processes we've done many times. AI now speeds up the work, and a person still checks every step.</p>
+      <ProblemRotator label="Stuck with scattered tools, lock-in or a stalled migration? We'll handle the technical part." lead="Stuck with" tail="We'll handle the technical part." />
+      <p>Most owners don't want to become system builders, and shouldn't have to. Moving between systems, capturing what your team knows and building custom CRMs are processes we've done before. AI now speeds up the work, and a person still checks every step.</p>
     </div>
     <div class="card-grid">
       <a class="card" href="/solutions/systems-modernisation/">

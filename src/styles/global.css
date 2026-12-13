@@ -531,3 +531,19 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) { .steps-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .steps-3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Rotating problem headlines (ProblemRotator.astro). All phrases share one grid cell,
+   so the heading keeps the height of the longest one and nothing below it jumps. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.rotator-heading .rotator-lead, .rotator-heading .rotator-tail { display: block; }
+.rotator { display: grid; color: var(--accent); }
+.hero .rotator { color: var(--sky); }
+.rotator-item { grid-area: 1 / 1; opacity: 0; transition: opacity 0.45s ease; }
+.rotator-item.is-on { opacity: 1; }
+.rotator-toggle { margin-top: 0.6rem; padding: 0.2rem 0.6rem; font: inherit; font-size: 0.85rem; color: var(--muted); background: transparent; border: 1px solid var(--line-md); border-radius: 999px; cursor: pointer; }
+.rotator-toggle:hover { color: var(--ink); }
+.rotator-toggle:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+.hero .rotator-toggle { color: rgba(255, 255, 255, 0.75); border-color: rgba(255, 255, 255, 0.3); }
+.hero .rotator-toggle:hover { color: #fff; }
+.hero .rotator-toggle:focus-visible { outline-color: var(--teal); }
+.section-head .rotator-wrap { margin-bottom: 0.75rem; }
