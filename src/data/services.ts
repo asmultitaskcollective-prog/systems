@@ -1,4 +1,3 @@
-import { LIBRARY } from "./site";
 
 export interface QA { q: string; a: string; }
 export interface Link { href: string; label: string; }
@@ -21,7 +20,6 @@ export interface Service {
   tools: string[];
   cases: string[];
   faq: QA[];
-  further: Link[];
 }
 
 export const SERVICES: Service[] = [
@@ -66,11 +64,6 @@ export const SERVICES: Service[] = [
       { q: "Do we have to change CRM?", a: "Usually not. Most CRMs can be made trustworthy with clearer stages, ownership rules and a little automation. We only recommend a move when the system can't model how your work actually runs." },
       { q: "How much does it cost?", a: "Every project is scoped and quoted after a free call, once we know what you have and what needs to change. The quote lists deliverables and boundaries before any work starts." },
     ],
-    further: [
-      { href: LIBRARY.crm, label: "Field guide: CRM pipelines and workflow automation" },
-      { href: LIBRARY.note("pipeline-stages-that-lie"), label: "Note: why pipeline stages lie" },
-      { href: LIBRARY.crmEngine, label: "Manual: the ASMC full-stack CRM engine (G001)" },
-    ],
   },
   {
     slug: "gohighlevel",
@@ -113,11 +106,6 @@ export const SERVICES: Service[] = [
       { q: "Do you run ads or guarantee leads?", a: "No. We build the system that handles leads once they arrive. Ad management and lead volume stay with you or your ad agency, and we're happy to work alongside them." },
       { q: "Do you resell GoHighLevel?", a: "No. You keep your own GoHighLevel subscription and own your account and data. We work inside it with the access you give us." },
     ],
-    further: [
-      { href: LIBRARY.ghl, label: "Field guide: GoHighLevel, built around how you sell" },
-      { href: LIBRARY.ghl101, label: "Manual: GHL 101, button to button (G003)" },
-      { href: LIBRARY.ghlAdmin, label: "Manual: the GHL Admin's Build (G015)" },
-    ],
   },
   {
     slug: "workflow-automation",
@@ -158,12 +146,6 @@ export const SERVICES: Service[] = [
       { q: "Zapier, Make or n8n: which should a small business use?", a: "The one your team can repair. Zapier is the quickest to hand over, Make handles branching and data shaping well, and n8n suits teams that want self-hosting and code. We build in Zapier and Make, and we're still learning n8n, so we'll say so if it's the better fit." },
       { q: "Where does AI fit in?", a: "In drafting and checking, with a person approving anything that is sent or changed. Our own supervised pilot found it useful for preparing work, but not yet reliable enough to run unattended." },
       { q: "What happens when an automation breaks?", a: "It should tell someone. We build failure alerts into each automation and leave a runbook that says what the automation does and how to fix the usual faults." },
-    ],
-    further: [
-      { href: LIBRARY.crm, label: "Field guide: CRM pipelines and workflow automation" },
-      { href: LIBRARY.note("automation-trap"), label: "Note: the automation trap" },
-      { href: LIBRARY.automations101, label: "Manual: Automations 101 (G006)" },
-      { href: LIBRARY.aiAuditLab, label: "Lab demo: AI approval audit guard (synthetic data)" },
     ],
   },
   {
@@ -207,11 +189,6 @@ export const SERVICES: Service[] = [
       { q: "Is automated follow-up allowed?", a: "Yes, with consent. Keep replies to an enquiry separate from marketing, honour opt-outs straight away, and follow the SMS and email rules of each country you market to. We build those rules into the workflows." },
       { q: "Will this get us more leads?", a: "Not directly; it makes sure the leads you already get are answered, booked and counted. We don't promise lead volume." },
     ],
-    further: [
-      { href: LIBRARY.marketing, label: "Field guide: marketing systems that answer every enquiry" },
-      { href: LIBRARY.note("local-seo-beats-national"), label: "Note: local SEO beats national" },
-      { href: LIBRARY.ghlAdmin, label: "Manual: the GHL Admin's Build (G015)" },
-    ],
   },
   {
     slug: "operations-systems",
@@ -252,11 +229,6 @@ export const SERVICES: Service[] = [
       { q: "Can GoHighLevel run the whole job, not just the lead?", a: "It handles enquiries, follow-up, booking and review requests well. Surveys, orders, fitting diaries and remedials usually need a job-management tool beside it, or careful custom design inside it. We'll tell you which suits your business." },
       { q: "What does managed support include?", a: "An agreed monthly scope, in writing: workflow maintenance, small changes, data hygiene checks, reporting, and a summary of what changed. Larger builds are scoped and quoted separately." },
       { q: "Do you do admin work, like answering our customers?", a: "Our focus is the systems. Day-to-day operator cover is something we're exploring with D'Workbench, our job-centred system, which is in an alpha shadow pilot; we'll only offer it once it's proven." },
-    ],
-    further: [
-      { href: LIBRARY.note("handoffs-die-here"), label: "Note: where handoffs die" },
-      { href: LIBRARY.note("crm-to-erp"), label: "Note: from CRM to ERP" },
-      { href: LIBRARY.tradesCrmLab, label: "Lab: trades CRM architecture" },
     ],
   },
 ];

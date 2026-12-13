@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { PAGES } from "../data/pages";
-import { SITE, LIBRARY } from "../data/site";
+import { SITE } from "../data/site";
 
 // llms.txt (https://llmstxt.org): a plain summary for AI answer engines. Same facts as the pages.
 export const GET: APIRoute = ({ site }) => {
@@ -39,7 +39,6 @@ ${group("insight")}
 
 ## Optional
 ${group("product")}
-- [Work with Aaron, on The Working Library](${LIBRARY.work}): Aaron Suarez's personal site, with field guides, manuals and notes behind ASMC's methods.
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

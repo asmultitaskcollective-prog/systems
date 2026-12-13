@@ -108,11 +108,6 @@ const schema = [
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Questions</span><h2>{s.name}: common questions.</h2></div>
     <FaqList items={s.faq} />
-    <div class="further">
-      <h2 class="h3">Go deeper in The Working Library</h2>
-      <p>Aaron's longer notes and manuals on this topic, free to read.</p>
-      <ul>{s.further.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-    </div>
   </div>
 </section>
 

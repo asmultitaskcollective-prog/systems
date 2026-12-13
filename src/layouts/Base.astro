@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { SITE, NAV, LIBRARY } from "../data/site";
+import { SITE, NAV } from "../data/site";
 import { pageMeta, ogKey, UNLISTED } from "../data/pages";
 import { SERVICES } from "../data/services";
 import { INDUSTRIES } from "../data/industries";
@@ -120,7 +120,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32" loading="lazy"><span><strong>AS Multi-Task Collective</strong><small>ASMC</small></span></a>
-      <p>{SITE.tagline} A small practice led by <a href={LIBRARY.about}>Aaron Suarez</a>.</p>
+      <p>{SITE.tagline} A small practice led by <a href="/about/">Aaron Suarez</a>.</p>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p>{SITE.location} · {SITE.hours}</p>
       <p><a href={SITE.facebook} rel="me">ASMC on Facebook</a> · <a href={SITE.linkedin} rel="me">LinkedIn</a></p>
@@ -147,12 +147,6 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
         <li><a href="/contact/">Book a free call</a></li>
         <li><a href="/health-check/">Free systems health check</a></li>
         <li><a href="/insights/">Insights</a></li>
-      </ul>
-      <h2>The Working Library</h2>
-      <ul>
-        <li><a href={LIBRARY.work}>Work with Aaron</a></li>
-        <li><a href={LIBRARY.ghl101}>GHL 101 manual</a></li>
-        <li><a href={LIBRARY.notes}>Field notes</a></li>
       </ul>
     </div>
   </div>

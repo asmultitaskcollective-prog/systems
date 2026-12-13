@@ -1,5 +1,4 @@
-import { LIBRARY } from "./site";
-import type { QA, Link } from "./services";
+import type { QA } from "./services";
 
 export interface Industry {
   slug: string;
@@ -15,7 +14,6 @@ export interface Industry {
   services: string[];
   cases: string[];
   faq: QA[];
-  further: Link[];
 }
 
 export const INDUSTRIES: Industry[] = [
@@ -58,11 +56,6 @@ export const INDUSTRIES: Industry[] = [
       { q: "How do you move a trade business to a new CRM?", a: "Stage by stage: quote flows, job stages and files first, then statuses, task owners and exceptions, with checks before anything old is switched off." },
       { q: "Which countries do you work in?", a: "Our trade work so far has been in the UK and the US, and we're glad to welcome Australian businesses too. We're based in the Philippines, so our day overlaps with Australian hours, and we cover UK or US hours by arrangement." },
     ],
-    further: [
-      { href: LIBRARY.tradesCrmLab, label: "Lab: trades CRM architecture" },
-      { href: LIBRARY.note("bespoke-glazing-workflow"), label: "Note: the glazing workflow, enquiry to aftercare" },
-      { href: LIBRARY.dworkbenchManual, label: "Manual: D'Workbench, the job-centred ERP build (G019)" },
-    ],
   },
   {
     slug: "property-rentals",
@@ -102,9 +95,6 @@ export const INDUSTRIES: Industry[] = [
       { q: "Do you work with letting businesses outside the UK?", a: "Our rentals work so far has been in the UK. We welcome US and Australian letting businesses too, and build in the consent and messaging rules that apply where you are." },
       { q: "Do you run the ads that bring landlords in?", a: "No. We build the system that captures, answers and tracks enquiries, and report on where they came from. Ads stay with you or your ad agency." },
     ],
-    further: [
-      { href: LIBRARY.note("local-seo-beats-national"), label: "Note: local SEO beats national" },
-    ],
   },
   {
     slug: "home-services",
@@ -142,10 +132,6 @@ export const INDUSTRIES: Industry[] = [
       { q: "Is GoHighLevel a good fit for a home-service business?", a: "Often, yes. It is strong at the parts home services depend on: instant replies, missed-call text-back, booking, reminders, review requests and repeat-service campaigns. Dispatch-heavy businesses may still need a field-service tool beside it." },
       { q: "Have you worked with home-service businesses before?", a: "Our client work so far is in home improvement, trades and property rentals. Home services use the same building blocks, and we're open about that on every call." },
       { q: "Can you set up review requests?", a: "Yes: an automated request after a completed job, sent only to customers who have agreed to hear from you. We don't write, buy or filter reviews." },
-    ],
-    further: [
-      { href: LIBRARY.marketing, label: "Field guide: marketing systems that answer every enquiry" },
-      { href: LIBRARY.note("local-seo-beats-national"), label: "Note: local SEO beats national" },
     ],
   },
 ];

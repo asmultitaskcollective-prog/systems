@@ -5,7 +5,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import FaqList from "../components/FaqList.astro";
-import { LIBRARY, SITE } from "../data/site";
+import { SITE } from "../data/site";
 import { faqPage } from "../lib/seo";
 
 const qa = [
@@ -24,7 +24,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
   accent="on the right job."
   lede="D'Workbench is the job-centred system ASMC is building for trade businesses: a shared inbox and CRM where every conversation lands on its customer and job, with an AI assistant that works inside it under your rules. It's an alpha, being tested quietly alongside real trade work."
   primary={{ label: "Ask for a demo on practice data", href: "#demo" }}
-  secondary={{ label: "Read the alpha case study", href: LIBRARY.note("dworkbench-shadow-pilot") }}
+  secondary={{ label: "Read the case study", href: "/case-studies/dworkbench-erp/" }}
 >
   <figure class="shot">
     <img src="/screens/inbox.jpg" width="1440" height="860" alt="D'Workbench Conversations: an inbox of customer conversations on the left, an email from a letting agent about survey access open on the right, with its job, status and attachments." loading="eager" fetchpriority="high">
@@ -121,7 +121,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
       <h2>A walkthrough on practice data.</h2>
       <p>We share a screen on the practice workspace (nothing of yours is needed) and walk through an enquiry, a supplier email and a customer chasing a date. Email us to arrange one.</p>
       <p><a class="btn btn-primary" href={mail}>Email to ask for a demo</a></p>
-      <p class="fine">Or write to {SITE.email}. The build manual is public: <a href={LIBRARY.dworkbenchManual}>D'Workbench, the job-centred ERP build (G019)</a>.</p>
+      <p class="fine">Or write to {SITE.email}.</p>
     </div>
     <div>
       <h2 class="h2">Questions</h2>

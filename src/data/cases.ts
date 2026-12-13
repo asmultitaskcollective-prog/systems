@@ -1,4 +1,3 @@
-import { LIBRARY } from "./site";
 import type { Link } from "./services";
 
 // Case studies. Clients are never named, and nothing here should let a past client
@@ -62,10 +61,7 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["gohighlevel", "speed-to-lead"],
     industry: "trades-home-improvement",
-    further: [
-      { href: LIBRARY.ghlAdmin, label: "Manual: the GHL Admin's Build (G015)" },
-      { href: LIBRARY.ghl101, label: "Manual: GHL 101 (G003)" },
-    ],
+    further: [],
   },
   {
     slug: "uk-property-rentals",
@@ -102,7 +98,7 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["gohighlevel", "speed-to-lead"],
     industry: "property-rentals",
-    further: [{ href: LIBRARY.note("local-seo-beats-national"), label: "Note: local SEO beats national" }],
+    further: [],
   },
   {
     slug: "uk-glazing-installer",
@@ -140,7 +136,7 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["crm-implementation", "operations-systems"],
     industry: "trades-home-improvement",
-    further: [{ href: LIBRARY.note("admin-reliable-operations"), label: "Note: the ownership method behind it" }],
+    further: [],
   },
   {
     slug: "uk-installer-migrations",
@@ -176,7 +172,7 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["crm-implementation", "gohighlevel"],
     industry: "trades-home-improvement",
-    further: [{ href: LIBRARY.ghlAdmin, label: "Manual: the GHL Admin's Build (G015)" }],
+    further: [],
   },
   {
     slug: "payments-knowledge-base",
@@ -211,7 +207,7 @@ export const CASES: CaseStudy[] = [
       "New starters learn from written guides instead of relying on one person.",
     ],
     services: ["operations-systems"],
-    further: [{ href: LIBRARY.note("structured-data-before-ai"), label: "Note: structured data before AI" }],
+    further: [],
   },
   {
     slug: "dworkbench-erp",
@@ -245,7 +241,7 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["operations-systems", "crm-implementation"],
     industry: "trades-home-improvement",
-    further: [{ href: "/dworkbench/", label: "About D'Workbench" }, { href: LIBRARY.dworkbenchManual, label: "Manual: the job-centred ERP (G019)" }],
+    further: [{ href: "/dworkbench/", label: "About D'Workbench" }],
   },
   {
     slug: "speed-to-lead-demo",
@@ -280,7 +276,7 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["speed-to-lead", "gohighlevel"],
     industry: "trades-home-improvement",
-    further: [{ href: LIBRARY.note("pipeline-stages-that-lie"), label: "Note: why pipeline stages lie" }],
+    further: [],
   },
   {
     slug: "ai-operations-pilot",
@@ -314,10 +310,7 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["workflow-automation", "operations-systems"],
     industry: "trades-home-improvement",
-    further: [
-      { href: LIBRARY.aiAuditLab, label: "Lab demo: AI approval audit guard (synthetic data)" },
-      { href: LIBRARY.note("structured-data-before-ai"), label: "Note: structured data before AI" },
-    ],
+    further: [],
   },
 ];
 
