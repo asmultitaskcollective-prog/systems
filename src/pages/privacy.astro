@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import { SITE } from "../data/site";
+import { GHL, SITE } from "../data/site";
 ---
 <Base path="/privacy/" crumbs={[{ name: "Privacy", path: "/privacy/" }]}>
 <PageHero compact eyebrow="Privacy" title="Privacy policy" lede="How AS Multi-Task Collective (ASMC) handles the information you send through this website. Last updated eleven December 2026." />
@@ -12,7 +12,9 @@ import { SITE } from "../data/site";
     <h2>What we collect</h2>
     <p>Only what you choose to send us through the contact form, the booking calendar, the health check or by email: usually your name, email address, phone number, business name, and what you tell us about your business.</p>
     <h2>How it's collected and stored</h2>
-    <p>Our forms, health check and booking calendar are provided by GoHighLevel (also known as LeadConnector), the CRM we use to run ASMC. What you submit is stored in ASMC's own GoHighLevel account. GoHighLevel's servers may be outside your country; it acts as our service provider and processes the data on our behalf.</p>
+    {GHL.contactForm || GHL.bookingCalendar || GHL.healthCheck
+      ? <p>Our forms, health check and booking calendar are provided by GoHighLevel (also known as LeadConnector), the CRM we use to run ASMC. What you submit is stored in ASMC's own GoHighLevel account. GoHighLevel's servers may be outside your country; it acts as our service provider and processes the data on our behalf.</p>
+      : <p>Consultation requests, health-check requests and other enquiries reach us by email. What you send is kept in ASMC's email account, which is provided by Google, and in ASMC's own client records. Google's servers may be outside your country; it acts as our service provider and processes the data on our behalf.</p>}
     <h2>The free trade estimator</h2>
     <p>The estimator runs in your browser. The prices, measurements, sketches, business details and customer details you enter are saved in your browser's local storage so they're there next time, and the PDF is made in your browser. None of that is sent to ASMC. You can clear it at any time by clearing this site's data in your browser.</p>
     {import.meta.env.PUBLIC_ESTIMATOR_LEAD_URL
@@ -30,7 +32,7 @@ import { SITE } from "../data/site";
     <h2>Your rights</h2>
     <p>You can ask to see the information we hold about you, correct it, delete it, or object to how we use it. Email us and we'll respond promptly. Depending on where you are, you may also complain to your data protection authority, such as the Information Commissioner's Office in the UK or the National Privacy Commission in the Philippines.</p>
     <h2>Cookies</h2>
-    <p>We count visits with Cloudflare Web Analytics, which doesn't use cookies and doesn't identify you: it records things like which pages are viewed and the country, not who you are. The pages of this website don't use advertising or analytics cookies. The embedded GoHighLevel form, health check and calendar may set cookies they need to work, such as remembering what you've typed.</p>
+    <p>We count visits with Cloudflare Web Analytics, which doesn't use cookies and doesn't identify you: it records things like which pages are viewed and the country, not who you are. The pages of this website don't use advertising or analytics cookies.{GHL.contactForm || GHL.bookingCalendar || GHL.healthCheck ? " The embedded GoHighLevel form, health check and calendar may set cookies they need to work, such as remembering what you've typed." : ""}</p>
     <h2>Changes</h2>
     <p>If we change how we handle your information, we'll update this page and the date at the top.</p>
   </div>

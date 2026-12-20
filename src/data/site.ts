@@ -25,19 +25,23 @@ export const SITE = {
 };
 
 
-// GoHighLevel embeds. The ASMC sub-account's form, survey and calendar are being set up
-// in GoHighLevel (see docs/GHL-BUILD-GUIDE.md). Paste each widget URL here when it exists;
-// until then the page shows a plain-email fallback rather than a fake form.
+// GoHighLevel embeds. ASMC does not run on GoHighLevel (trial ended December 2026), so the
+// three widget URLs are empty and each page shows the plain-email fallback in GhlEmbed.astro.
+// To switch the widgets back on, paste the URLs here (docs/GHL-BUILD-GUIDE.md). The ones used
+// during the trial were:
+//   contactForm     https://api.leadconnectorhq.com/widget/form/2tJYr6JwlXPGCkuDjx80?enquiry_type=Project
+//   bookingCalendar https://api.leadconnectorhq.com/widget/booking/ep9EV9maJ3E3BDfhU3hb
+//   healthCheck     https://api.leadconnectorhq.com/widget/form/kuM1iuvVYNGwc98RGnkJ
 export const GHL = {
   // "Work with me - Enquiry" form; enquiry_type=Project pre-selects a project enquiry.
-  contactForm: "https://api.leadconnectorhq.com/widget/form/2tJYr6JwlXPGCkuDjx80?enquiry_type=Project",
+  contactForm: "",
   contactFormHeight: 640,
   // "Discovery call" calendar, 30 minutes.
-  bookingCalendar: "https://api.leadconnectorhq.com/widget/booking/ep9EV9maJ3E3BDfhU3hb",
+  bookingCalendar: "",
   bookingCalendarHeight: 720,
   // Stand-in until a health-check survey is built: the form GoHighLevel names "ASMC Pilot
   // Application" (visitors never see that name). Swap in the survey URL when it exists.
-  healthCheck: "https://api.leadconnectorhq.com/widget/form/kuM1iuvVYNGwc98RGnkJ",
+  healthCheck: "",
   healthCheckHeight: 900,
   embedScript: "https://link.msgsndr.com/js/form_embed.js",
 };
