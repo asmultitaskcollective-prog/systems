@@ -97,8 +97,8 @@ function mount(root) {
     row.append(...children);
     root.append(row);
   }
-  function heading(value, context = "") {
-    const group = text("div", "", "quiz-question");
+  function heading(value, context = "", progress = "") {
+    const group = text("div", "", progress ? "quiz-question quiz-question-focus" : "quiz-question");
     const title = text("h2", value);
     title.tabIndex = -1;
     if (context) {
@@ -106,6 +106,18 @@ function mount(root) {
       contextLabel.id = "quiz-question-context";
       title.setAttribute("aria-describedby", contextLabel.id);
       group.append(contextLabel);
+    }
+    if (progress) {
+      const meta = text("p", progress, "quiz-meta");
+      meta.id = "quiz-question-progress";
+      title.setAttribute("aria-describedby", context ? "quiz-question-context quiz-question-progress" : meta.id);
+      if (context) {
+        const lead = text("div", "", "quiz-question-lead");
+        lead.append(group.firstChild, meta);
+        group.append(lead);
+      } else {
+        group.append(meta);
+      }
     }
     group.append(title);
     root.append(group);
@@ -217,11 +229,10 @@ function mount(root) {
     const item = profile ? QUIZ.profile[step.i] : chapter.play[step.q];
     const previous = profile ? state.profile[step.i] : (state.picks[step.id]?.q === step.q ? state.picks[step.id]?.a : null);
     const count = progress.question;
-    if (count) {
-      const label = count.setup ? "Setup question " : "Question ";
-      root.append(text("p", label + count.n + " of " + count.of + " in " + phase.name, "quiz-meta"));
-    }
-    heading(item.q, profile ? "Your business at a glance" : chapter.label);
+    const positionLabel = count
+      ? (count.setup ? "Setup question " : "Question ") + count.n + " of " + count.of + " in " + phase.name
+      : "";
+    heading(item.q, profile ? "Your business at a glance" : chapter.label, positionLabel);
     const list = text("ul", "", "quiz-answers");
     item.answers.forEach((option, i) => {
       const li = text("li", "");
@@ -237,10 +248,14 @@ function mount(root) {
         }
         next();
       }, "quiz-answer");
+      const marker = text("span", String.fromCharCode(65 + i), "quiz-choice-mark");
+      marker.setAttribute("aria-hidden", "true");
+      const copy = text("span", option.label, "quiz-choice-copy");
       if (i === previous) {
         button.setAttribute("data-selected", "");
-        button.prepend(text("span", "Your previous answer: ", "quiz-selected"));
+        copy.prepend(text("span", "Previous answer: ", "quiz-selected"));
       }
+      button.replaceChildren(marker, copy);
       li.append(button);
       list.append(li);
     });
