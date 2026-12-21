@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import { SHOWCASES, STATUS, PLATFORM_MATRIX, type Status } from "../../data/showcases";
+import PlatformMark from "../../components/PlatformMark.astro";
 import { itemList } from "../../lib/seo";
 
 const flagship = SHOWCASES.find((s) => s.flagship)!;
@@ -138,9 +139,15 @@ const schema = [itemList(Astro.site, "/solutions/", SHOWCASES.map((s) => ({ name
           {PLATFORM_MATRIX.map((r) => (
             <tr>
               <th scope="row">{r.layer}</th>
-              <td>{r.flagship || <span class="none">None yet</span>}</td>
-              <td>{r.used || <span class="none">None yet</span>}</td>
-              <td>{r.researched || <span class="none">None yet</span>}</td>
+              {[r.flagship, r.used, r.researched].map((platforms) => (
+                <td>
+                  {platforms.length ? (
+                    <ul class="platform-table-list" role="list">
+                      {platforms.map((name) => <li><PlatformMark name={name} compact /></li>)}
+                    </ul>
+                  ) : <span class="none">None yet</span>}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>

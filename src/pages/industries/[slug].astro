@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { ind } = Astro.props as { ind: Industry };
 const path = `/industries/${ind.slug}/`;
 const schema = [
-  service(Astro.site, path, `CRM and automation for ${ind.name.toLowerCase()} businesses`, ind.description, "CRM and workflow automation", `${ind.name} businesses`),
+  service(Astro.site, path, ind.seoTitle, ind.description, "CRM and workflow automation", ind.name),
   faqPage(Astro.site, path, ind.faq),
 ];
 ---
@@ -46,8 +46,8 @@ const schema = [
       <ul class="check">{ind.builds.map((b) => <li>{b}</li>)}</ul>
     </div>
     <div>
-      <span class="eyebrow">Our experience</span>
-      <h2 class="h2">Relevant experience</h2>
+      <span class="eyebrow">{ind.evidenceHeading ? "Illustrative setup" : "Our experience"}</span>
+      <h2 class="h2">{ind.evidenceHeading ?? "Relevant experience"}</h2>
       <p class="body">{ind.evidence}</p>
       <div class="mini-cases">
         {ind.cases.map((slug) => {

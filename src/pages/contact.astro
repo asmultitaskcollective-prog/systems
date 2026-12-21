@@ -1,25 +1,31 @@
 ---
-// One job: book a call. The calendar gets the full width (about 1,100px), where GoHighLevel's
-// booking widget switches to its three-column layout and fits on one screen. Email and the
-// health check sit on one line underneath for anyone not ready to book.
+// Booking uses the configured calendar, or the studio email link when the calendar is off.
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import GhlEmbed from "../components/GhlEmbed.astro";
-import { SITE } from "../data/site";
+import { GHL, SITE } from "../data/site";
 ---
 <Base path="/contact/" crumbs={[{ name: "Contact", path: "/contact/" }]}>
 <PageHero
   compact
   eyebrow="Contact"
-  title="Book a consultation"
-  lede="A 30-minute video consultation to review your current systems and how enquiries and jobs move through your business. Consultations are available in UK, US and Australian business hours."
-/>
+  title={GHL.bookingCalendar ? "Book a consultation" : "Request a consultation"}
+  lede="Tell us where enquiries or jobs get stuck. We’ll use the 30-minute video consultation to look at how that part of your business works today. Calls are available in UK, US and Australian business hours."
+  primary={GHL.bookingCalendar
+    ? { label: "View available times", href: "#book" }
+    : { label: "Request by email", href: "mailto:" + SITE.email + "?subject=Consultation%20request" }}
+>
+  <figure class="editorial-photo">
+    <img src="/images/asmc-consultation.webp" width="1200" height="800" decoding="async" alt="Two business professionals discussing a plan across a table." />
+    <figcaption>Illustrative consultation scene</figcaption>
+  </figure>
+</PageHero>
 <section class="section contact-book" id="book">
   <div class="wrap contact-cal">
     <GhlEmbed kind="booking" title="Book a consultation with ASMC" subject="Consultation request" />
     <p class="contact-alt">
-      Prefer to write? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-      Or <a href="/health-check/">request a systems health check</a>.
+      {GHL.bookingCalendar && <>Prefer to write? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. </>}
+      Want a written starting point instead? <a href="/health-check/">Request a systems health check</a>.
     </p>
   </div>
 </section>

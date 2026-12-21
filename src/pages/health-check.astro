@@ -4,6 +4,9 @@ import PageHero from "../components/PageHero.astro";
 import GhlEmbed from "../components/GhlEmbed.astro";
 import FaqList from "../components/FaqList.astro";
 import { faqPage, service } from "../lib/seo";
+import { GHL } from "../data/site";
+
+const hasQuestionnaire = Boolean(GHL.healthCheck);
 
 const areas = [
   { name: "Enquiry capture", q: "Do all your enquiry sources land in one place, tagged with where they came from?" },
@@ -17,9 +20,11 @@ const areas = [
 ];
 const qa = [
   { q: "Is there a charge?", a: "No. The health check is free and carries no obligation." },
-  { q: "Do you need access to our CRM?", a: "No. The health check works from your answers alone. Nothing in your systems is touched." },
+  { q: "Do you need access to our CRM?", a: "No. The health check works from what you tell us. Nothing in your systems is touched." },
   { q: "What do we receive?", a: "A written review that identifies where enquiries and jobs are most likely to stall in your current setup, and the improvements we would prioritise." },
-  { q: "What happens to our answers?", a: "They're stored in ASMC's CRM so we can reply, and used only for that. See the privacy policy for details." },
+  { q: "What happens to the information we share?", a: hasQuestionnaire
+    ? "We use your answers to prepare the review and follow up. See the privacy policy for how we handle your information."
+    : "Your request reaches our studio inbox. We use what you send to respond and prepare the review. See the privacy policy for how we handle your information." },
 ];
 const path = "/health-check/";
 const schema = [
@@ -31,8 +36,10 @@ const schema = [
 <PageHero
   eyebrow="Free assessment"
   title="Business systems health check"
-  lede="Answer a short set of questions about how enquiries, follow-up and jobs run in your business. We review your answers and reply in writing with the areas we would improve first."
-  primary={{ label: "Start the health check", href: "#check" }}
+  lede={hasQuestionnaire
+    ? "Answer a short set of questions about how enquiries, follow-up and jobs run in your business. We reply in writing with the areas we would improve first."
+    : "Email us your business name and one place where an enquiry or job gets stuck. We reply in writing with the areas we would improve first."}
+  primary={{ label: hasQuestionnaire ? "Start the health check" : "Request by email", href: "#check" }}
 >
   <div class="pattern-card">
     <span class="eyebrow">You get</span>
@@ -46,7 +53,7 @@ const schema = [
 </PageHero>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">What we look at</span><h2>What the health check covers</h2><p>The questions follow a job from first enquiry to payment across eight areas of your business systems.</p></div>
+    <div class="section-head"><span class="eyebrow">What we look at</span><h2>What the health check covers</h2><p>These are the eight areas we look at, from the first enquiry to payment.</p></div>
     <ol class="areas">
       {areas.map((a) => <li><h3>{a.name}</h3><p>{a.q}</p></li>)}
     </ol>
@@ -54,8 +61,9 @@ const schema = [
 </section>
 <section class="section tint" id="check">
   <div class="wrap narrow">
-    <div class="section-head"><span class="eyebrow">The health check</span><h2>Start the health check</h2><p>It takes a few minutes to complete.</p></div>
+    <div class="section-head"><span class="eyebrow">The health check</span><h2>{hasQuestionnaire ? "Start the health check" : "Request a health check by email"}</h2><p>{hasQuestionnaire ? "Tell us how enquiries and jobs move through your business." : "Start with one example, such as a quote that went quiet or a job waiting on a handoff."}</p></div>
     <GhlEmbed kind="health" title="ASMC business systems health check" subject="Systems health check" />
+    <p>Prefer to explore at your own pace? <a href="/business-needs/">Try the business systems quiz</a> for a plan you can save and use with your team.</p>
   </div>
 </section>
 <section class="section">

@@ -11,6 +11,7 @@ export interface Industry {
   path: { stage: string; risk: string }[];
   builds: string[];
   evidence: string;
+  evidenceHeading?: string;
   services: string[];
   cases: string[];
   faq: QA[];
@@ -132,6 +133,70 @@ export const INDUSTRIES: Industry[] = [
       { q: "Is GoHighLevel suitable for a home-service business?", a: "In most cases, yes. It covers the core requirements: instant replies, missed-call text-back, booking, reminders, review requests and repeat-service campaigns. Businesses with complex dispatch can integrate a field-service tool alongside it." },
       { q: "Which home-service businesses do you support?", a: "Cleaning, HVAC, plumbing, electrical, pest control, landscaping and gardening businesses, and other service companies that book visits and rely on repeat customers. Each system is built on the CRM, booking and automation methods ASMC uses for trade and home-improvement businesses." },
       { q: "Can you set up review requests?", a: "Yes. An automated request is sent after a completed job to customers who have agreed to hear from you, with a link to your chosen review platform." },
+    ],
+  },
+  {
+    slug: "dental-practices",
+    name: "Dental practices",
+    seoTitle: "Dental Enquiry and Appointment Workflows",
+    description: "Connect new dental enquiries, appointment requests and reception follow-up so each enquiry has an owner and the practice can see what still needs attention.",
+    h1: "Turn dental enquiries into booked appointments",
+    lede: [
+      "Give reception one view of new enquiries, appointment requests and follow-up. Each enquiry has an owner, from first contact until the practice confirms the appointment.",
+      "Start with the administrative steps around an appointment: who replies, when reception takes over, and what gets checked if someone has not confirmed.",
+    ],
+    trades: ["Dental practices", "Reception teams", "Appointment coordinators"],
+    path: [
+      { stage: "Enquiry", risk: "Route the request to the right reception team." },
+      { stage: "Reply", risk: "Assign an owner and show when the next reply is due." },
+      { stage: "Booking", risk: "Hand the request to the practice’s booking process." },
+      { stage: "Confirmation", risk: "Make pending or confirmed appointments visible to reception." },
+    ],
+    builds: [
+      "One reception queue for enquiries and appointment requests",
+      "A named owner and next action for unanswered enquiries",
+      "A handoff into the practice’s existing booking process",
+      "A report showing incoming enquiries and appointments still waiting on confirmation",
+    ],
+    evidenceHeading: "Example workflow",
+    evidence: "A sample reception workflow shows three statuses: new enquiry, awaiting confirmation and booked. Reception owns the next step in each status. Clinical records stay in the practice’s own system.",
+    services: ["speed-to-lead", "crm-implementation", "workflow-automation"],
+    cases: [],
+    faq: [
+      { q: "Can you work around our existing booking process?", a: "Yes. We map how reception receives, assigns and confirms appointments, then scope the tools and handoff around that process." },
+      { q: "What can the reception team track?", a: "New enquiries, the person responsible for the next action, outstanding replies, and whether an appointment has been confirmed." },
+    ],
+  },
+  {
+    slug: "retail",
+    name: "Retail",
+    seoTitle: "Retail Order, Inventory and Fulfilment Workflows",
+    description: "Connect retail orders, stock and fulfilment across online and in-store sales, with clear ownership for stock discrepancies, delays and returns.",
+    h1: "Keep orders, stock and fulfilment in sync",
+    lede: [
+      "Keep orders, stock and fulfilment in sync as you sell online and in store. Give the team one way to spot orders waiting to ship, mismatched stock and returns that need a decision.",
+      "Map where stock is counted, which system owns that number, and who acts when an order, delivery or return changes it.",
+    ],
+    trades: ["Online retailers", "In-store retailers", "Multi-channel shops"],
+    path: [
+      { stage: "Order", risk: "Capture each order once and keep its source." },
+      { stage: "Stock", risk: "Flag mismatches where the team can resolve them." },
+      { stage: "Fulfilment", risk: "Give orders waiting to ship a named owner." },
+      { stage: "Returns", risk: "Tie returns and stock adjustments to the original order." },
+    ],
+    builds: [
+      "Order and stock mapping across sales channels",
+      "A shared queue for fulfilment, dispatch and delivery exceptions",
+      "A written returns and stock-adjustment process",
+      "Reports on orders waiting to ship and discrepancies to resolve",
+    ],
+    evidenceHeading: "Example workflow",
+    evidence: "A sample stock workflow follows an online order through allocation, dispatch and a return, with an owner for each exception. Our dedicated Shopify Grimoire is in development.",
+    services: ["workflow-automation", "operations-systems", "crm-implementation"],
+    cases: [],
+    faq: [
+      { q: "Where do you start with an order or stock workflow?", a: "We identify where orders originate, which system owns stock, and who handles exceptions across fulfilment and returns." },
+      { q: "Can this work with our existing shop and stock tools?", a: "We review the systems you use now and scope the connections, checks and reporting around their supported capabilities." },
     ],
   },
 ];

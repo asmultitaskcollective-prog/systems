@@ -22,7 +22,7 @@ const core: PageMeta[] = [
     path: "/",
     title: "Business Systems, CRM and Automation for Service Businesses",
     description:
-      "ASMC designs, builds and connects business systems: CRM and GoHighLevel implementation, automation, marketing infrastructure, migration and reporting for service businesses in the UK, US and Australia.",
+      "ASMC builds CRM and workflow systems for trades and service businesses, from quote follow-up and job handoffs to reporting and getting paid.",
     og: { kicker: "Business systems and technical implementation", title: "Connected systems. Automated workflows. Better-run businesses." },
     section: "core",
     priority: 1,
@@ -58,7 +58,7 @@ const core: PageMeta[] = [
     path: "/industries/",
     title: "Industries: Home Improvement, Trades, Rentals and Home Services",
     description:
-      "Industry-specific CRM and automation solutions for trades and home improvement, property rentals and home services in the UK, the US and Australia.",
+      "CRM and workflow solutions for trades, property rentals, home services, dental practices and retail businesses in the UK, US and Australia.",
     og: { kicker: "Industries", title: "Industry-specific solutions" },
     section: "core",
     priority: 0.8,
@@ -100,6 +100,14 @@ const core: PageMeta[] = [
     priority: 0.6,
   },
   {
+    path: "/business-needs/",
+    title: "What Does My Business Need? Free Systems Quiz",
+    description: "Take ASMC's free small business systems quiz. Get practical recommendations for finding customers, managing enquiries and jobs, taking payment and running your team.",
+    og: { kicker: "Free business systems quiz", title: "What does your business need?" },
+    section: "tool",
+    priority: 0.75,
+  },
+  {
     path: "/health-check/",
     title: "Free Business Systems Health Check",
     description:
@@ -112,7 +120,7 @@ const core: PageMeta[] = [
     path: "/contact/",
     title: "Contact ASMC and Book a Consultation",
     description:
-      "Book a consultation with ASMC about your CRM, GoHighLevel account, automation, migration or operations systems.",
+      "Contact ASMC about stalled enquiries, quoting or job handoffs, or request a consultation on your CRM and operations systems.",
     og: { kicker: "Contact", title: "Book a consultation" },
     section: "core",
     priority: 0.8,

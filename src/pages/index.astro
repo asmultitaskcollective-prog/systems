@@ -4,12 +4,14 @@ import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import FaqList from "../components/FaqList.astro";
 import Testimonials from "../components/Testimonials.astro";
+import PlatformMark from "../components/PlatformMark.astro";
+import { homePlatforms } from "../data/platform-logos";
 import { CATALOGUE } from "../data/catalogue";
 import { INDUSTRIES } from "../data/industries";
 import { CASES } from "../data/cases";
 import { SHOWCASES } from "../data/showcases";
 import { HOME_FAQ } from "../data/faq";
-import { SITE } from "../data/site";
+import { GHL } from "../data/site";
 import { faqPage, itemList } from "../lib/seo";
 
 const flow = [
@@ -26,8 +28,8 @@ const process = [
   { name: "Documentation and training", detail: "SOPs and guides for the people who run the system." },
   { name: "Technical management", detail: "Maintenance and continued development, if agreed." },
 ];
-const ecosystem = ["Salesforce", "Keap", "n8n", "Zapier", "Make", "Google Apps Script", "Looker Studio", "Google Analytics 4", "Meta lead forms", "Supabase", "Excel", "Google Sheets", "Xero", "Notion"];
-const proof = CASES.slice(0, 3);
+const glazingCase = CASES.find((c) => c.slug === "uk-glazing-installer")!;
+const proof = CASES.filter((c) => c.slug !== glazingCase.slug).slice(0, 3);
 const schema = [
   faqPage(Astro.site, "/", HOME_FAQ),
   itemList(Astro.site, "/", CATALOGUE.map((s) => ({ name: s.name, path: s.href }))),
@@ -35,13 +37,12 @@ const schema = [
 ---
 <Base path="/" schema={schema}>
 <PageHero
-  eyebrow={SITE.disciplines}
-  title="Connected systems. Automated workflows."
-  accent="Better-run businesses."
+  eyebrow="CRM and operations for trades and service businesses"
+  title="Keep quotes and jobs moving."
   sub="Every enquiry answered. Every job followed through."
-  lede="We design, build and connect the systems behind your business, from customer acquisition and CRM to daily operations, reporting and automation. GoHighLevel is our flagship platform for service businesses. We also work across the CRM, automation, finance and reporting tools you already use."
-  primary={{ label: "Explore our solutions", href: "/solutions/" }}
-  secondary={{ label: "Book a consultation", href: "/contact/" }}
+  lede="See who owns the next step, which quotes need a follow-up and which jobs are waiting on the office, a supplier or the field team. We build that visibility into the tools you already use, or set up a CRM if you need one."
+  primary={{ label: "Tell us where work gets stuck", href: "/contact/" }}
+  secondary={{ label: "See the glazing case study", href: "/case-studies/uk-glazing-installer/" }}
   journey={["Enquiry", "Follow-up", "Booked", "Paid"]}
 >
   <figure class="panel" aria-label="Example: a CRM's exceptions list on a weekday morning">
@@ -53,9 +54,25 @@ const schema = [
       <li><span class="dot dot-blue"></span><div>Survey booked from the reply link<small>follow-up sequence stopped</small></div><span class="tag">booked</span></li>
       <li><span class="dot dot-green"></span><div>Job installed, invoice paid<small>review request queued</small></div><span class="tag">done</span></li>
     </ul>
-    <figcaption class="panel-foot">Demonstration data. Every record has <b>one owner and one dated next step.</b></figcaption>
+    <figcaption class="panel-foot">Demonstration data. The list shows what needs attention and what moves next.</figcaption>
   </figure>
 </PageHero>
+
+<section class="section tint" id="featured-work" aria-labelledby="featured-work-title">
+  <div class="wrap about-teaser">
+    <div>
+      <span class="eyebrow">Delivered project · UK glazing installer</span>
+      <h2 id="featured-work-title">One owner and one dated next step for every live job</h2>
+      <p>Enquiries moved through survey, quoting, supplier orders and fitting. We set up clear handoffs so the office could see what needed attention and who was picking it up.</p>
+      <p class="more-link"><a href={`/case-studies/${glazingCase.slug}/`}>Read the glazing operations case study <span aria-hidden="true">→</span></a></p>
+    </div>
+    <ul class="principles">
+      <li><b>Job ownership:</b> one person and one dated next step on every live job.</li>
+      <li><b>Handoffs:</b> a short procedure for passing work from one stage to the next.</li>
+      <li><b>Daily visibility:</b> an end-of-day summary of what moved, what was waiting and what was overdue.</li>
+    </ul>
+  </div>
+</section>
 
 <section class="facts" aria-label="ASMC at a glance">
   <div class="wrap">
@@ -103,8 +120,15 @@ const schema = [
       ))}
       <a class="card card-accent" href="/health-check/">
         <h3>Systems health check</h3>
-        <p>Answer a short set of questions about how enquiries and jobs move through your business. We reply in writing with the areas we'd improve first.</p>
+        <p>{GHL.healthCheck
+          ? "Answer a short set of questions about how enquiries and jobs move through your business."
+          : "Email us a line about where enquiries or jobs get stuck."} We reply in writing with the areas we'd improve first.</p>
         <span class="card-more">Request a health check <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card" href="/business-needs/">
+        <h3>What does your business need?</h3>
+        <p>Get a practical systems plan, from winning work to getting paid. Take the quiz and save your recommendations without signing up.</p>
+        <span class="card-more">Take the free quiz <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
@@ -133,9 +157,8 @@ const schema = [
       <h2>Built around your business</h2>
       <p>Our approach is platform-independent. Whether you are implementing your first CRM, improving an existing Salesforce environment, integrating accounting software or moving operations off spreadsheets, we assess the requirements and design the solution that fits. Where your current software can do the job, we improve and connect it.</p>
     </div>
-    <ul class="chip-list" aria-label="Platforms we implement and integrate">
-      <li class="chip chip-flagship">GoHighLevel</li>
-      {ecosystem.map((p) => <li class="chip">{p}</li>)}
+    <ul class="platform-grid" role="list" aria-label="Platforms we implement and integrate">
+      {homePlatforms.map((p) => <li><PlatformMark name={p} /></li>)}
     </ul>
     <p class="more-link"><a href="/solutions/#platforms">See the full platform matrix <span aria-hidden="true">→</span></a></p>
   </div>
@@ -143,10 +166,16 @@ const schema = [
 
 <section class="section band" id="industries">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Industries</span>
-      <h2>Industry-specific solutions</h2>
-      <p>Our client work includes trades, home improvement, roofing and property rentals in the UK and the US. The same architecture applies to home-service businesses and to any business where an enquiry passes through several people before it is paid.</p>
+    <div class="industry-intro">
+      <div class="section-head">
+        <span class="eyebrow">Industries</span>
+        <h2>Industry-specific solutions</h2>
+        <p>Our client work includes trades, home improvement, roofing and property rentals in the UK and the US. The same architecture applies to home-service businesses and to any business where an enquiry passes through several people before it is paid.</p>
+      </div>
+      <figure class="editorial-photo">
+        <img src="/images/asmc-trades-workflow.webp" width="1200" height="800" loading="lazy" decoding="async" alt="An office coordinator and a field supervisor reviewing a schedule together." />
+        <figcaption>Illustrative scene</figcaption>
+      </figure>
     </div>
     <div class="ind-grid">
       {INDUSTRIES.map((ind) => (

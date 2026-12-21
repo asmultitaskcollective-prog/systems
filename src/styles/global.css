@@ -230,6 +230,12 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .band { background: var(--grid), linear-gradient(160deg, var(--dark) 0%, var(--dark-2) 100%); color: var(--dark-ink); }
 .band .section-head p { color: var(--dark-muted); }
 .band .eyebrow { color: var(--sky); }
+.industry-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.industry-intro .section-head { margin-bottom: 0; }
+.editorial-photo { min-width: 0; margin: 0; }
+.editorial-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.8rem; border: 1px solid var(--dark-line); }
+.editorial-photo figcaption { margin-top: 0.45rem; font-size: 0.8rem; color: var(--dark-muted); }
+@media (max-width: 760px) { .industry-intro { grid-template-columns: minmax(0, 1fr); } }
 .ind-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .ind { display: grid; gap: 0.6rem; padding: 1.75rem; border-radius: 16px; background: var(--dark-2); border: 1px solid var(--dark-line); color: var(--dark-ink); text-decoration: none; transition: border-color 0.15s; }
 .ind:hover { border-color: var(--sky); color: var(--dark-ink); }
@@ -558,10 +564,15 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .hero .rotator-toggle:focus-visible { outline-color: var(--teal); }
 .section-head .rotator-wrap { margin-bottom: 0.75rem; }
 
-/* Platform chips (home page technology section) */
-.chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip { padding: 0.4rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.9rem; color: var(--ink-2); }
-.chip-flagship { border-color: var(--accent); color: var(--ink); font-weight: 700; }
+/* Platform marks in the home grid and the comparison table. */
+.platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+.platform-grid > li { display: grid; min-height: 6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.65rem; }
+.platform-mark { display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; gap: 0.5rem; min-width: 0; padding: 0.65rem; color: var(--ink-2); font-size: 0.87rem; line-height: 1.24; }
+.platform-mark img { display: block; width: 2.25rem; height: 2.25rem; object-fit: contain; }
+.platform-mark-compact { justify-content: flex-start; align-items: start; flex-direction: row; text-align: start; padding: 0; font-size: inherit; gap: 0.4rem; }
+.platform-mark-compact img { flex: 0 0 auto; width: 1.125rem; height: 1.125rem; }
+.platform-table-list { list-style: none; display: grid; gap: 0.55rem; margin: 0; padding: 0; }
+@media (max-width: 360px) { .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Case-card status labels may wrap on narrow screens (the solution badges stay on one line). */
 .case-card .status, .mini-case .status { white-space: normal; line-height: 1.3; }

@@ -10,7 +10,7 @@ import { GHL, SITE } from "../data/site";
     <h2>Who we are</h2>
     <p>AS Multi-Task Collective (ASMC) is based in {SITE.location}. For anything about your data, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     <h2>What we collect</h2>
-    <p>Only what you choose to send us through the contact form, the booking calendar, the health check or by email: usually your name, email address, phone number, business name, and what you tell us about your business.</p>
+    <p>Only what you choose to send when you contact us{GHL.contactForm || GHL.bookingCalendar || GHL.healthCheck ? " by email or through an enabled form or calendar" : " by email"}: typically your name, email address, business name and what you tell us about your business.</p>
     <h2>How it's collected and stored</h2>
     {GHL.contactForm || GHL.bookingCalendar || GHL.healthCheck
       ? <p>Our forms, health check and booking calendar are provided by GoHighLevel (also known as LeadConnector), the CRM we use to run ASMC. What you submit is stored in ASMC's own GoHighLevel account. GoHighLevel's servers may be outside your country; it acts as our service provider and processes the data on our behalf.</p>

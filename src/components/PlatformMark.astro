@@ -1,0 +1,10 @@
+---
+import { platformLogo } from "../data/platform-logos";
+interface Props { name: string; compact?: boolean; }
+const { name, compact = false } = Astro.props;
+const mark = platformLogo(name);
+---
+<span class:list={["platform-mark", { "platform-mark-compact": compact }]}>
+  {mark && <img src={mark} alt="" aria-hidden="true" width={compact ? 18 : 36} height={compact ? 18 : 36} loading="lazy" decoding="async" />}
+  <span>{name}</span>
+</span>
