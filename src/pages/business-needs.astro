@@ -2,25 +2,28 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 const path = "/business-needs/";
-const phases = ["Your business", "Get found", "Win customers", "Get paid", "Run the day-to-day", "Grow"];
+import { QUIZ } from "../lib/business-needs/questions.mjs";
 ---
 <Base path={path} crumbs={[{ name: "Business systems quiz", path }]}>
   <PageHero
     eyebrow="ASMC · Free business systems quiz"
     title="What does your business need?"
-    lede="Work out what to keep, what to fix and what to leave for later. Answer one question at a time, from getting found and winning work to delivery and payment."
+    lede="Find out what to keep, fix or leave for later, from your first enquiry to getting paid."
     primary={{ label: "Go to the quiz", href: "#business-needs-quiz" }}
   />
   <section class="section quiz-shell" id="business-needs-quiz" aria-label="Business systems quiz">
     <div class="wrap narrow">
       <div data-needs-quiz class="quiz-card">
         <h2>Build your systems plan</h2>
-        <p>Use a browser with JavaScript enabled to take the quiz. No account or email address is needed.</p>
+        <ol class="quiz-route-list" role="list" aria-label="Six parts of the business systems quiz">
+          {QUIZ.phases.map((phase, i) => <li class="quiz-route-part">
+            <span class="quiz-route-marker" aria-hidden="true">{i + 1}</span>
+            <span class="quiz-route-name">{phase.name}</span>
+          </li>)}
+        </ol>
+        <noscript><p>Enable JavaScript to take the quiz. No account or email address is needed.</p></noscript>
       </div>
       <div class="quiz-about">
-        <h2>Six parts of a working business</h2>
-        <ol>{phases.map((phase) => <li>{phase}</li>)}</ol>
-        <p>Use your plan to choose one improvement you can test in your current workflow before you spend on new software.</p>
         <p>Want to see a real example? <a href="/case-studies/uk-glazing-installer/">See how we put one owner and a dated next step on every job.</a></p>
       </div>
     </div>
@@ -37,7 +40,21 @@ const phases = ["Your business", "Get found", "Win customers", "Get paid", "Run 
   .quiz-card [hidden] { display: none; }
   .quiz-card h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-wrap: pretty; }
   .quiz-card p { max-width: 67ch; }
-  .quiz-card .quiz-meta { color: var(--muted); font-weight: 650; font-size: .92rem; }
+  .quiz-card .quiz-meta { color: var(--accent-2); font-weight: 700; font-size: .92rem; }
+  .quiz-route { display: grid; gap: .5rem; }
+  .quiz-route-label { color: var(--muted); font-weight: 700; font-size: .82rem; }
+  .quiz-route-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin: 0; padding: 0; list-style: none; }
+  .quiz-route-part { display: flex; align-items: center; gap: .45rem; min-width: 0; padding: .4rem .45rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface-2); line-height: 1.18; }
+  .quiz-route-marker { display: grid; place-items: center; flex: 0 0 auto; inline-size: 1.4rem; block-size: 1.4rem; border-radius: 50%; border: 1px solid var(--line-md); font-size: .75rem; font-weight: 760; color: var(--ink-2); background: var(--surface); }
+  .quiz-route-copy { display: grid; gap: .15rem; min-width: 0; }
+  .quiz-route-name { color: var(--ink); font-size: .78rem; font-weight: 740; overflow-wrap: anywhere; }
+  .quiz-route-status { color: var(--muted); font-size: .7rem; }
+  .quiz-route-part[data-progress="current"] { background: var(--tint); border-color: var(--accent); }
+  .quiz-route-part[data-progress="current"] .quiz-route-marker { background: var(--accent-2); border-color: var(--accent-2); color: white; }
+  .quiz-route-part[data-progress="current"] .quiz-route-status { color: var(--accent-2); font-weight: 780; }
+  .quiz-route-part[data-progress="complete"] .quiz-route-marker { color: var(--accent-2); }
+  .quiz-route-part[data-progress="skipped"] .quiz-route-marker { border-style: dashed; }
+  @media (max-width: 465px) { .quiz-route-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .quiz-card .quiz-question { display: grid; gap: .35rem; }
   .quiz-card .quiz-context { font-size: clamp(1.02rem, 2.7vw, 1.25rem); font-weight: 780; color: var(--accent-2); line-height: 1.3; }
   .quiz-card .quiz-answers { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }

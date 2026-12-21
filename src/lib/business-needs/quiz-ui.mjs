@@ -1,5 +1,5 @@
 import { QUIZ, CHAPTERS } from "./questions.mjs";
-import { blankState, buildSteps, collectResults, questionNumber } from "./engine.mjs";
+import { blankState, buildSteps, collectResults } from "./engine.mjs";
 
 import { SITE } from "../../data/site.ts";
 
@@ -32,6 +32,29 @@ export function consultationDraft(groups) {
   return { body, subject, href: url + encodeURIComponent(body), hasRecommendations: priorities.length > 0 };
 }
 
+
+/** Derive progress from the same conditional step list used to render the quiz. */
+export function quizProgress(quiz, all, position, skipped, mode) {
+  const step = mode === "play" ? all[position] : null;
+  const currentPhase = step?.pi ?? null;
+  const parts = quiz.phases.map((phase, i) => ({
+    name: phase.name,
+    current: currentPhase === i,
+    skipped: skipped.includes(phase.id),
+    done: mode === "results" || (currentPhase !== null && i < currentPhase),
+  }));
+  let question = null;
+  if (step && step.kind !== "phase") {
+    // The profile answers can change subsequent decisions. Show their fixed count
+    // while they are being answered, then count only the questions in this section.
+    const relevant = (candidate) => candidate.pi === step.pi &&
+      (step.kind === "profile" ? candidate.kind === "profile" : candidate.kind !== "phase");
+    const n = all.slice(0, position + 1).filter(relevant).length;
+    const of = all.filter(relevant).length;
+    question = { n, of, setup: step.kind === "profile" };
+  }
+  return { parts, question };
+}
 
 const storageKey = "asmc:business-needs:v1";
 const safeLocal = {
@@ -88,6 +111,29 @@ function mount(root) {
     root.append(group);
     if (scrollOnTransition) title.focus();
   }
+  function progressMap(parts, overview = false) {
+    const region = text("div", "", "quiz-route quiz-print-hide");
+    region.append(text("p", overview ? "Your six-part plan" : "Quiz progress", "quiz-route-label"));
+    const list = text("ol", "", "quiz-route-list");
+    list.setAttribute("role", "list");
+    list.setAttribute("aria-label", "Six parts of the business systems quiz");
+    parts.forEach((part, i) => {
+      const item = text("li", "", "quiz-route-part");
+      const status = part.current ? "current" : part.skipped ? "skipped" : part.done ? "complete" : "upcoming";
+      const marker = text("span", status === "complete" ? "✓" : status === "skipped" ? "–" : String(i + 1), "quiz-route-marker");
+      marker.setAttribute("aria-hidden", "true");
+      item.dataset.progress = status;
+      if (part.current) item.setAttribute("aria-current", "step");
+      const statusText = { current: part.skipped ? "Current · skipped" : "Current", skipped: "Skipped", complete: "Complete", upcoming: "Upcoming" }[status];
+      const label = text("span", "", "quiz-route-copy");
+      label.append(text("span", part.name, "quiz-route-name"));
+      if (!overview) label.append(text("span", statusText, "quiz-route-status"));
+      item.append(marker, label);
+      list.append(item);
+    });
+    region.append(list);
+    root.append(region);
+  }
   function start() {
     state = blankState(QUIZ);
     position = 0;
@@ -111,7 +157,8 @@ function mount(root) {
   }
   function intro() {
     heading("Build your systems plan");
-    root.append(text("p", "Match the questions to how your business works today. Get a recommendation and the reason behind it in each area. You can skip sections that aren't relevant and print or save the plan as a PDF."));
+    root.append(text("p", "Answer one question at a time. Skip what doesn't apply, then save your recommendations as a plan."));
+    progressMap(quizProgress(QUIZ, [], 0, [], "intro").parts, true);
     root.append(text("p", "No sign-up. Your selections are saved in this browser. The quiz does not send them to ASMC.", "quiz-small"));
     if (saved) {
       actions(action(saved.done ? "View saved plan" : "Resume quiz", restore, "btn btn-primary"), action("Clear saved progress", clearSaved));
@@ -148,7 +195,8 @@ function mount(root) {
     const all = steps();
     const step = all[position];
     const phase = QUIZ.phases[step.pi];
-    root.append(text("p", "Part " + (step.pi + 1) + " of " + QUIZ.phases.length + (step.kind === "phase" ? "" : " · " + phase.name), "quiz-meta"));
+    const progress = quizProgress(QUIZ, all, position, state.skipped, mode);
+    progressMap(progress.parts);
     if (step.kind === "phase") {
       heading(phase.name);
       root.append(text("p", phase.blurb));
@@ -168,8 +216,11 @@ function mount(root) {
     const chapter = profile ? undefined : CHAPTERS.find((c) => c.id === step.id);
     const item = profile ? QUIZ.profile[step.i] : chapter.play[step.q];
     const previous = profile ? state.profile[step.i] : (state.picks[step.id]?.q === step.q ? state.picks[step.id]?.a : null);
-    const count = questionNumber(all, position);
-    root.append(text("p", "Question " + count.n + " of " + count.of, "quiz-meta"));
+    const count = progress.question;
+    if (count) {
+      const label = count.setup ? "Setup question " : "Question ";
+      root.append(text("p", label + count.n + " of " + count.of + " in " + phase.name, "quiz-meta"));
+    }
     heading(item.q, profile ? "Your business at a glance" : chapter.label);
     const list = text("ul", "", "quiz-answers");
     item.answers.forEach((option, i) => {
@@ -222,6 +273,7 @@ function mount(root) {
   }
   function results() {
     heading("Your ASMC business systems plan");
+    progressMap(quizProgress(QUIZ, [], 0, state.skipped, mode).parts);
     root.append(text("p", "Start where work stalls. Use these recommendations as a shortlist, not a reason to replace tools that already work. Check requirements and costs before choosing a product."));
     actions(action("Print or save as PDF", printResults, "btn btn-primary"), link("Discuss your plan", "#quiz-consultation"), action("Back to last question", back), action("Clear saved progress", confirmClear));
     const groups = collectResults(QUIZ, CHAPTERS, state);
