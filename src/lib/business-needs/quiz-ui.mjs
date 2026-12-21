@@ -1,6 +1,38 @@
 import { QUIZ, CHAPTERS } from "./questions.mjs";
 import { blankState, buildSteps, collectResults, questionNumber } from "./engine.mjs";
 
+import { SITE } from "../../data/site.ts";
+
+const compact = (value, limit) => Array.from(String(value ?? "").replace(/\s+/g, " ").trim()).slice(0, limit).join("");
+
+/** Use recommendation labels only, never answers, profile selections, or notes. */
+export function consultationDraft(groups) {
+  const subject = "Business systems consultation";
+  const priorities = [];
+  for (const group of groups) {
+    if (group.skipped) continue;
+    const decision = group.decisions.find((item) => item.status === "match" && item.winner);
+    if (!decision) continue;
+    priorities.push("- " + compact(decision.label, 55) + ": " + compact(decision.winner, 85));
+    if (priorities.length === 3) break;
+  }
+  const url = "mailto:" + SITE.email + "?subject=" + encodeURIComponent(subject) + "&body=";
+  function bodyText() {
+    return [
+      "Hello ASMC,",
+      "",
+      "I'd like to discuss a business systems consultation.",
+      ...(priorities.length ? ["", "My quiz shortlist:", ...priorities] : []),
+      "",
+      "The part of my workflow I'd like to improve:",
+    ].join("\r\n");
+  }
+  while (priorities.length && (url + encodeURIComponent(bodyText())).length > 1250) priorities.pop();
+  const body = bodyText();
+  return { body, subject, href: url + encodeURIComponent(body), hasRecommendations: priorities.length > 0 };
+}
+
+
 const storageKey = "asmc:business-needs:v1";
 const safeLocal = {
   read() { try { return JSON.parse(localStorage.getItem(storageKey) ?? "null"); } catch { return null; } },
@@ -80,7 +112,7 @@ function mount(root) {
   function intro() {
     heading("Build your systems plan");
     root.append(text("p", "Match the questions to how your business works today. Get a recommendation and the reason behind it in each area. You can skip sections that aren't relevant and print or save the plan as a PDF."));
-    root.append(text("p", "No sign-up. Your selections are saved in this browser for next time and are not sent to ASMC.", "quiz-small"));
+    root.append(text("p", "No sign-up. Your selections are saved in this browser. The quiz does not send them to ASMC.", "quiz-small"));
     if (saved) {
       actions(action(saved.done ? "View saved plan" : "Resume quiz", restore, "btn btn-primary"), action("Clear saved progress", clearSaved));
     } else {
@@ -191,15 +223,52 @@ function mount(root) {
   function results() {
     heading("Your ASMC business systems plan");
     root.append(text("p", "Start where work stalls. Use these recommendations as a shortlist, not a reason to replace tools that already work. Check requirements and costs before choosing a product."));
-    actions(action("Print or save as PDF", printResults, "btn btn-primary"), action("Back to last question", back), action("Clear saved progress", confirmClear));
-    for (const group of collectResults(QUIZ, CHAPTERS, state)) {
+    actions(action("Print or save as PDF", printResults, "btn btn-primary"), link("Discuss your plan", "#quiz-consultation"), action("Back to last question", back), action("Clear saved progress", confirmClear));
+    const groups = collectResults(QUIZ, CHAPTERS, state);
+    for (const group of groups) {
       const section = text("section", "", "quiz-result");
       const title = text("h3", group.name + (group.skipped ? " · skipped" : ""));
       section.append(title, ...group.decisions.map(resultCard));
       root.append(section);
     }
-    root.append(text("p", "If one handoff keeps getting stuck, tell ASMC where it happens and what you've already tried. Your quiz answers do not accompany that message.", "quiz-print-hide"));
-    actions(link("Talk to ASMC (optional)", "/contact/"));
+    const draft = consultationDraft(groups);
+    const panel = text("section", "", "quiz-result quiz-print-hide");
+    panel.id = "quiz-consultation";
+    const preview = text("textarea", "");
+    preview.id = "quiz-email-preview";
+    preview.readOnly = true;
+    preview.rows = 8;
+    preview.value = draft.body.replace(/\r\n/g, "\n");
+    const label = text("label", "Email body preview");
+    label.htmlFor = preview.id;
+    const controls = text("div", "", "quiz-actions");
+    const status = text("p", "", "quiz-small");
+    status.setAttribute("role", "status");
+    controls.append(
+      link("Open email draft", draft.href),
+      action("Copy email text", async () => {
+        try {
+          await navigator.clipboard.writeText(draft.body);
+          status.textContent = "Email text copied.";
+        } catch {
+          preview.select();
+          status.textContent = "Email text selected. Use your copy shortcut.";
+        }
+      }),
+      action("Save full plan as PDF", printResults),
+      link("Go to the contact page", "/contact/")
+    );
+    panel.append(
+      text("h3", "Discuss your plan with ASMC"),
+      text("p", draft.hasRecommendations
+        ? "The draft includes the shortlist shown below, not your individual answers or profile details. Review or edit it in your email app before you send."
+        : "There are no scored recommendations to share. Review or edit the consultation request in your email app before you send."),
+      text("p", "Subject: " + draft.subject, "quiz-small"),
+      label, preview, controls,
+      text("p", "To share the full plan, save it as a PDF and attach it to your email.", "quiz-small"),
+      status,
+    );
+    root.append(panel);
   }
   function render() {
     root.replaceChildren();
@@ -208,7 +277,7 @@ function mount(root) {
     else if (mode === "play") play();
     else if (mode === "confirm") {
       heading("Clear your saved plan?");
-      root.append(text("p", "This removes the answers stored in this browser. Nothing was sent or stored by ASMC."));
+      root.append(text("p", "This removes the answers stored in this browser. It does not affect any email you chose to send."));
       actions(action("Clear this plan", clearSaved, "btn btn-primary"), action("Keep my plan", () => { mode = "results"; render(); }));
     } else results();
   }
@@ -217,5 +286,5 @@ function mount(root) {
   scrollOnTransition = true;
 }
 
-const root = document.querySelector("[data-needs-quiz]");
+const root = typeof document === "undefined" ? null : document.querySelector("[data-needs-quiz]");
 if (root) mount(root);
