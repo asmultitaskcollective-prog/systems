@@ -11,7 +11,7 @@ import { INDUSTRIES } from "../data/industries";
 import { CASES } from "../data/cases";
 import { SHOWCASES } from "../data/showcases";
 import { HOME_FAQ } from "../data/faq";
-import { GHL } from "../data/site";
+import { FORMS } from "../data/site";
 import { faqPage, itemList } from "../lib/seo";
 
 const flow = [
@@ -150,7 +150,7 @@ const schema = [
       ))}
       <a class="card card-accent" href="/health-check/">
         <h3>Systems health check</h3>
-        <p>{GHL.healthCheck
+        <p>{FORMS.health.url
           ? "Answer a short set of questions about how enquiries and jobs move through your business."
           : "Email us a line about where enquiries or jobs get stuck."} We reply in writing with the areas we'd improve first.</p>
         <span class="card-more">Request a health check <span aria-hidden="true">→</span></span>

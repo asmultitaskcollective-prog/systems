@@ -66,6 +66,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
 {gsc && <meta name="google-site-verification" content={gsc}>}
 {bing && <meta name="msvalidate.01" content={bing}>}
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+<script src="../scripts/lead-source.ts"></script>
 <script>
   import { initReveal } from "../lib/reveal";
   initReveal();

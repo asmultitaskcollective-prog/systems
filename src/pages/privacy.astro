@@ -1,19 +1,19 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import { GHL, SITE } from "../data/site";
+import { SITE, formsOn } from "../data/site";
 ---
 <Base path="/privacy/" crumbs={[{ name: "Privacy", path: "/privacy/" }]}>
-<PageHero compact eyebrow="Privacy" title="Privacy policy" lede="How AS Multi-Task Collective (ASMC) handles the information you send through this website. Last updated eleven December 2026." />
+<PageHero compact eyebrow="Privacy" title="Privacy policy" lede="How AS Multi-Task Collective (ASMC) handles the information you send through this website. Last updated 23 December 2026." />
 <section class="section">
   <div class="wrap narrow prose">
     <h2>Who we are</h2>
     <p>AS Multi-Task Collective (ASMC) is based in {SITE.location}. For anything about your data, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     <h2>What we collect</h2>
-    <p>Only what you choose to send when you contact us{GHL.contactForm || GHL.bookingCalendar || GHL.healthCheck ? " by email or through an enabled form or calendar" : " by email"}: typically your name, email address, business name and what you tell us about your business.</p>
+    <p>Only what you choose to send when you contact us{formsOn ? " by email or through a form or the booking calendar" : " by email"}: typically your name, email address, business name and what you tell us about your business.</p>
     <h2>How it's collected and stored</h2>
-    {GHL.contactForm || GHL.bookingCalendar || GHL.healthCheck
-      ? <p>Our forms, health check and booking calendar are provided by GoHighLevel (also known as LeadConnector), the CRM we use to run ASMC. What you submit is stored in ASMC's own GoHighLevel account. GoHighLevel's servers may be outside your country; it acts as our service provider and processes the data on our behalf.</p>
+    {formsOn
+      ? <p>Our forms, health check and booking calendar run on D'Workbench, the system ASMC builds and runs its own business on. What you send is stored in ASMC's own workspace there, along with the page you sent it from and, if you followed one of our links, which link it was. The website part is hosted by Vercel and the records are kept by Supabase in London. Both are service providers that process the data on our behalf. If you email us instead, your message is kept in ASMC's email account, which is provided by Google.</p>
       : <p>Consultation requests, health-check requests and other enquiries reach us by email. What you send is kept in ASMC's email account, which is provided by Google, and in ASMC's own client records. Google's servers may be outside your country; it acts as our service provider and processes the data on our behalf.</p>}
     <h2>The free trade estimator</h2>
     <p>The estimator runs in your browser. The prices, measurements, sketches, business details and customer details you enter are saved in your browser's local storage so they're there next time, and the PDF is made in your browser. None of that is sent to ASMC. You can clear it at any time by clearing this site's data in your browser.</p>
@@ -32,7 +32,7 @@ import { GHL, SITE } from "../data/site";
     <h2>Your rights</h2>
     <p>You can ask to see the information we hold about you, correct it, delete it, or object to how we use it. Email us and we'll respond promptly. Depending on where you are, you may also complain to your data protection authority, such as the Information Commissioner's Office in the UK or the National Privacy Commission in the Philippines.</p>
     <h2>Cookies</h2>
-    <p>We count visits with Cloudflare Web Analytics, which doesn't use cookies and doesn't identify you: it records things like which pages are viewed and the country, not who you are. The pages of this website don't use advertising or analytics cookies.{GHL.contactForm || GHL.bookingCalendar || GHL.healthCheck ? " The embedded GoHighLevel form, health check and calendar may set cookies they need to work, such as remembering what you've typed." : ""}</p>
+    <p>We count visits with Cloudflare Web Analytics, which doesn't use cookies and doesn't identify you: it records things like which pages are viewed and the country, not who you are. The pages of this website don't use advertising or analytics cookies.{formsOn ? " The forms and the booking calendar don't set cookies either." : ""}</p>
     <h2>Changes</h2>
     <p>If we change how we handle your information, we'll update this page and the date at the top.</p>
   </div>

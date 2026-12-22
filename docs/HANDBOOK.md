@@ -122,7 +122,9 @@ scripts/
 - Each page reads its own entry with `pageMeta(path)`. A page with no entry fails the build on purpose.
 - The sitemap, `llms.txt`, the share images and the GoHighLevel SEO sheet are all generated from `PAGES`. Adding an entry to a data file therefore updates all of them.
 
-**Forms.** `GhlEmbed.astro` handles the contact form, booking calendar and health-check survey:
+**Forms (23 December 2026).** `LeadForm.astro` shows the enquiry form, booking calendar and health check from ASMC's workspace in D'Workbench. The addresses are `FORMS` in `src/data/site.ts`; the wording and the days off are edited in D'Workbench under Marketing > Forms & booking. The address must also be in `frame-src` in `public/_headers`.
+
+The GoHighLevel notes from here to the end of this section are history. `GhlEmbed.astro` handled the contact form, booking calendar and health-check survey:
 
 - If the widget URL in `GHL` (in `src/data/site.ts`) is set, it shows the GoHighLevel iframe.
 - If it is empty, it shows a plain email fallback (asmultitaskcollective@gmail.com).
