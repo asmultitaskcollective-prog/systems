@@ -31,9 +31,9 @@ export const SITE = {
 // The address must also be allowed by frame-src in public/_headers.
 const DWORKBENCH = "https://prog-dworkbench.vercel.app";
 export const FORMS = {
-  contact: { url: `${DWORKBENCH}/f/asmc-team/enquiry`, height: 760 },
-  booking: { url: `${DWORKBENCH}/book/asmc-team/discovery-call`, height: 980 },
-  health: { url: `${DWORKBENCH}/f/asmc-team/health-check`, height: 860 },
+  contact: { url: `${DWORKBENCH}/f/asmc-team/enquiry`, height: 860 },
+  booking: { url: `${DWORKBENCH}/book/asmc-team/discovery-call`, height: 1100 },
+  health: { url: `${DWORKBENCH}/f/asmc-team/health-check`, height: 960 },
 };
 /** True when any of them is on (drives the privacy wording). */
 export const formsOn = Object.values(FORMS).some((form) => form.url);
