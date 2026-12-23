@@ -1,5 +1,5 @@
 ---
-// Booking uses the calendar in src/data/site.ts (FORMS), or the studio email link when it is off.
+// Shows the calendar in src/data/site.ts (FORMS), or the enquiry form while the calendar is off.
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import LeadForm from "../components/LeadForm.astro";
@@ -10,10 +10,12 @@ import { FORMS, SITE } from "../data/site";
   compact
   eyebrow="Contact"
   title={FORMS.booking.url ? "Book a consultation" : "Request a consultation"}
-  lede="Tell us where enquiries or jobs get stuck. We’ll use the 30-minute video consultation to look at how that part of your business works today. Pick a time below, or email us one that suits your working day."
+  lede={`Tell us where enquiries or jobs get stuck. We’ll use the 30-minute video consultation to look at how that part of your business works today. ${FORMS.booking.url ? "Pick a time below, or email us one that suits your working day." : "Send the form below with a time that suits your working day, or email us."}`}
   primary={FORMS.booking.url
     ? { label: "View available times", href: "#book" }
-    : { label: "Request by email", href: "mailto:" + SITE.email + "?subject=Consultation%20request" }}
+    : FORMS.contact.url
+      ? { label: "Request a consultation", href: "#book" }
+      : { label: "Request by email", href: "mailto:" + SITE.email + "?subject=Consultation%20request" }}
 >
   <figure class="editorial-photo">
     <img src="/images/asmc-consultation.webp" width="1200" height="800" decoding="async" alt="Two business professionals discussing a plan across a table." />
@@ -22,7 +24,9 @@ import { FORMS, SITE } from "../data/site";
 </PageHero>
 <section class="section contact-book" id="book">
   <div class="wrap contact-cal">
-    <LeadForm kind="booking" title="Book a consultation with ASMC" subject="Consultation request" />
+    {!FORMS.booking.url && FORMS.contact.url
+      ? <LeadForm kind="contact" title="Request a consultation with ASMC" subject="Consultation request" />
+      : <LeadForm kind="booking" title="Book a consultation with ASMC" subject="Consultation request" />}
     <p class="contact-alt">
       {FORMS.booking.url && <>Prefer to write? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. </>}
       Want a written starting point instead? <a href="/health-check/">Request a systems health check</a>.

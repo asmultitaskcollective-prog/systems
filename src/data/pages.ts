@@ -168,7 +168,7 @@ export const UNLISTED: PageMeta[] = [
     path: "/thank-you/",
     title: "Your Consultation Is Booked",
     description:
-      "Your consultation with ASMC is booked. The confirmation email has the time and the video link.",
+      "Your consultation with ASMC is booked. We'll email you the video link before the call.",
     og: { kicker: "Booked", title: "Your consultation is booked" },
     section: "core",
   },

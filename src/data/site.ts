@@ -32,7 +32,9 @@ export const SITE = {
 const DWORKBENCH = "https://prog-dworkbench.vercel.app";
 export const FORMS = {
   contact: { url: `${DWORKBENCH}/f/asmc-team/enquiry`, height: 860 },
-  booking: { url: `${DWORKBENCH}/book/asmc-team/discovery-call`, height: 1100 },
+  // Held until D'Workbench collects mail and bookings on a timer: the calendar confirms a time at once,
+  // so nobody may see it first. To switch it on: `${DWORKBENCH}/book/asmc-team/discovery-call`
+  booking: { url: "", height: 1100 },
   health: { url: `${DWORKBENCH}/f/asmc-team/health-check`, height: 960 },
 };
 /** True when any of them is on (drives the privacy wording). */

@@ -15,7 +15,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 {url ? (
   <div class={`lead-form lead-form-${kind}`} data-lead-form={kind}>
     <iframe src={url} title={title} style={`width:100%;height:${height}px;border:none;border-radius:12px`}></iframe>
-    <p class="lead-form-alt">Form not showing? <a href={url} target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    <p class="lead-form-alt">Form not showing? <a href={url} target="_blank" rel="noopener">Open it in a new tab</a>, or email <a href={mail}>{SITE.email}</a>.</p>
   </div>
 ) : (
   <div class="ghl-fallback" role="note" data-ghl-slot={kind}>
