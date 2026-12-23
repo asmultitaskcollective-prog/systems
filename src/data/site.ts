@@ -37,6 +37,8 @@ export const FORMS = {
   booking: { url: `${DWORKBENCH}/book/asmc-team/discovery-call`, height: 1720 },
   health: { url: `${DWORKBENCH}/f/asmc-team/health-check`, height: 960 },
 };
+/** Where each arrival is counted by source (Marketing > Attribution). Its address must be allowed by connect-src in public/_headers. */
+export const VISITS = `${DWORKBENCH}/v/asmc-team`;
 /** True when any of them is on (drives the privacy wording). */
 export const formsOn = Object.values(FORMS).some((form) => form.url);
 
