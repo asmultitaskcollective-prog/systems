@@ -28,9 +28,18 @@ import { FORMS, SITE } from "../data/site";
       ? <LeadForm kind="contact" title="Request a consultation with ASMC" subject="Consultation request" />
       : <LeadForm kind="booking" title="Book a consultation with ASMC" subject="Consultation request" />}
     <p class="contact-alt">
-      {FORMS.booking.url && <>Prefer to write? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. </>}
+      {FORMS.booking.url && <>Need a different time? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with one that suits you. </>}
       Want a written starting point instead? <a href="/health-check/">Request a systems health check</a>.
     </p>
   </div>
 </section>
+{FORMS.booking.url && FORMS.contact.url && (
+  <section class="section contact-book" id="write">
+    <div class="wrap contact-cal">
+      <h2>Prefer to write?</h2>
+      <p>Tell us what you'd like to improve. We usually reply within two working days.</p>
+      <LeadForm kind="contact" title="Send ASMC a message" subject="Enquiry" />
+    </div>
+  </section>
+)}
 </Base>
