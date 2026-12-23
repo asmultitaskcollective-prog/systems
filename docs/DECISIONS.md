@@ -30,7 +30,7 @@ The GitHub Pages site build was removed. Since eleven December 2026, `asmultitas
 | Page | Prototype path | GoHighLevel path |
 |---|---|---|
 | Home | `/` | `/` |
-| Services hub, and five services | `/services/`, `/services/<slug>/` | `/services`, `/services-<slug>` |
+| Services hub, and six services | `/services/`, `/services/<slug>/` | `/services`, `/services-<slug>` |
 | Industries hub, and two industries | `/industries/`, `/industries/<slug>/` | `/industries`, `/industries-<slug>` |
 | Case studies hub, and four case studies | `/case-studies/`, `/case-studies/<slug>/` | `/case-studies`, `/case-studies-<slug>` |
 | Insights hub, and four articles | `/insights/`, `/insights/<slug>/` | `/insights`, `/insights-<slug>` |

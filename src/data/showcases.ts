@@ -560,11 +560,12 @@ export const PLATFORM_MATRIX: { layer: string; flagship: string[]; used: string[
   { layer: "CRM and pipelines", flagship: ["GoHighLevel"], used: ["Keap", "Salesforce Sales Cloud", "Trade job-management systems (including a migration between two)"], researched: [] },
   { layer: "Automation and integration", flagship: ["GoHighLevel workflows", "Zapier", "n8n"], used: ["Make", "Google Apps Script", "Webhooks and APIs"], researched: [] },
   { layer: "Lead sources and tracking", flagship: ["GoHighLevel forms and calendars"], used: ["Google Analytics 4", "Meta lead forms"], researched: ["Meta Ads Manager"] },
+  { layer: "Online shop", flagship: ["Shopify"], used: [], researched: [] },
   { layer: "Reporting", flagship: ["GoHighLevel dashboards", "Looker Studio"], used: ["Google Sheets", "Excel"], researched: ["Power BI"] },
   { layer: "Data", flagship: ["Supabase"], used: ["Google Sheets", "Excel"], researched: [] },
   { layer: "Finance and payments", flagship: ["GoHighLevel invoices and payments"], used: ["Xero"], researched: [] },
   { layer: "Job and operations management", flagship: ["GoHighLevel pipelines", "D'Workbench (alpha)"], used: ["Trade job-management systems"], researched: ["ServiceTitan"] },
-  { layer: "ERP", flagship: ["D'Workbench, our own job-centred ERP (in development)"], used: [], researched: ["SAP"] },
+  { layer: "ERP", flagship: ["D'Workbench, our own job-centred ERP (alpha, in use at ASMC)"], used: [], researched: ["SAP"] },
   { layer: "Knowledge and procedures", flagship: ["Notion"], used: ["Google Workspace", "Obsidian", "Help-centre platforms"], researched: [] },
   { layer: "AI-assisted work", flagship: ["Claude, with approval checkpoints"], used: ["Claude Code", "ChatGPT", "Codex"], researched: [] },
 ];

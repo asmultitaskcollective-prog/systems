@@ -9,6 +9,7 @@ const BY_PATH: Record<string, Variant> = {
   "/services/crm-implementation/": "flow",
   "/services/gohighlevel/": "flow",
   "/services/speed-to-lead/": "flow",
+  "/services/shopify/": "flow",
   "/services/workflow-automation/": "network",
   "/services/operations-systems/": "layers",
   "/solutions/": "layers",

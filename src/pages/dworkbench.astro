@@ -1,5 +1,5 @@
 ---
-// D'Workbench product page: ASMC's own job-centred ERP, in alpha development and not for
+// D'Workbench product page: ASMC's own job-centred ERP, in alpha, in use at ASMC and not for
 // sale. No prices, discounts or partner terms are published, no hosting-location claim, and
 // no third-party AI product is used as a selling point.
 import Base from "../layouts/Base.astro";
@@ -9,7 +9,7 @@ import { SITE } from "../data/site";
 import { faqPage } from "../lib/seo";
 
 const qa = [
-  { q: "Is D'Workbench available to buy?", a: "D'Workbench is in alpha development and not yet available for purchase. We can demonstrate it on demonstration data and discuss your requirements." },
+  { q: "Is D'Workbench available to buy?", a: "D'Workbench is in alpha. ASMC runs its own enquiries and bookings on it, and it is not on sale yet. We can demonstrate it on demonstration data and discuss your requirements." },
   { q: "Does it replace Outlook or Gmail?", a: "No. D'Workbench reads the mailboxes you already use. Filing a conversation in D'Workbench files it in the mailbox too, and nothing is deleted from the mail server." },
   { q: "Can the AI assistant send emails on its own?", a: "Only where you allow it. Each kind of action has its own setting: proceed, wait for approval, or never. Every action is marked and recorded." },
   { q: "Which businesses is it designed for?", a: "Trades whose jobs run from enquiry to survey, installation and aftercare, such as windows and doors, roofing and other installation businesses." },
@@ -20,7 +20,7 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
 <PageHero
   eyebrow="D'Workbench · alpha"
   title="D'Workbench: a job-centred ERP for trade businesses"
-  lede="D'Workbench is ASMC's own job-centred system for trade businesses: a shared inbox and CRM where every conversation is filed to its customer and job, with an AI assistant that works inside it under rules you set. It is in alpha development."
+  lede="D'Workbench is ASMC's own job-centred system for trade businesses: a shared inbox and CRM where every conversation is filed to its customer and job, with quotes and invoices on the same record. ASMC's own enquiries and bookings run on it."
   primary={{ label: "Request a demonstration", href: "#demo" }}
   secondary={{ label: "Read the case study", href: "/case-studies/dworkbench-erp/" }}
 >
@@ -81,27 +81,31 @@ const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("D'Workbench dem
 <section class="section band">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Development status</span>
-      <h2>Alpha development</h2>
+      <span class="eyebrow">In use at ASMC</span>
+      <h2>From website enquiry to invoice</h2>
+      <p>When you book a consultation on this website, it arrives in D'Workbench as a lead, with where it came from and a follow-up task.</p>
     </div>
     <div class="honesty">
       <div>
-        <h3>Built</h3>
+        <h3>Winning the work</h3>
         <ul>
-          <li>Shared inbox across several mailboxes, with saved views</li>
-          <li>Contact and job history across email, SMS and WhatsApp</li>
-          <li>Filing rules and automations</li>
-          <li>A separate workspace for each business</li>
+          <li>Website forms and a booking calendar in each visitor's own time zone</li>
+          <li>Every lead with its source, so you can see which campaign brought it</li>
+          <li>Follow-up tasks for calls due, missed calls and leads with no call booked</li>
+          <li>Quotes and proposals, sent as a PDF from the record</li>
         </ul>
       </div>
       <div>
-        <h3>In development</h3>
+        <h3>Doing the work</h3>
         <ul>
-          <li>The AI assistant's connection, under approval rules</li>
-          <li>Modules beyond the inbox and CRM</li>
+          <li>Shared inbox across several mailboxes, with saved views</li>
+          <li>Email, calls and notes together on the contact and the job</li>
+          <li>Invoices, with payments recorded, on the job they belong to</li>
+          <li>A separate workspace for each business</li>
         </ul>
       </div>
     </div>
+    <p style="margin-top:1.5rem">In development: the AI assistant's connection, under your approval rules.</p>
   </div>
 </section>
 

@@ -8,6 +8,8 @@ export const SITE = {
   facebookName: "ASMultiTask Collective",
   facebook: "https://www.facebook.com/profile.php?id=61578736109932",
   linkedin: "https://www.linkedin.com/company/108138408/",
+  /** In the structured data now. Add it to the footer once the first video is up. */
+  youtube: "https://www.youtube.com/@ASMulti-TaskCollective",
   /** The brand line, as on the Facebook Page. */
   tagline: "Business systems, automation and technical implementation for service businesses in the UK, the US and Australia.",
   /** The brand's eyebrow line, as on the Facebook cover. */
@@ -49,6 +51,7 @@ export const NAV = [
     children: [
       { label: "CRM implementation and migration", href: "/services/crm-implementation/" },
       { label: "GoHighLevel implementation", href: "/services/gohighlevel/" },
+      { label: "Shopify shops", href: "/services/shopify/" },
       { label: "Automation and software integration", href: "/services/workflow-automation/" },
       { label: "Marketing infrastructure", href: "/services/speed-to-lead/" },
       { label: "Administration and operations", href: "/services/operations-systems/" },
@@ -79,6 +82,8 @@ export const NAV = [
       { label: "Trades and home improvement", href: "/industries/trades-home-improvement/" },
       { label: "Property rentals", href: "/industries/property-rentals/" },
       { label: "Home services", href: "/industries/home-services/" },
+      { label: "Dental practices", href: "/industries/dental-practices/" },
+      { label: "Retail", href: "/industries/retail/" },
     ],
   },
   { label: "Our work", href: "/case-studies/" },

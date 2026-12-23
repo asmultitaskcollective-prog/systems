@@ -16,7 +16,7 @@ const path = `/services/${s.slug}/`;
 const others = SERVICES.filter((x) => x.slug !== s.slug);
 const systems = showcasesForService(s.slug);
 const schema = [
-  service(Astro.site, path, s.name, s.description, s.name, "Trade, home-improvement and home-service businesses"),
+  service(Astro.site, path, s.name, s.description, s.name, s.audience ?? "Trade, home-improvement and home-service businesses"),
   faqPage(Astro.site, path, s.faq),
 ];
 ---
@@ -28,12 +28,27 @@ const schema = [
   primary={{ label: "Book a consultation", href: "/contact/" }}
   secondary={{ label: "Systems health check", href: "/health-check/" }}
 >
-  <div class="pattern-card">
-    <span class="eyebrow">Typical situation</span>
-    <p class="pattern-quote">{s.pattern}</p>
-    <p>{s.patternDetail}</p>
-  </div>
+  {s.screens ? (
+    <figure class="shot">
+      <div class="phones">{s.screens.items.map((x) => <img src={x.src} alt={x.alt} width="375" height="700" decoding="async" />)}</div>
+      <figcaption>{s.screens.caption}</figcaption>
+    </figure>
+  ) : (
+    <div class="pattern-card">
+      <span class="eyebrow">Typical situation</span>
+      <p class="pattern-quote">{s.pattern}</p>
+      <p>{s.patternDetail}</p>
+    </div>
+  )}
 </PageHero>
+
+{s.screens && (
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{s.pattern}</h2><p>{s.patternDetail}</p></div>
+    </div>
+  </section>
+)}
 
 <section class="section">
   <div class="wrap two-col">
@@ -52,7 +67,7 @@ const schema = [
 
 <section class="section tint">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">What's included</span><h2>What we build</h2></div>
+    <div class="section-head"><span class="eyebrow">What's included</span><h2>{s.screens ? "What we do" : "What we build"}</h2></div>
     <div class="inc-grid">
       {s.includes.map((x) => <div class="inc"><h3>{x.title}</h3><p>{x.detail}</p></div>)}
     </div>
