@@ -120,7 +120,7 @@ const core: PageMeta[] = [
     path: "/contact/",
     title: "Contact ASMC and Book a Consultation",
     description:
-      "Contact ASMC about stalled enquiries, quoting or job handoffs, or request a consultation on your CRM and operations systems.",
+      "Contact ASMC about stalled enquiries, quoting or job handoffs, or book a consultation about your CRM and operations systems.",
     og: { kicker: "Contact", title: "Book a consultation" },
     section: "core",
     priority: 0.8,

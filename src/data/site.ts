@@ -34,7 +34,7 @@ export const FORMS = {
   contact: { url: `${DWORKBENCH}/f/asmc-team/enquiry`, height: 860 },
   // A time is booked the moment it is sent. Its hours and days off are set in D'Workbench, and each
   // visitor sees them in their own time zone.
-  booking: { url: `${DWORKBENCH}/book/asmc-team/discovery-call`, height: 1160 },
+  booking: { url: `${DWORKBENCH}/book/asmc-team/discovery-call`, height: 1720 },
   health: { url: `${DWORKBENCH}/f/asmc-team/health-check`, height: 960 },
 };
 /** True when any of them is on (drives the privacy wording). */
