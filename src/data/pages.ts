@@ -47,9 +47,9 @@ const core: PageMeta[] = [
   },
   {
     path: "/services/",
-    title: "Services: CRM, GoHighLevel, Automation and Operations",
+    title: "Services: CRM, GoHighLevel, Shopify and Automation",
     description:
-      "CRM implementation and migration, GoHighLevel, automation and integration, marketing infrastructure, reporting, payments integration, AI-assisted operations and technical management.",
+      "CRM implementation and migration, GoHighLevel, Shopify shops, automation, marketing infrastructure, reporting, payments and ongoing technical management.",
     og: { kicker: "Services", title: "Business systems and technical implementation" },
     section: "core",
     priority: 0.9,
@@ -67,7 +67,7 @@ const core: PageMeta[] = [
     path: "/case-studies/",
     title: "Selected Projects: CRM, GoHighLevel and Migration Work",
     description:
-      "Selected ASMC projects: GoHighLevel builds, a CRM migration, marketing infrastructure, a payments knowledge base and ASMC's own ERP, for service businesses in the UK and the US.",
+      "Selected ASMC projects: GoHighLevel builds, a CRM migration, marketing infrastructure, a payments knowledge base, a Shopify demonstration shop and ASMC's own ERP.",
     og: { kicker: "Our work", title: "Selected projects" },
     section: "core",
     priority: 0.8,
@@ -138,7 +138,7 @@ const core: PageMeta[] = [
     path: "/dworkbench/",
     title: "D'Workbench: ASMC's Job-Centred ERP for Trades (Alpha)",
     description:
-      "D'Workbench is ASMC's job-centred ERP for trade businesses: a shared inbox and CRM that files every email, call and note to its customer and job. In alpha development.",
+      "D'Workbench is ASMC's job-centred ERP for trade businesses: a shared inbox and CRM that files every email, call and note to its customer and job, with quotes and invoices on the same record.",
     og: { kicker: "D'Workbench · alpha", title: "A job-centred ERP for trade businesses" },
     section: "product",
     priority: 0.5,

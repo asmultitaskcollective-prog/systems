@@ -216,7 +216,7 @@ export const CASES: CaseStudy[] = [
     description:
       "How ASMC is building D'Workbench, a job-centred ERP for trades: a shared inbox and CRM where every conversation is linked to its job, and an AI assistant that works within your rules.",
     summary:
-      "ASMC's own job-centred ERP for trade businesses, currently in alpha, bringing the inbox, the CRM and the job record together around each job.",
+      "ASMC's own job-centred ERP for trade businesses, bringing the inbox, the CRM, quotes, invoices and the job record together around each job. ASMC's own enquiries and bookings run on it.",
     challenge: [
       "Trade businesses ASMC worked with often ran their jobs across spreadsheets, inboxes and separate tools, with no link between a conversation and the job it concerned.",
       "Systematising one business's spreadsheets and tools led ASMC to design a dedicated system built around the job.",
@@ -224,15 +224,18 @@ export const CASES: CaseStudy[] = [
     built: [
       "A shared inbox and CRM where every email, call and note is linked to its customer and job.",
       "Import of job history from a legacy CRM, so the system starts with existing records.",
+      "Website forms and a booking calendar that turn an enquiry into a lead with its source recorded.",
+      "Quotes, proposals and invoices, each with a PDF, on the same record as the conversation.",
+      "Follow-up tasks created automatically: a call tomorrow, a missed call, a lead with no call booked.",
       "An AI assistant that works within the business's rules, with approval before anything is sent.",
     ],
     how: [
       "Designed around the job rather than the contact, reflecting how trade businesses organise their work.",
-      "Developed and demonstrated in a demonstration environment during the alpha stage.",
+      "Tested with a full demonstration project, from website enquiry to deposit.",
     ],
     tools: ["Job-centred CRM", "Shared inbox", "Supabase", "AI assistant"],
     role: "Designed and built by ASMC.",
-    status: "Alpha, in development.",
+    status: "Alpha, in use at ASMC.",
     outcome: [
       "Demonstrates ASMC's ability to design and build a custom system, in addition to implementing established platforms.",
       "D'Workbench is ASMC's own product and is not currently offered for sale; client projects use established platforms.",
@@ -274,6 +277,40 @@ export const CASES: CaseStudy[] = [
     ],
     services: ["speed-to-lead", "gohighlevel"],
     industry: "trades-home-improvement",
+    further: [],
+  },
+  {
+    slug: "shopify-example-shop",
+    client: "Demonstration build for small shops",
+    kicker: "Shopify demonstration",
+    title: "A complete Shopify clothing shop, tested from order to refund",
+    seoTitle: "Shopify Example Shop: Built and Tested from Order to Refund",
+    description:
+      "A complete example clothing shop on Shopify: products, delivery, payment, stock and refunds, with 269 checks run and the shop rebuilt from its written plan.",
+    summary:
+      "An example clothing shop built on Shopify and tested from the first order to the refund, then rebuilt from its own written plan.",
+    challenge: [
+      "A small shop has to get products, delivery, payment, stock and refunds right before the first customer arrives.",
+      "This build shows the whole shop working, so an owner can see it before theirs is started.",
+    ],
+    built: [
+      "A clothing shop with products, sizes, collections, offers and delivery settings.",
+      "Test card payments, orders, refunds, returns and stock changes.",
+      "A written plan of every setting, a day-to-day guide and a handover pack.",
+    ],
+    how: [
+      "Ran 269 checks in ASMC's Shopify test shops, 147 of them on awkward cases such as wrong entries, limits and steps out of order.",
+      "Rebuilt the shop from its written plan in a second, empty shop and compared the two.",
+    ],
+    tools: ["Shopify", "Shopify Flow"],
+    role: "Designed, built and tested the shop.",
+    status: "Built and tested.",
+    outcome: [
+      "2,218 of 2,220 values matched when the shop was rebuilt from its written plan.",
+      "The same plan and checks will be the starting point for your shop.",
+    ],
+    services: ["shopify"],
+    industry: "retail",
     further: [],
   },
   {

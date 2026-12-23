@@ -7,8 +7,8 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
   {
     title: "Working with ASMC",
     items: [
-      { q: "What services does ASMC provide?", a: "CRM implementation and migration, GoHighLevel implementation and management, automation and software integration, marketing infrastructure, and administration, operations and technical management. Projects can also cover data migration, business reporting, payments integration, AI-assisted operations, and SOPs and knowledge management." },
-      { q: "Which businesses do you work with?", a: "Trade and home-improvement businesses, property rental and letting businesses, and home-service businesses are ASMC's main sectors, with industry-specific systems for each. The same approach applies to other businesses that need a reliable CRM, connected tools and documented processes." },
+      { q: "What services does ASMC provide?", a: "CRM implementation and migration, GoHighLevel implementation and management, Shopify shops, automation and software integration, marketing infrastructure, and administration, operations and technical management. Projects can also cover data migration, business reporting, payments integration, AI-assisted operations, and SOPs and knowledge management." },
+      { q: "Which businesses do you work with?", a: "Trade and home-improvement businesses, property rental and letting businesses, and home-service businesses are ASMC's main sectors, with industry-specific systems for each. For shops and online retailers, we build, take over and run Shopify. The same approach applies to other businesses that need a reliable CRM, connected tools and documented processes." },
       { q: "Where is ASMC based, and which hours do you cover?", a: "ASMC is based in Valencia City, Philippines, and works with businesses in the UK and the US. We welcome Australian businesses, and cover UK, US and Australian business hours." },
       { q: "How is a project priced?", a: "Every project is scoped after an initial consultation and set out in a written proposal covering the deliverables, timeline and fees before work begins." },
       { q: "Are you taking on new projects?", a: "Yes. Book a consultation to discuss your systems and requirements, and we will follow up with a written proposal." },
@@ -26,7 +26,7 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
   {
     title: "Services and technology",
     items: [
-      { q: "Which platforms do you work with?", a: "GoHighLevel is ASMC's flagship implementation platform. We also work with trade job-management systems, other CRMs, Zapier, Make, n8n and Google Workspace, and we assess the tools you already use before recommending any change." },
+      { q: "Which platforms do you work with?", a: "GoHighLevel is ASMC's flagship implementation platform for service businesses, and Shopify is what we use for shops. We also work with trade job-management systems, other CRMs, Zapier, Make, n8n and Google Workspace, and we assess the tools you already use before recommending any change." },
       { q: "Do you build marketing systems?", a: "Yes. ASMC builds marketing infrastructure connected to your CRM: funnels and landing pages, lead capture, instant response and booking, tracking and attribution, email and SMS automation, and marketing reporting." },
       { q: "How do you use AI?", a: "For drafting, summarising and checking work within your systems. AI steps run behind approval checkpoints, so a person reviews anything before it is sent to a customer or changes a record, and each decision is logged." },
     ],

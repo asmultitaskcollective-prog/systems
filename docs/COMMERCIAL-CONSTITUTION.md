@@ -24,7 +24,7 @@ The accuracy standard carries over from the Library. The editorial tone does not
 
 **Decided by the owner only.** No change to positioning, services or offers without the owner's explicit go.
 
-- Today the site sells CRM, GoHighLevel, automation, marketing infrastructure, reporting and operations systems for service businesses in the UK and the US, and welcomes Australian businesses.
+- Today the site sells CRM, GoHighLevel, automation, marketing infrastructure, reporting and operations systems for service businesses in the UK and the US, and welcomes Australian businesses. It also sells Shopify to small shops: build, take over or run (added in the 24 December 2026 refresh, on the owner's go to publish it).
 - Proposed, not yet decided: a business growth, technology and operations agency, with three pillars:
   - Growth: marketing, websites, SEO, lead generation and funnels.
   - Technology: CRM, automation, AI, integrations and development.

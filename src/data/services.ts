@@ -18,6 +18,10 @@ export interface Service {
   approach: string[];
   tools: string[];
   cases: string[];
+  /** Pictures of the work, shown in the page's hero in place of the "typical situation" card. */
+  screens?: { caption: string; items: { src: string; alt: string }[] };
+  /** Who the service is for, in the structured data. Defaults to trade and home-service businesses. */
+  audience?: string;
   faq: QA[];
 }
 
@@ -226,6 +230,56 @@ export const SERVICES: Service[] = [
       { q: "Can GoHighLevel manage the whole job as well as the lead?", a: "GoHighLevel handles enquiries, follow-up, booking, customer communications and review requests well. For surveys, orders, installation scheduling and remedials, we either design those stages inside GoHighLevel or integrate a job-management system alongside it, depending on how the business operates." },
       { q: "What does ongoing technical management include?", a: "An agreed monthly scope, set out in writing: workflow maintenance, configuration changes, data hygiene checks, reporting and a summary of what changed. Larger projects are scoped separately in a proposal." },
       { q: "Can you document our processes?", a: "Yes. We write SOPs for each stage of a process and can build a searchable knowledge base from your team's existing know-how, as ASMC did for a payments company." },
+    ],
+  },
+  {
+    slug: "shopify",
+    name: "Shopify shops",
+    short: "Your Shopify shop built, the one you have taken over and repaired, or the daily orders, stock, refunds and messages run for you.",
+    seoTitle: "Shopify Shop Set-Up, Takeover and Management",
+    description:
+      "ASMC builds your Shopify shop, takes over the one you have, or runs it for you: products, delivery, orders, stock, refunds, messages and a weekly look at the figures.",
+    h1: "Shopify shops built, taken over or run for you",
+    lede:
+      "Shopify keeps your products, orders, stock, payments and customers in one place. ASMC will build your shop, take over the one you have, or run it for you. You keep the products, the customers and the decisions.",
+    pattern: "One system for your shop",
+    patternDetail:
+      "It does for shops what GoHighLevel does for trades and services: one place for everything from the first visit to the parcel and the refund.",
+    forWho: [
+      "You are opening a shop and want it ready to take orders from day one.",
+      "You have a shop somebody else built and need to know what is wrong with it.",
+      "Orders, stock and customer messages take up the hours you need for the products.",
+    ],
+    includes: [
+      { title: "Build a new shop", detail: "Products and delivery set up, tax and payment set up with you. Every way to pay is tried before you open, then again on opening day." },
+      { title: "Take over the one you have", detail: "The whole shop inspected, a written report with the worst problem first, then the repairs, each one tried as a shopper would." },
+      { title: "Run it for you", detail: "You pack the parcels. We take the orders, stock, refunds and messages, and read the figures every week." },
+      { title: "Changes made safely", detail: "Design work is done on a copy of the shop's theme and checked on a phone, through to the cart, before customers see it." },
+      { title: "Backups and handover", detail: "A dated backup every month in a folder you can open, and a two-page guide so you can take the work back at any time." },
+    ],
+    deliverables: ["A shop that is ready to take orders, or a written report on the one you have", "Products, delivery, tax and payment settings recorded in writing", "A weekly look at orders, stock and refunds when we run it", "A monthly backup and a handover guide"],
+    approach: [
+      "Send the shop's address, the number of orders a month and what you want done.",
+      "Read a written report on your shop, or a one-page plan if it is new, before anything is changed.",
+      "We build or repair, and try every change to the shopfront as a shopper on a phone.",
+      "Take it from there yourself, or have us run it week by week.",
+    ],
+    tools: ["Shopify", "Shopify Flow"],
+    cases: ["shopify-example-shop"],
+    screens: {
+      caption: "An example shop we built, on a phone.",
+      items: [
+        { src: "/screens/shop-phone-home.webp", alt: "The example shop's home page on a phone, with a banner and best sellers." },
+        { src: "/screens/shop-phone-product.webp", alt: "A T-shirt page with its photo, price and four sizes." },
+        { src: "/screens/shop-phone-cart.webp", alt: "The cart with two T-shirts, an offer applied and the total." },
+      ],
+    },
+    audience: "Small shops and retail businesses",
+    faq: [
+      { q: "Can you take over a Shopify shop somebody else built?", a: "Yes. We inspect the whole shop and send a written report in three parts: what stops the shop, what costs money and what can wait. You read it before anything is changed." },
+      { q: "Who owns the shop?", a: "You do. The shop, the web address and the bank details stay in your business's name throughout." },
+      { q: "What do we still do if you run the shop?", a: "You pack the parcels and make the decisions about products and prices. We take care of orders, stock, refunds, messages and the weekly figures." },
+      { q: "How do we start?", a: "Book a consultation, or send us the shop's address, the number of orders a month and what you want done." },
     ],
   },
 ];

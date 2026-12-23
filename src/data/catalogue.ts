@@ -1,8 +1,9 @@
-// The full service catalogue shown on the home page and the services hub. Five entries
+// The full service catalogue shown on the home page and the services hub. Six entries
 // have their own service page; the rest point to the solution page that shows the system.
 export const CATALOGUE = [
   { name: "CRM implementation and migration", href: "/services/crm-implementation/", detail: "Configuration of a new CRM, or a move from your current one: pipelines, stages, fields, permissions, calendars, forms and data migration." },
   { name: "GoHighLevel implementation and management", href: "/services/gohighlevel/", detail: "Our flagship platform. Sub-account builds, pipelines, conversations, calendars, funnels, workflows, reporting and ongoing management." },
+  { name: "Shopify shops", href: "/services/shopify/", detail: "A new shop built and tested, the one you have inspected and repaired, or the daily orders, stock, refunds and messages run for you." },
   { name: "Automation and software integration", href: "/services/workflow-automation/", detail: "Connected applications, synchronised records and automated routine work, using n8n, Zapier, Make, APIs and webhooks." },
   { name: "Marketing infrastructure", href: "/services/speed-to-lead/", detail: "Funnels, landing pages, lead capture, instant response, campaign tracking, attribution, email and SMS automation, and marketing reporting." },
   { name: "Software and data migration", href: "/solutions/systems-modernisation/", detail: "System assessment, data mapping, transformation, migration and reconciliation when you move from spreadsheets or an older platform." },

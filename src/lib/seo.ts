@@ -20,13 +20,14 @@ export function baseGraph(site: URL | undefined) {
       image: abs("/og/home.png", site),
       email: SITE.email,
       description:
-        "Business systems implementation and technical consultancy: CRM and GoHighLevel implementation, automation and integration, marketing infrastructure, migration and reporting for service businesses.",
+        "Business systems implementation and technical consultancy: CRM and GoHighLevel implementation, automation and integration, marketing infrastructure, migration and reporting for service businesses, and Shopify for shops.",
       slogan: "Every enquiry answered. Every job followed through.",
       address: { "@type": "PostalAddress", addressLocality: "Valencia City", addressCountry: SITE.country },
       areaServed: SITE.areaServed.map((name) => ({ "@type": "Country", name })),
       knowsAbout: [
         "Customer relationship management",
         "GoHighLevel",
+        "Shopify",
         "Workflow automation",
         "Speed to lead",
         "Marketing automation",
@@ -36,7 +37,7 @@ export function baseGraph(site: URL | undefined) {
         "Trade and home-improvement operations",
         "Property rental and letting CRM",
       ],
-      sameAs: [SITE.facebook, SITE.linkedin],
+      sameAs: [SITE.facebook, SITE.linkedin, SITE.youtube],
     },
     {
       "@type": "WebSite",

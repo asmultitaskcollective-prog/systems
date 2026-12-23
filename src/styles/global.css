@@ -437,6 +437,8 @@ h1, h2, h3 { font-family: inherit; letter-spacing: -0.02em; line-height: 1.12; t
 .shot figcaption { font-size: 0.8rem; color: var(--muted); }
 .hero .shot img { border-color: var(--dark-line); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
 .hero .shot figcaption { color: var(--dark-muted); }
+/* Phone pictures side by side, e.g. the Shopify page's hero. */
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
 .feature { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
 .feature:last-child { margin-bottom: 0; }
 .feature-flip > :first-child { order: 2; }
