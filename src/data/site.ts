@@ -25,26 +25,20 @@ export const SITE = {
 };
 
 
-// GoHighLevel embeds. ASMC does not run on GoHighLevel (trial ended December 2026), so the
-// three widget URLs are empty and each page shows the plain-email fallback in GhlEmbed.astro.
-// To switch the widgets back on, paste the URLs here (docs/GHL-BUILD-GUIDE.md). The ones used
-// during the trial were:
-//   contactForm     https://api.leadconnectorhq.com/widget/form/2tJYr6JwlXPGCkuDjx80?enquiry_type=Project
-//   bookingCalendar https://api.leadconnectorhq.com/widget/booking/ep9EV9maJ3E3BDfhU3hb
-//   healthCheck     https://api.leadconnectorhq.com/widget/form/kuM1iuvVYNGwc98RGnkJ
-export const GHL = {
-  // "Work with me - Enquiry" form; enquiry_type=Project pre-selects a project enquiry.
-  contactForm: "",
-  contactFormHeight: 640,
-  // "Discovery call" calendar, 30 minutes.
-  bookingCalendar: "",
-  bookingCalendarHeight: 720,
-  // Stand-in until a health-check survey is built: the form GoHighLevel names "ASMC Pilot
-  // Application" (visitors never see that name). Swap in the survey URL when it exists.
-  healthCheck: "",
-  healthCheckHeight: 900,
-  embedScript: "https://link.msgsndr.com/js/form_embed.js",
+// The enquiry form, booking calendar and health check. They are pages of ASMC's own workspace in
+// D'Workbench (Marketing > Forms & booking), so what people send arrives there as a lead. Edit their
+// wording there, not here. Empty a url and its page goes back to the plain-email fallback.
+// The address must also be allowed by frame-src in public/_headers.
+const DWORKBENCH = "https://prog-dworkbench.vercel.app";
+export const FORMS = {
+  contact: { url: `${DWORKBENCH}/f/asmc-team/enquiry`, height: 860 },
+  // Held until D'Workbench collects mail and bookings on a timer: the calendar confirms a time at once,
+  // so nobody may see it first. To switch it on: `${DWORKBENCH}/book/asmc-team/discovery-call`
+  booking: { url: "", height: 1100 },
+  health: { url: `${DWORKBENCH}/f/asmc-team/health-check`, height: 960 },
 };
+/** True when any of them is on (drives the privacy wording). */
+export const formsOn = Object.values(FORMS).some((form) => form.url);
 
 export const NAV = [
   {

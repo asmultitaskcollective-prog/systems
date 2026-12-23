@@ -1,12 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import GhlEmbed from "../components/GhlEmbed.astro";
+import LeadForm from "../components/LeadForm.astro";
 import FaqList from "../components/FaqList.astro";
 import { faqPage, service } from "../lib/seo";
-import { GHL } from "../data/site";
+import { FORMS } from "../data/site";
 
-const hasQuestionnaire = Boolean(GHL.healthCheck);
+const hasQuestionnaire = Boolean(FORMS.health.url);
 
 const areas = [
   { name: "Enquiry capture", q: "Do all your enquiry sources land in one place, tagged with where they came from?" },
@@ -37,7 +37,7 @@ const schema = [
   eyebrow="Free assessment"
   title="Business systems health check"
   lede={hasQuestionnaire
-    ? "Answer a short set of questions about how enquiries, follow-up and jobs run in your business. We reply in writing with the areas we would improve first."
+    ? "Tell us how enquiries, follow-up and jobs run in your business. We reply in writing with the areas we would improve first."
     : "Email us your business name and one place where an enquiry or job gets stuck. We reply in writing with the areas we would improve first."}
   primary={{ label: hasQuestionnaire ? "Start the health check" : "Request by email", href: "#check" }}
 >
@@ -62,7 +62,7 @@ const schema = [
 <section class="section tint" id="check">
   <div class="wrap narrow">
     <div class="section-head"><span class="eyebrow">The health check</span><h2>{hasQuestionnaire ? "Start the health check" : "Request a health check by email"}</h2><p>{hasQuestionnaire ? "Tell us how enquiries and jobs move through your business." : "Start with one example, such as a quote that went quiet or a job waiting on a handoff."}</p></div>
-    <GhlEmbed kind="health" title="ASMC business systems health check" subject="Systems health check" />
+    <LeadForm kind="health" title="ASMC business systems health check" subject="Systems health check" />
     <p>Prefer to explore at your own pace? <a href="/business-needs/">Try the business systems quiz</a> for a plan you can save and use with your team.</p>
   </div>
 </section>

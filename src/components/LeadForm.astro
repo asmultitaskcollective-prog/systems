@@ -1,0 +1,26 @@
+---
+// An enquiry form, the health check or the booking calendar, served by D'Workbench and shown in this
+// page. The addresses live in src/data/site.ts (FORMS). When one is empty, a plain-email fallback is
+// shown instead. The visitor's campaign tags are passed on, so the lead records where it came from.
+import { FORMS, SITE } from "../data/site";
+interface Props {
+  kind: "contact" | "booking" | "health";
+  title: string;
+  subject: string;
+}
+const { kind, title, subject } = Astro.props;
+const { url, height } = FORMS[kind];
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+---
+{url ? (
+  <div class={`lead-form lead-form-${kind}`} data-lead-form={kind}>
+    <iframe src={url} title={title} style={`width:100%;height:${height}px;border:none;border-radius:12px`}></iframe>
+    <p class="lead-form-alt">Form not showing? <a href={url} target="_blank" rel="noopener">Open it in a new tab</a>, or email <a href={mail}>{SITE.email}</a>.</p>
+  </div>
+) : (
+  <div class="ghl-fallback" role="note" data-ghl-slot={kind}>
+    <p class="ghl-fallback-title">{kind === "booking" ? "Book by email." : kind === "health" ? "Request the health check by email." : "Get in touch by email."}</p>
+    <p>Email <a href={mail}>{SITE.email}</a> with your name, your business and {kind === "booking" ? "two or three times that suit you, with your time zone" : kind === "health" ? "a line on where leads or jobs slip" : "what you'd like help with"}.</p>
+    <a class="btn btn-outline" href={mail}>Email ASMC</a>
+  </div>
+)}
