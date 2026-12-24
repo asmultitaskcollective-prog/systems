@@ -8,7 +8,6 @@ export const SITE = {
   facebookName: "ASMultiTask Collective",
   facebook: "https://www.facebook.com/profile.php?id=61578736109932",
   linkedin: "https://www.linkedin.com/company/108138408/",
-  /** In the structured data now. Add it to the footer once the first video is up. */
   youtube: "https://www.youtube.com/@ASMulti-TaskCollective",
   /** The brand line, as on the Facebook Page. */
   tagline: "Business systems, automation and technical implementation for service businesses in the UK, the US and Australia.",
