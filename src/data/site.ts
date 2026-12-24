@@ -9,6 +9,7 @@ export const SITE = {
   facebook: "https://www.facebook.com/profile.php?id=61578736109932",
   linkedin: "https://www.linkedin.com/company/108138408/",
   youtube: "https://www.youtube.com/@ASMulti-TaskCollective",
+  instagram: "https://www.instagram.com/asmultitaskcollective/",
   /** The brand line, as on the Facebook Page. */
   tagline: "Business systems, automation and technical implementation for service businesses in the UK, the US and Australia.",
   /** The brand's eyebrow line, as on the Facebook cover. */

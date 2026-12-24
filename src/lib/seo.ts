@@ -37,7 +37,7 @@ export function baseGraph(site: URL | undefined) {
         "Trade and home-improvement operations",
         "Property rental and letting CRM",
       ],
-      sameAs: [SITE.facebook, SITE.linkedin, SITE.youtube],
+      sameAs: [SITE.facebook, SITE.linkedin, SITE.youtube, SITE.instagram],
     },
     {
       "@type": "WebSite",
