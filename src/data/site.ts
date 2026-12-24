@@ -12,6 +12,7 @@ export const SITE = {
   youtube: "https://www.youtube.com/@ASMulti-TaskCollective",
   instagram: "https://www.instagram.com/asmultitaskcollective/",
   tiktok: "https://www.tiktok.com/@asmultitaskcollective",
+  x: "https://x.com/ASMC_dOperator",
   /** The brand line, as on the Facebook Page. */
   tagline: "Business systems, automation and technical implementation for service businesses in the UK, the US and Australia.",
   /** The brand's eyebrow line, as on the Facebook cover. */

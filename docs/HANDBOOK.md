@@ -295,6 +295,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| twenty-five December 2026 | ASMC X (`SITE.x`, https://x.com/ASMC_dOperator) added to the footer and the organization `sameAs`. |
 | twenty-four December 2026 | ASMC Instagram (`SITE.instagram`, https://www.instagram.com/asmultitaskcollective/) added to the footer and the organization `sameAs`. |
 | twenty-four December 2026 | ASMC TikTok (`SITE.tiktok`, https://www.tiktok.com/@asmultitaskcollective) added to the footer and the organization `sameAs`; the ASMC Facebook group (`SITE.facebookGroup`) added to the footer. |
 | twenty-four December 2026 | Refresh, matched to the YouTube channel: new `/services/shopify/` (build, take over, run) and `/case-studies/shopify-example-shop/`, with the wording and figures already approved for the portfolio's Shopify offer and Grimoire 024; retail page points to them; D'Workbench page and case study describe what is in use now; dental and retail added to the menu; YouTube channel in the structured data only, until its first video is up. |
