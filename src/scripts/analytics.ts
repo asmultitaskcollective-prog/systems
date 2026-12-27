@@ -102,7 +102,12 @@ if (allowed) {
 
 // The answer may change in another tab, or while this page waits behind the Back button.
 const recheck = () => {
-  if (loaded && read(CHOICE) === "no") stop();
+  const choice = read(CHOICE);
+  if (loaded && choice === "no") stop();
+  else if (!loaded && choice === "yes") {
+    if (banner) banner.hidden = true;
+    load();
+  }
 };
 window.addEventListener("storage", recheck);
 window.addEventListener("pageshow", recheck);

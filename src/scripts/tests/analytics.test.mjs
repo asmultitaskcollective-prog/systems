@@ -22,7 +22,7 @@ const code = outputText.replace(/^export \{\};?$/m, "");
 function open(choice, hostname = HOST) {
   const store = new Map(choice ? [["asmc-analytics", choice]] : []);
   const heard = {};
-  const page = { reloads: 0, scripts: [] };
+  const page = { reloads: 0, scripts: [], cookieWrites: [] };
   class Element {
     constructor(matches) { this.matches = matches; }
     closest(selector) { return this.matches[selector] ?? null; }
@@ -37,7 +37,8 @@ function open(choice, hostname = HOST) {
     localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
     location: { hostname, pathname: "/contact/", reload: () => page.reloads++ },
     document: {
-      cookie: "",
+      get cookie() { return "_ga=1; _ga_TEST=2; other=3"; },
+      set cookie(text) { page.cookieWrites.push(text); },
       getElementById: () => banner,
       createElement: () => ({}),
       head: { append: (one) => page.scripts.push(one.src) },
@@ -49,6 +50,9 @@ function open(choice, hostname = HOST) {
     page,
     banner,
     window,
+    store,
+    hear: (type) => heard[type]({}),
+    click: (selector) => heard.click({ target: new Element({ [selector]: {} }) }),
     answer: (value) => heard.click({ target: new Element({ "[data-consent]": { dataset: { consent: value } } }) }),
     message: (origin, from, data) => heard.message({ origin, source: from, data }),
     frame,
@@ -82,6 +86,35 @@ test("Decline after Accept switches it off and starts the page again", () => {
   site.answer("no");
   assert.equal(site.window[OFF], true);
   assert.equal(site.page.reloads, 1);
+  assert.equal(site.store.get("asmc-analytics"), "no");
+  const cleared = new Set(site.page.cookieWrites.filter((w) => /expires=Thu, 01 Jan 1970/.test(w)).map((w) => w.split("=")[0]));
+  assert.deepEqual([...cleared], ["_ga", "_ga_TEST"]);
+});
+
+for (const signal of ["storage", "pageshow"]) {
+  test(`an answer given elsewhere is followed (${signal})`, () => {
+    const accepted = open(null);
+    accepted.store.set("asmc-analytics", "yes");
+    accepted.hear(signal);
+    assert.equal(accepted.page.scripts.length, 1);
+    assert.equal(accepted.banner.hidden, true);
+
+    const declined = open("yes");
+    declined.store.set("asmc-analytics", "no");
+    declined.hear(signal);
+    assert.equal(declined.window[OFF], true);
+    assert.equal(declined.page.reloads, 1);
+  });
+}
+
+test("an email link counts, but only after Accept", () => {
+  const link = 'a[href^="mailto:"]';
+  const site = open(null);
+  site.click(link);
+  assert.deepEqual(site.events(), []);
+  site.answer("yes");
+  site.click(link);
+  assert.deepEqual(site.events(), ["email_click"]);
 });
 
 test("a sent form counts once, and only from our own form", () => {
