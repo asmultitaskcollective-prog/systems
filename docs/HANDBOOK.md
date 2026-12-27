@@ -102,7 +102,7 @@ src/
     pages.ts            the page registry: path, title, description, share-image text for every page
   lib/seo.ts            JSON-LD builders (organization graph, Service, FAQPage, ItemList, BlogPosting)
   layouts/Base.astro    <head> meta, JSON-LD, header with dropdowns, mobile menu, breadcrumbs, footer
-  components/           PageHero (the single H1), CtaBand, FaqList, Testimonials, JobPath, GhlEmbed
+  components/           PageHero (the single H1), CtaBand, FaqList, Testimonials, JobPath, GhlEmbed, SocialLinks (footer logos)
   pages/                one file per page; [slug].astro files generate services, industries, cases, insights
     og/[key].png.ts     renders each page's share image with sharp at build time
     sitemap.xml.ts, robots.txt.ts, llms.txt.ts
@@ -295,6 +295,7 @@ The content rules in `docs/DECISIONS.md` apply to every edit:
 
 | Date | Change |
 |---|---|
+| twenty-seven December 2026 | Footer social links are logos instead of text (`src/components/SocialLinks.astro`), same destinations; the footer keyboard outline is teal so it shows on the dark background. |
 | twenty-five December 2026 | ASMC X (`SITE.x`, https://x.com/ASMC_dOperator) added to the footer and the organization `sameAs`. |
 | twenty-four December 2026 | ASMC Instagram (`SITE.instagram`, https://www.instagram.com/asmultitaskcollective/) added to the footer and the organization `sameAs`. |
 | twenty-four December 2026 | ASMC TikTok (`SITE.tiktok`, https://www.tiktok.com/@asmultitaskcollective) added to the footer and the organization `sameAs`; the ASMC Facebook group (`SITE.facebookGroup`) added to the footer. |

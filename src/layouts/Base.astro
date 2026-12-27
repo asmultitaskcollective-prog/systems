@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SocialLinks from "../components/SocialLinks.astro";
 import { ANALYTICS, SITE, NAV } from "../data/site";
 import { pageMeta, ogKey, UNLISTED } from "../data/pages";
 import { SERVICES } from "../data/services";
@@ -129,7 +130,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
       <p>{SITE.tagline}</p>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p>{SITE.location} · {SITE.hours}</p>
-      <p><a href={SITE.facebook} rel="me">ASMC on Facebook</a> · <a href={SITE.facebookGroup}>Facebook group</a> · <a href={SITE.linkedin} rel="me">LinkedIn</a> · <a href={SITE.youtube} rel="me">YouTube</a> · <a href={SITE.instagram} rel="me">Instagram</a> · <a href={SITE.tiktok} rel="me">TikTok</a> · <a href={SITE.x} rel="me">X</a></p>
+      <SocialLinks />
     </div>
     <div>
       <h2>Services</h2>
