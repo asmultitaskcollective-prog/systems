@@ -4,6 +4,8 @@ Logos identify the software discussed on the site. They do not indicate sponsors
 
 D’Library files are reused from Aaron’s public asset set. Other icons use [Simple Icons 16.41.0](https://www.npmjs.com/package/simple-icons/v/16.41.0), with the catalogue’s colour applied. Simple Icons is licensed under CC0; the individual marks may be subject to separate trademark rules. The site serves only its local copies.
 
+The footer marks in `src/components/SocialLinks.astro` are inline paths from Simple Icons 16.40.0, except the LinkedIn mark and the people icon for the Facebook group, which are drawn in that file.
+
 | Asset | Source |
 | --- | --- |
 | `gohighlevel.png` | https://dlibrary-omega.vercel.app/assets/logos/gohighlevel.png |
