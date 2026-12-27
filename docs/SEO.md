@@ -31,7 +31,8 @@ Run `npm run build && npm run check:seo` after any content change.
 - **Your own visits:** press Decline once in each browser you use.
 - **Testing away from the live site:** run `localStorage.setItem("asmc-analytics-test", "1")` in the browser and reload. Those visits are sent in debug mode.
 - **Cloudflare Web Analytics** and D'Workbench's own visit count need no cookie and count everybody, so expect them to be higher than Google Analytics.
-- `npm run check:csp` fails if a page loads Google before consent, if the security policy would block it after consent, or if the privacy page doesn't mention it.
+- `npm run check:csp` fails if a page's own HTML loads Google, if the security policy would block it after consent, or if the privacy page doesn't mention it. Whether the script itself waits for a yes needs a browser: open a page with no answer stored, and no request may go to Google.
+- **Google settings that match the privacy page:** form interactions and user-provided data collection are off. Turn either on only together with a privacy page change.
 
 ## What carries over to GoHighLevel, and what doesn't
 

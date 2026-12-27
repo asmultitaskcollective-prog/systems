@@ -25,11 +25,13 @@ const read = (key: string) => {
 };
 
 const testing = read(TESTING) === "1";
+const allowed = Boolean(ANALYTICS.id) && (location.hostname === ANALYTICS.host || testing);
 const banner = document.getElementById("consent");
+let openedFrom: HTMLElement | null = null;
 let loaded = false;
 
 function load() {
-  if (loaded) return;
+  if (loaded || !allowed) return;
   loaded = true;
   window.dataLayer = window.dataLayer || [];
   // gtag.js reads the arguments object itself, so this can't be an arrow function with rest arguments.
@@ -58,7 +60,9 @@ const track = (event: string, details: Record<string, string>) => {
   if (loaded) window.gtag?.("event", event, { page_path: location.pathname, ...details });
 };
 
+/** Stops Google Analytics at once, then clears its cookies. In that order: a running tag writes its cookie again as the page closes. */
 function forget() {
+  (window as unknown as Record<string, boolean>)[`ga-disable-${ANALYTICS.id}`] = true;
   for (const pair of document.cookie.split(";")) {
     const name = pair.split("=")[0].trim();
     if (!/^_ga(_|$)/.test(name)) continue;
@@ -75,26 +79,40 @@ function choose(answer: "yes" | "no") {
     // Storage is blocked: the choice holds for this page only.
   }
   if (banner) banner.hidden = true;
+  openedFrom?.focus();
+  openedFrom = null;
   if (answer === "yes") load();
-  else {
-    forget();
-    // A script that is already running can't be taken back out, so start the page again without it.
-    if (loaded) location.reload();
-  }
+  else stop();
 }
 
-if (ANALYTICS.id && (location.hostname === ANALYTICS.host || testing)) {
+function stop() {
+  forget();
+  // A script that is already running can't be taken back out, so start the page again without it.
+  if (loaded) location.reload();
+}
+
+if (allowed) {
   const choice = read(CHOICE);
   if (choice === "yes") load();
-  else if (choice !== "no" && banner) banner.hidden = false;
+  else if (choice === "no") forget();
+  else if (banner) banner.hidden = false;
 }
+
+// The answer may change in another tab, or while this page waits behind the Back button.
+const recheck = () => {
+  if (loaded && read(CHOICE) === "no") stop();
+};
+window.addEventListener("storage", recheck);
+window.addEventListener("pageshow", recheck);
 
 document.addEventListener("click", (event) => {
   const target = event.target instanceof Element ? event.target : null;
   if (!target) return;
   const answer = target.closest<HTMLElement>("[data-consent]")?.dataset.consent;
   if (answer === "yes" || answer === "no") return choose(answer);
-  if (target.closest("[data-consent-open]") && banner) {
+  const opener = target.closest<HTMLElement>("[data-consent-open]");
+  if (opener && banner) {
+    openedFrom = opener;
     banner.hidden = false;
     banner.querySelector("button")?.focus();
     return;
