@@ -33,6 +33,8 @@ let loaded = false;
 function load() {
   if (loaded || !allowed) return;
   loaded = true;
+  // An earlier Decline on this page switched the tag off; without this, Accept would count nothing until the next page.
+  (window as unknown as Record<string, boolean>)[`ga-disable-${ANALYTICS.id}`] = false;
   window.dataLayer = window.dataLayer || [];
   // gtag.js reads the arguments object itself, so this can't be an arrow function with rest arguments.
   window.gtag = function () {
@@ -100,7 +102,12 @@ if (allowed) {
 
 // The answer may change in another tab, or while this page waits behind the Back button.
 const recheck = () => {
-  if (loaded && read(CHOICE) === "no") stop();
+  const choice = read(CHOICE);
+  if (loaded && choice === "no") stop();
+  else if (!loaded && choice === "yes") {
+    if (banner) banner.hidden = true;
+    load();
+  }
 };
 window.addEventListener("storage", recheck);
 window.addEventListener("pageshow", recheck);
