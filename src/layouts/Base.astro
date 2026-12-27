@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { SITE, NAV } from "../data/site";
+import { ANALYTICS, SITE, NAV } from "../data/site";
 import { pageMeta, ogKey, UNLISTED } from "../data/pages";
 import { SERVICES } from "../data/services";
 import { INDUSTRIES } from "../data/industries";
@@ -67,6 +67,7 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
 {bing && <meta name="msvalidate.01" content={bing}>}
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />
 <script src="../scripts/lead-source.ts"></script>
+<script src="../scripts/analytics.ts"></script>
 <script>
   import { initReveal } from "../lib/reveal";
   initReveal();
@@ -158,8 +159,17 @@ const bing = import.meta.env.BING_SITE_VERIFICATION;
   </div>
   <div class="wrap footer-base">
     <p>© {new Date().getFullYear()} AS Multi-Task Collective (ASMC).</p>
-    <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a>{ANALYTICS.id && <> · <button type="button" class="link-button" data-consent-open>Cookie choices</button></>}</p>
   </div>
 </footer>
+{ANALYTICS.id && (
+  <section class="consent" id="consent" aria-label="Cookie choice" data-nosnippet hidden>
+    <p>May we use Google Analytics cookies to see which pages people find useful? <a href="/privacy/#cookies">How we use them</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-outline" data-consent="yes">Accept</button>
+      <button type="button" class="btn btn-outline" data-consent="no">Decline</button>
+    </div>
+  </section>
+)}
 </body>
 </html>

@@ -34,7 +34,7 @@ export const SITE = {
 // D'Workbench (Marketing > Forms & booking), so what people send arrives there as a lead. Edit their
 // wording there, not here. Empty a url and its page goes back to the plain-email fallback.
 // The address must also be allowed by frame-src in public/_headers.
-const DWORKBENCH = "https://prog-dworkbench.vercel.app";
+export const DWORKBENCH = "https://prog-dworkbench.vercel.app";
 export const FORMS = {
   contact: { url: `${DWORKBENCH}/f/asmc-team/enquiry`, height: 860 },
   // A time is booked the moment it is sent. Its hours and days off are set in D'Workbench, and each
@@ -44,6 +44,9 @@ export const FORMS = {
 };
 /** Where each arrival is counted by source (Marketing > Attribution). Its address must be allowed by connect-src in public/_headers. */
 export const VISITS = `${DWORKBENCH}/v/asmc-team`;
+/** Google Analytics, loaded only after a visitor accepts it, and only on the live address (src/scripts/analytics.ts).
+ *  Property "ASMC website" in the ASMC Google account. Empty the id to turn it off and drop the cookie question. */
+export const ANALYTICS = { id: "G-38C2HP5YCE", host: "asmc.pages.dev" };
 /** True when any of them is on (drives the privacy wording). */
 export const formsOn = Object.values(FORMS).some((form) => form.url);
 
