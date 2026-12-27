@@ -33,6 +33,8 @@ let loaded = false;
 function load() {
   if (loaded || !allowed) return;
   loaded = true;
+  // An earlier Decline on this page switched the tag off; without this, Accept would count nothing until the next page.
+  (window as unknown as Record<string, boolean>)[`ga-disable-${ANALYTICS.id}`] = false;
   window.dataLayer = window.dataLayer || [];
   // gtag.js reads the arguments object itself, so this can't be an arrow function with rest arguments.
   window.gtag = function () {

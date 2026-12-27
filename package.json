@@ -21,6 +21,7 @@
     "ghl": "astro build && node scripts/ghl-export.mjs",
     "icons": "node scripts/make-icons.mjs",
     "test:estimator": "node --test \"src/estimator/tests/*.test.mjs\"",
+    "test:analytics": "node --test \"src/scripts/tests/*.test.mjs\"",
     "check:estimator": "node scripts/check-estimator-lead.mjs",
     "prebuild": "node scripts/check-estimator-lead.mjs"
   },
