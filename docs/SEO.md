@@ -17,11 +17,21 @@ How the site is set up to rank in Google and Bing and to be cited by AI answer e
 | Sitemap and robots | `sitemap.xml` lists every page; `robots.txt` allows all crawlers, including AI crawlers | `src/pages/` |
 | llms.txt | A plain-text summary of ASMC with every page and its description | `src/pages/llms.txt.ts` |
 | Internal links | Breadcrumbs, a services and industries menu, related services, case studies and articles on every page, and no broken internal links (checked) | templates |
-| Speed | Static HTML, no client-side framework, CSS inlined, one self-hosted variable font, lazy-loaded images and embeds, no tracking scripts | `astro.config.mjs` |
+| Speed | Static HTML, no client-side framework, CSS inlined, one self-hosted variable font, lazy-loaded images and embeds, no tracking scripts until a visitor accepts analytics | `astro.config.mjs` |
 | Accessibility | Skip link, landmarks, labelled navigation, visible focus, alt text, 44px targets, reduced-motion support, a menu that works without JavaScript | templates and `global.css` |
 | Search Console and Bing | Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` and the meta tags print themselves (in GoHighLevel, use the domain's DNS verification instead) | `src/layouts/Base.astro` |
 
 Run `npm run build && npm run check:seo` after any content change.
+
+## Visit counts and Google Analytics (27 December 2026)
+
+- **Google Analytics 4:** property "ASMC website" (528785099), measurement ID `G-38C2HP5YCE`, in the ASMC Google account. Set in `ANALYTICS` in `src/data/site.ts`; loaded by `src/scripts/analytics.ts` only after a visitor presses Accept, and only on `asmc.pages.dev`. Advertising features are off. No Tag Manager: there is one tag.
+- **Events:** `enquiry_sent` (contact form or health check), `booking_made` and `email_click`. They carry the page and which form, never what was typed.
+- **How a send is known:** the forms are frames from D'Workbench. The site counts one only when the frame posts `{ type: "dworkbench:sent" }`. Until D'Workbench posts that message, these two events stay at zero; the leads themselves are in D'Workbench either way.
+- **Your own visits:** press Decline once in each browser you use.
+- **Testing away from the live site:** run `localStorage.setItem("asmc-analytics-test", "1")` in the browser and reload. Those visits are sent in debug mode.
+- **Cloudflare Web Analytics** and D'Workbench's own visit count need no cookie and count everybody, so expect them to be higher than Google Analytics.
+- `npm run check:csp` fails if a page loads Google before consent, if the security policy would block it after consent, or if the privacy page doesn't mention it.
 
 ## What carries over to GoHighLevel, and what doesn't
 
