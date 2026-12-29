@@ -1,3 +1,4 @@
+import { OFFER } from "./site";
 import type { QA } from "./services";
 
 // Site-wide questions for /faq/ and the home page. Answers are visible on the page,
@@ -10,7 +11,7 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
       { q: "What services does ASMC provide?", a: "CRM implementation and migration, GoHighLevel implementation and management, Shopify shops, automation and software integration, marketing infrastructure, and administration, operations and technical management. Projects can also cover data migration, business reporting, payments integration, AI-assisted operations, and SOPs and knowledge management." },
       { q: "Which businesses do you work with?", a: "Trade and home-improvement businesses, property rental and letting businesses, and home-service businesses are ASMC's main sectors, with industry-specific systems for each. For shops and online retailers, we build, take over and run Shopify. The same approach applies to other businesses that need a reliable CRM, connected tools and documented processes." },
       { q: "Where is ASMC based, and which hours do you cover?", a: "ASMC is based in Valencia City, Philippines, and works with businesses in the UK and the US. We welcome Australian businesses, and cover UK, US and Australian business hours." },
-      { q: "How is a project priced?", a: "Every project is scoped after an initial consultation and set out in a written proposal covering the deliverables, timeline and fees before work begins." },
+      { q: "How is a project priced?", a: "Every project is scoped after an initial consultation and set out in a written proposal covering the deliverables, timeline and fees before work begins." + (OFFER.open ? ` The GoHighLevel upkeep plan has a set price of US$${OFFER.monthly} a month, and the first five clients on it get their setup free.` : "") },
       { q: "Are you taking on new projects?", a: "Yes. Book a consultation to discuss your systems and requirements, and we will follow up with a written proposal." },
     ],
   },

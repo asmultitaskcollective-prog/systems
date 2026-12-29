@@ -24,6 +24,7 @@ const BY_PATH: Record<string, Variant> = {
   "/case-studies/": "layers",
   "/process/": "flow",
   "/health-check/": "layers",
+  "/free-setup/": "flow",
   "/insights/": "layers",
 };
 
