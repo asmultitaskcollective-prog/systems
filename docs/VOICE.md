@@ -52,7 +52,7 @@ Wording to use:
 ## Facts that stay true (don't change these)
 
 - No client names, campaign names, client cities or names of a client's own software (see `npm run check:claims`).
-- Don't invent results, figures, clients, team members, certifications or production deployments. Never say "expert". Publish no prices. Publish no atlas count.
+- Don't invent results, figures, clients, team members, certifications or production deployments. Never say "expert". Publish no prices except the upkeep plan (`OFFER` in `src/data/site.ts`). Publish no atlas count.
 - Australia is a market ASMC welcomes. ASMC has no Australian clients yet.
 - Implementation status stays accurate. On the solution pages, the badges are: Delivered, Built and tested, In development, Built to order. Don't describe a tested or demonstration build as a live client deployment.
 - Case studies describe completed work in the past tense. Don't claim ongoing client work unless the record says it's ongoing.

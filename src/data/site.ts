@@ -1,6 +1,7 @@
 // Facts about ASMC used on every page and in structured data.
 // Content rules (see docs/DECISIONS.md): every line must be true today. No client names,
-// no unverified figures, no certificates, never "expert", no prices until Aaron sets them.
+// no unverified figures, no certificates, never "expert", and no prices except OFFER,
+// which the owner set on 30 December 2026.
 
 export const SITE = {
   name: "AS Multi-Task Collective",
@@ -29,6 +30,9 @@ export const SITE = {
     "ASMC is a business systems implementation and technical consultancy working with businesses in the UK and the US and welcoming Australian businesses. Our client work includes home-improvement, trade, roofing and property rental businesses.",
 };
 
+/** The one published price: free setup with the monthly upkeep plan (/free-setup/), in US dollars.
+ *  Set `open` to false when the five places are taken. */
+export const OFFER = { monthly: 275, open: true };
 
 // The enquiry form, booking calendar and health check. They are pages of ASMC's own workspace in
 // D'Workbench (Marketing > Forms & booking), so what people send arrives there as a lead. Edit their
@@ -57,6 +61,7 @@ export const NAV = [
     children: [
       { label: "CRM implementation and migration", href: "/services/crm-implementation/" },
       { label: "GoHighLevel implementation", href: "/services/gohighlevel/" },
+      { label: "Free GoHighLevel setup with monthly upkeep", href: "/free-setup/" },
       { label: "Shopify shops", href: "/services/shopify/" },
       { label: "Automation and software integration", href: "/services/workflow-automation/" },
       { label: "Marketing infrastructure", href: "/services/speed-to-lead/" },

@@ -11,7 +11,7 @@ import { INDUSTRIES } from "../data/industries";
 import { CASES } from "../data/cases";
 import { SHOWCASES } from "../data/showcases";
 import { HOME_FAQ } from "../data/faq";
-import { FORMS } from "../data/site";
+import { FORMS, OFFER } from "../data/site";
 import { faqPage, itemList } from "../lib/seo";
 
 const flow = [
@@ -57,6 +57,18 @@ const schema = [
     <figcaption class="panel-foot">Demonstration data. The list shows what needs attention and what moves next.</figcaption>
   </figure>
 </PageHero>
+
+{OFFER.open && (
+  <section class="offer" aria-labelledby="offer-title">
+    <div class="wrap">
+      <div>
+        <h2 id="offer-title">Your GoHighLevel setup, free.</h2>
+        <p>Our first five clients on the ${OFFER.monthly} a month upkeep plan get the full setup free. Cancel anytime.</p>
+      </div>
+      <a class="btn btn-offer" href="/free-setup/">See the free setup</a>
+    </div>
+  </section>
+)}
 
 <section class="section tint" id="featured-work" aria-labelledby="featured-work-title">
   <div class="wrap about-teaser">
@@ -295,6 +307,12 @@ const schema = [
 </Base>
 
 <style>
+.offer { background: var(--teal); color: var(--dark); padding: clamp(1.5rem, 3.5vw, 2.25rem) 0; }
+.offer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem; }
+.offer h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; }
+.offer p { margin-top: 0.35rem; max-width: 44rem; }
+.btn-offer { background: var(--dark); color: #fff; }
+.btn-offer:hover { background: var(--dark-2); color: #fff; }
 /* Business systems quiz: prominent entry and a non-interactive worked example. */
 .business-needs-feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: clamp(1.4rem, 4vw, 3rem); padding: clamp(1.25rem, 4vw, 3rem); background: var(--tint); border: 1px solid var(--line-md); border-radius: 1rem; }
 .business-needs-intro { display: grid; justify-items: start; gap: 0.85rem; }

@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import { SITE } from "../data/site";
+import { OFFER, SITE } from "../data/site";
 ---
 <Base path="/terms/" crumbs={[{ name: "Terms", path: "/terms/" }]}>
-<PageHero compact eyebrow="Terms" title="Terms of business" lede="How AS Multi-Task Collective (ASMC) works with clients, in plain language. The written proposal for your project is the agreement: where it says something different, the proposal wins. Last updated eleven December 2026." />
+<PageHero compact eyebrow="Terms" title="Terms of business" lede="How AS Multi-Task Collective (ASMC) works with clients, in plain language. The written proposal for your project is the agreement: where it says something different, the proposal wins. Last updated 30 December 2026." />
 <section class="section">
   <div class="wrap narrow prose">
     <h2>Who we are</h2>
@@ -14,8 +14,21 @@ import { SITE } from "../data/site";
     <p>Every project starts with a free call. If there's a fit, we send a written scope and quote: what we'll build, what's not included, the price, the timeline and how support works afterwards. Work starts only once you've accepted it in writing. We don't charge for the call or the proposal.</p>
 
     <h2>Fees and payment</h2>
-    <p>Fees and payment dates are in your proposal. We don't publish prices because every business's systems are different.</p>
+    <p>Fees and payment dates are in your proposal. The one plan with a published price is the GoHighLevel upkeep plan below.</p>
     <p>Software you use is billed to you by its provider, not resold by us: for example GoHighLevel, phone and text-message usage, Zapier or Make. Your proposal lists which subscriptions the work needs.</p>
+
+    <h2 id="upkeep-plan">The GoHighLevel upkeep plan and free setup</h2>
+    <ul>
+      <li>The plan is US${OFFER.monthly} a month, paid in advance. The first five clients on it get their setup free.</li>
+      <li>We agree the setup with you in writing before we start. Anything beyond it, or beyond two small changes a month, is quoted first. Unused changes don't carry over.</li>
+      <li>You pay the first month before we build, and it covers your first month live. If you stop before then, it isn't refunded and you keep what's finished. If we can't finish the setup, we refund it.</li>
+      <li>If we wait more than 30 days for something we need from you, your first month starts then.</li>
+      <li>You can cancel anytime with no cancellation fee. The plan ends with the month you've paid for, and the finished setup stays yours.</li>
+      <li>We fix what we built if it breaks. Faults caused by someone else's changes or by another provider are quoted first.</li>
+      <li>Texts and payments start once the companies that provide them approve your business.</li>
+      <li>Patient information stays out of the system until the HIPAA agreements are signed and HighLevel's HIPAA option is on.</li>
+      <li>After 60 days we may ask for a review and introductions. Both are up to you, and neither affects your price. A review should say the setup was free.</li>
+    </ul>
 
     <h2>Changes to the scope</h2>
     <p>If you'd like something that isn't in the agreed scope, we'll tell you before doing it and send a written change with any extra cost. Nothing outside the scope is billed without your written agreement.</p>

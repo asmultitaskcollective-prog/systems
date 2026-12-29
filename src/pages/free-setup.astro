@@ -1,0 +1,163 @@
+---
+// ASMC's official offer (owner, 30 December 2026): the GoHighLevel setup is free for the first five
+// clients on the monthly upkeep plan. The figures live in src/data/site.ts (OFFER). When the five
+// places are taken, set OFFER.open to false: the home page section goes, and this page needs new copy.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import FaqList from "../components/FaqList.astro";
+import LeadForm from "../components/LeadForm.astro";
+import { OFFER, SITE } from "../data/site";
+import { faqPage, service } from "../lib/seo";
+
+const path = "/free-setup/";
+const price = `$${OFFER.monthly}`;
+const setup = [
+  { name: "New leads", detail: "Every enquiry lands in one place, whether it comes from a form, a call or an ad." },
+  { name: "Sales", detail: "A clear set of steps from first contact to a yes, so every lead has a next step." },
+  { name: "Bookings", detail: "Customers pick a time online and get reminders before it." },
+  { name: "Follow-up", detail: "New leads hear back, and past customers hear from you again." },
+  { name: "New customers", detail: "A welcome message and the questions you always need answered." },
+  { name: "Your records", detail: "Contacts, payments and reports together, on one screen." },
+];
+const steps = [
+  { name: "Book a consultation", detail: "Thirty minutes on video. We look at how you work today and what you already have." },
+  { name: "Agree the setup", detail: "You get the full list of what we'll build, in writing." },
+  { name: "We build it", detail: `Your first ${price} starts the build and covers your first month live.` },
+  { name: "We look after it", detail: "Your team uses it. We check it, fix it and change it as you grow." },
+];
+const qa = [
+  { q: "Why is the setup free?", a: "Because looking after your system is the work we want. A system we built well is easier for us to look after, and easier for your team to use." },
+  { q: "What will I pay each month?", a: `${price} a month in US dollars, paid in advance. Your GoHighLevel subscription, texts, emails and add-ons are billed to you by the companies that provide them.` },
+  { q: "What counts as a small change?", a: `New wording, a new form field or different booking hours, for example. The plan covers up to two a month. For anything bigger, we send you a price first and you decide.` },
+  { q: "Can I cancel?", a: "Yes, anytime, with no cancellation fee. Your plan runs to the end of the month you've paid for. Your account, your contacts and the finished setup stay yours." },
+  { q: "What if I stop before my system goes live?", a: "You keep everything finished so far. The first month isn't refunded, because it starts the build. If we can't finish your setup, we refund it in full." },
+  { q: "I already have GoHighLevel. Can you still help?", a: "Yes. We review what you have, keep what works and build the rest in your own account." },
+  { q: "Do you work with health practices?", a: "Yes. We start with enquiries, bookings and marketing. Patient information goes in once your HIPAA agreements are signed and HighLevel's HIPAA option is on." },
+];
+const schema = [
+  service(Astro.site, path, "GoHighLevel setup and monthly upkeep", `Free GoHighLevel setup for the first five clients on the monthly upkeep plan, at ${price} a month.`, "CRM setup and maintenance", "Small and service businesses"),
+  faqPage(Astro.site, path, qa),
+];
+---
+<Base path={path} crumbs={[{ name: "Free setup", path }]} schema={schema}>
+<PageHero
+  eyebrow="For our first five clients on the plan"
+  title="Your GoHighLevel setup, free."
+  sub={`You pay for the upkeep: ${price} a month.`}
+  lede="We build your full system: leads, bookings, follow-up and reports. Then we look after it every month, like your own IT department. Cancel anytime."
+  primary={{ label: "Get my free setup", href: "#book" }}
+  secondary={{ label: "See what you get", href: "#setup" }}
+>
+  <div class="slip">
+    <dl>
+      <div><dt>Full setup</dt><dd class="slip-free">Free</dd></div>
+      <div><dt>Monthly upkeep</dt><dd>{price}<small> a month</small></dd></div>
+      <div><dt>Contract length</dt><dd>None</dd></div>
+      <div><dt>Cancellation fee</dt><dd>None</dd></div>
+    </dl>
+    <p>US dollars. The free setup comes with the monthly plan, for the first five clients. GoHighLevel bills you separately for its own subscription.</p>
+  </div>
+</PageHero>
+
+<section class="section">
+  <div class="wrap about-teaser">
+    <div>
+      <h2>You bought GoHighLevel. Who's going to build it?</h2>
+      <p>It can answer enquiries, take bookings and chase quotes for you. First, someone has to set it up, and then someone has to keep it working. That's our job, so you can get on with yours.</p>
+    </div>
+    <ul class="principles">
+      <li>You just signed up and don't know where to start</li>
+      <li>It's half built, and nobody has time to finish it</li>
+      <li>Something stopped working, and you don't know who to call</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section tint" id="setup">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we set up for you, free</h2>
+      <p>About 90% ready for daily work when we hand it over. We finish the last details with your team in the first weeks.</p>
+    </div>
+    <dl class="setup-list">
+      {setup.map((s) => <div><dt>{s.name}</dt><dd>{s.detail}</dd></div>)}
+    </dl>
+    <p class="setup-note">Your team also gets a training session and a handbook in plain English.</p>
+  </div>
+</section>
+
+<section class="section" id="upkeep">
+  <div class="wrap upkeep-row">
+    <div>
+      <h2 class="h2">What {price} a month looks after</h2>
+      <ul class="upkeep">
+        <li>We check that everything works, and fix what we built if it breaks</li>
+        <li>We make up to two small changes a month</li>
+        <li>Your team can email us, and we reply within two working days</li>
+        <li>You get a short note on what we checked and changed</li>
+      </ul>
+    </div>
+    <figure class="panel" aria-label="Example of a monthly upkeep note">
+      <div class="panel-top"><span><b>Your monthly note</b></span><span>example</span></div>
+      <ul>
+        <li><span class="dot dot-green"></span><div>Website form tested<small>new leads arriving and assigned</small></div><span class="tag">working</span></li>
+        <li><span class="dot dot-green"></span><div>Booking reminders tested<small>sent the day before, as planned</small></div><span class="tag">working</span></li>
+        <li><span class="dot dot-amber"></span><div>Quote follow-up had stopped<small>a deleted field, now restored</small></div><span class="tag">fixed</span></li>
+        <li><span class="dot dot-blue"></span><div>Saturday hours added to your calendar<small>first of two changes this month</small></div><span class="tag">changed</span></li>
+      </ul>
+      <figcaption class="panel-foot">Demonstration data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><h2>How it works</h2></div>
+    <ol class="steps">
+      {steps.map((s) => <li><h3>{s.name}</h3><p>{s.detail}</p></li>)}
+    </ol>
+    <p class="more-link"><a href="/case-studies/us-home-improvement/">See the GoHighLevel system we built for a US home-improvement company <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <h2 class="h2 qa-title">Questions</h2>
+    <FaqList items={qa} />
+    <p class="fine">The full plan terms are on our <a href="/terms/#upkeep-plan">terms page</a>.</p>
+  </div>
+</section>
+
+<section class="section contact-book" id="book">
+  <div class="wrap contact-cal">
+    <h2>Get your free setup</h2>
+    <p>Pick a time for a 30-minute video consultation. We'll look at what you have today and what we'd build first.</p>
+    <LeadForm kind="booking" title="Book a consultation about the free setup" subject="Free GoHighLevel setup" />
+    <p class="contact-alt">Rather write? Email <a href={`mailto:${SITE.email}?subject=Free%20GoHighLevel%20setup`}>{SITE.email}</a>.</p>
+  </div>
+</section>
+</Base>
+
+<style>
+.slip { background: #fff; color: var(--ink); border-radius: 14px; padding: clamp(1.4rem, 3vw, 2rem); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); }
+.slip dl { margin: 0; }
+.slip dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px dashed var(--line-md); }
+.slip dl > div:first-child { padding-top: 0; }
+.slip dt { font-weight: 600; color: var(--ink-2); }
+.slip dd { margin: 0; font-weight: 800; font-size: 1.25rem; text-align: right; }
+.slip dd small { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.slip .slip-free { font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; color: var(--accent); }
+.slip p { margin-top: 1rem; font-size: 0.88rem; color: var(--muted); }
+.setup-list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4rem); }
+.setup-list > div { padding: 1.1rem 0; border-top: 1px solid var(--line-md); }
+.setup-list dt { font-weight: 750; font-size: 1.12rem; }
+.setup-list dd { margin: 0.25rem 0 0; color: var(--ink-2); }
+.setup-note { margin-top: 1.5rem; color: var(--ink-2); font-weight: 600; }
+.upkeep-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.upkeep { margin: 1.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.7rem; color: var(--ink-2); font-size: 1.05rem; }
+.upkeep li::marker { color: var(--accent); }
+.qa-title { margin-bottom: 1.5rem; }
+.fine { margin-top: 1.25rem; }
+@media (max-width: 760px) { .upkeep-row { grid-template-columns: minmax(0, 1fr); }
+  .setup-list { grid-template-columns: minmax(0, 1fr); } }
+</style>
