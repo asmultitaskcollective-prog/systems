@@ -61,7 +61,7 @@ export const NAV = [
     children: [
       { label: "CRM implementation and migration", href: "/services/crm-implementation/" },
       { label: "GoHighLevel implementation", href: "/services/gohighlevel/" },
-      { label: "Free GoHighLevel setup with monthly upkeep", href: "/free-setup/" },
+      ...(OFFER.open ? [{ label: "Free GoHighLevel setup with monthly upkeep", href: "/free-setup/" }] : []),
       { label: "Shopify shops", href: "/services/shopify/" },
       { label: "Automation and software integration", href: "/services/workflow-automation/" },
       { label: "Marketing infrastructure", href: "/services/speed-to-lead/" },

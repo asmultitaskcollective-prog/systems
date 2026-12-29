@@ -121,7 +121,7 @@ const core: PageMeta[] = [
     title: "Free GoHighLevel Setup with Monthly Upkeep",
     description:
       "Get your full GoHighLevel setup free with ASMC's $275 a month upkeep plan. Leads, bookings, follow-up and reports, built and looked after for you. Cancel anytime.",
-    og: { kicker: "First five clients · $275 a month upkeep", title: "Your GoHighLevel setup, free." },
+    og: { kicker: "First five clients on the plan · US$275 a month", title: "Your GoHighLevel setup, free." },
     section: "core",
     priority: 0.9,
   },

@@ -1,7 +1,7 @@
 ---
 // ASMC's official offer (owner, 30 December 2026): the GoHighLevel setup is free for the first five
 // clients on the monthly upkeep plan. The figures live in src/data/site.ts (OFFER). When the five
-// places are taken, set OFFER.open to false: the home page section goes, and this page needs new copy.
+// places are taken, set OFFER.open to false: the home page section, menu link, FAQ line and llms.txt line go, and this page needs new copy.
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import FaqList from "../components/FaqList.astro";
@@ -16,18 +16,19 @@ const setup = [
   { name: "Sales", detail: "A clear set of steps from first contact to a yes, so every lead has a next step." },
   { name: "Bookings", detail: "Customers pick a time online and get reminders before it." },
   { name: "Follow-up", detail: "New leads hear back, and past customers hear from you again." },
-  { name: "New customers", detail: "A welcome message and the questions you always need answered." },
-  { name: "Your records", detail: "Contacts, payments and reports together, on one screen." },
+  { name: "New customers", detail: "A welcome message, and the questions you always ask at the start." },
+  { name: "Your records", detail: "Contacts, payments and reports in one place." },
 ];
 const steps = [
   { name: "Book a consultation", detail: "Thirty minutes on video. We look at how you work today and what you already have." },
   { name: "Agree the setup", detail: "You get the full list of what we'll build, in writing." },
   { name: "We build it", detail: `Your first ${price} starts the build and covers your first month live.` },
-  { name: "We look after it", detail: "Your team uses it. We check it, fix it and change it as you grow." },
+  { name: "We look after it", detail: "Your team uses it. We check it, fix what we built if it breaks, and make small changes each month." },
 ];
 const qa = [
   { q: "Why is the setup free?", a: "Because looking after your system is the work we want. A system we built well is easier for us to look after, and easier for your team to use." },
   { q: "What will I pay each month?", a: `${price} a month in US dollars, paid in advance. Your GoHighLevel subscription, texts, emails and add-ons are billed to you by the companies that provide them.` },
+  { q: "What do you need from us?", a: "Your own GoHighLevel account, your wording, prices and policies, and one person to approve the work. Texts and payments go live once their providers approve your business. If we wait more than 30 days for something, your first month starts then." },
   { q: "What counts as a small change?", a: `New wording, a new form field or different booking hours, for example. The plan covers up to two a month. For anything bigger, we send you a price first and you decide.` },
   { q: "Can I cancel?", a: "Yes, anytime, with no cancellation fee. Your plan runs to the end of the month you've paid for. Your account, your contacts and the finished setup stay yours." },
   { q: "What if I stop before my system goes live?", a: "You keep everything finished so far. The first month isn't refunded, because it starts the build. If we can't finish your setup, we refund it in full." },
@@ -52,10 +53,10 @@ const schema = [
     <dl>
       <div><dt>Full setup</dt><dd class="slip-free">Free</dd></div>
       <div><dt>Monthly upkeep</dt><dd>{price}<small> a month</small></dd></div>
-      <div><dt>Contract length</dt><dd>None</dd></div>
+      <div><dt>Contract</dt><dd>Month to month</dd></div>
       <div><dt>Cancellation fee</dt><dd>None</dd></div>
     </dl>
-    <p>US dollars. The free setup comes with the monthly plan, for the first five clients. GoHighLevel bills you separately for its own subscription.</p>
+    <p>US dollars. The free setup comes with the monthly plan, for the first five clients. GoHighLevel's subscription, texts and add-ons are billed to you separately.</p>
   </div>
 </PageHero>
 
@@ -65,7 +66,7 @@ const schema = [
       <h2>You bought GoHighLevel. Who's going to build it?</h2>
       <p>It can answer enquiries, take bookings and chase quotes for you. First, someone has to set it up, and then someone has to keep it working. That's our job, so you can get on with yours.</p>
     </div>
-    <ul class="principles">
+    <ul class="signs">
       <li>You just signed up and don't know where to start</li>
       <li>It's half built, and nobody has time to finish it</li>
       <li>Something stopped working, and you don't know who to call</li>
@@ -156,6 +157,8 @@ const schema = [
 .upkeep-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 .upkeep { margin: 1.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.7rem; color: var(--ink-2); font-size: 1.05rem; }
 .upkeep li::marker { color: var(--accent); }
+.signs { margin: 0; padding: 0; list-style: none; }
+.signs li { padding: 1rem 0; border-top: 1px solid var(--line-md); font-weight: 600; color: var(--ink-2); }
 .qa-title { margin-bottom: 1.5rem; }
 .fine { margin-top: 1.25rem; }
 @media (max-width: 760px) { .upkeep-row { grid-template-columns: minmax(0, 1fr); }
