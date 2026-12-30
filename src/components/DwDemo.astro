@@ -1,0 +1,22 @@
+---
+// The end of every D'Workbench page: who a demonstration suits, how it goes, and the enquiry form. The
+// form passes this page's address on, so each enquiry arrives in D'Workbench with the route it came from.
+import LeadForm from "./LeadForm.astro";
+interface Props { ask: string; subject: string; heading?: string; }
+const { ask, subject, heading = "Request a demonstration" } = Astro.props;
+---
+<section class="section" id="demo">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="h2">{heading}</h2>
+      <p class="body">{ask}</p>
+      <ol class="dw-next">
+        <li><b>You send the form.</b> We read it and reply by email.</li>
+        <li><b>We arrange a video demonstration.</b> You see your kind of day run on demonstration data, so there's nothing to prepare.</li>
+        <li><b>We agree a start.</b> We set up your workspace, bring your records across and train your team.</li>
+      </ol>
+      <p class="body">Include when you'd like to start.</p>
+    </div>
+    <LeadForm kind="contact" title="Request a D'Workbench demonstration" subject={subject} />
+  </div>
+</section>

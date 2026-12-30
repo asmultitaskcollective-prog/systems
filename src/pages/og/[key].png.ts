@@ -5,10 +5,11 @@ import { PAGES, ogKey } from "../../data/pages";
 
 // The logo drawn by scripts/make-icons.mjs (npm run icons).
 const LOGO = readFileSync("public/favicon.svg", "utf8");
+const DW_MARK = readFileSync("public/brand/dworkbench-on-dark.svg", "utf8");
 
 // 1200 x 630 share images, one per page, rendered from the page registry at build time.
 export const getStaticPaths: GetStaticPaths = () =>
-  PAGES.map((p) => ({ params: { key: ogKey(p.path) }, props: { kicker: p.og.kicker, title: p.og.title } }));
+  PAGES.map((p) => ({ params: { key: ogKey(p.path) }, props: { kicker: p.og.kicker, title: p.og.title, product: p.path.startsWith("/dworkbench/") } }));
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -24,7 +25,7 @@ function wrap(text: string, max: number): string[] {
 }
 
 export const GET: APIRoute = async ({ props }) => {
-  const { kicker, title } = props as { kicker: string; title: string };
+  const { kicker, title, product } = props as { kicker: string; title: string; product: boolean };
   let size = 68, max = 26;
   let lines = wrap(title, max);
   if (lines.length > 3) { size = 56; max = 32; lines = wrap(title, max); }
@@ -50,6 +51,7 @@ export const GET: APIRoute = async ({ props }) => {
   <g stroke="#ffffff" stroke-opacity="0.055" stroke-width="1">${grid}</g>
   <rect width="1200" height="630" fill="url(#glow)"/>
   ${mark}
+  ${product ? DW_MARK.replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, '<svg x="800" y="56" width="320" height="88" preserveAspectRatio="xMaxYMid meet" viewBox="$1">') : ""}
   <text x="162" y="94" font-family="${font}" font-weight="700" font-size="26" fill="#f1f5f9">AS Multi-Task Collective</text>
   <text x="162" y="122" font-family="${font}" font-weight="600" font-size="16" fill="#2dd4bf" letter-spacing="1.5">CRM · AUTOMATION · MARKETING AND SALES OPERATIONS</text>
   <text x="80" y="${top - lh}" font-family="${font}" font-weight="600" font-size="24" fill="#2dd4bf" letter-spacing="1">${esc(kicker.toUpperCase())}</text>

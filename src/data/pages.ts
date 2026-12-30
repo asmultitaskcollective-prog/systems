@@ -5,6 +5,7 @@ import { SERVICES } from "./services";
 import { INDUSTRIES } from "./industries";
 import { CASES } from "./cases";
 import { INSIGHTS } from "./insights";
+import { DW_ROUTES, dwPath } from "./dworkbench";
 import { SHOWCASES } from "./showcases";
 import { TRADES, estimatorHub, estimatorTradeMeta } from "./estimator";
 
@@ -145,13 +146,21 @@ const core: PageMeta[] = [
   },
   {
     path: "/dworkbench/",
-    title: "D'Workbench: ASMC's Job-Centred ERP for Trades (Alpha)",
+    title: "D'Workbench: Customers, Jobs and Invoices in One System",
     description:
-      "D'Workbench is ASMC's job-centred ERP for trade businesses: a shared inbox and CRM that files every email, call and note to its customer and job, with quotes and invoices on the same record.",
-    og: { kicker: "D'Workbench · alpha", title: "A job-centred ERP for trade businesses" },
+      "D'Workbench brings customers, jobs, calendar, messages and money together. Available now for trades, with shops, salons and restaurants launching next.",
+    og: { kicker: "D'Workbench", title: "Stop running your business from six different places" },
     section: "product",
-    priority: 0.5,
+    priority: 0.9,
   },
+  ...DW_ROUTES.map((route): PageMeta => ({
+    path: dwPath(route),
+    title: route.seoTitle,
+    description: route.description,
+    og: { kicker: "D'Workbench", title: route.h1 },
+    section: "product",
+    priority: 0.8,
+  })),
   {
     path: "/privacy/",
     title: "Privacy Policy",

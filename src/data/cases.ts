@@ -214,7 +214,7 @@ export const CASES: CaseStudy[] = [
     title: "D'Workbench: a job-centred ERP for trade businesses",
     seoTitle: "D'Workbench: Building a Job-Centred ERP for Trade Businesses",
     description:
-      "How ASMC is building D'Workbench, a job-centred ERP for trades: a shared inbox and CRM where every conversation is linked to its job, and an AI assistant that works within your rules.",
+      "How ASMC built D'Workbench, a job-centred ERP for trades: a shared inbox and CRM where every conversation is linked to its job, and an AI assistant that works within your rules.",
     summary:
       "ASMC's own job-centred ERP for trade businesses, bringing the inbox, the CRM, quotes, invoices and the job record together around each job. ASMC's own enquiries and bookings run on it.",
     challenge: [
@@ -235,10 +235,10 @@ export const CASES: CaseStudy[] = [
     ],
     tools: ["Job-centred CRM", "Shared inbox", "Supabase", "AI assistant"],
     role: "Designed and built by ASMC.",
-    status: "Alpha, in use at ASMC.",
+    status: "In use at ASMC. Demonstrations open.",
     outcome: [
       "Demonstrates ASMC's ability to design and build a custom system, in addition to implementing established platforms.",
-      "D'Workbench is ASMC's own product and is not currently offered for sale; client projects use established platforms.",
+      "D'Workbench is now offered to trade businesses, with versions for shops, salons and restaurants launching next.",
     ],
     services: ["operations-systems", "crm-implementation"],
     industry: "trades-home-improvement",
