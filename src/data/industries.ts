@@ -48,7 +48,7 @@ export const INDUSTRIES: Industry[] = [
       "Job reports by stage, showing what is in progress and what needs attention",
     ],
     evidence:
-      "ASMC works in trade job-management systems and GoHighLevel. Completed work includes a CRM migration between two trade systems, an end-to-end GoHighLevel build for a home-improvement company, and a GoHighLevel rebuild of an installer's operation, tested end to end. ASMC is also developing D'Workbench, its own job-centred ERP for trade businesses, currently in alpha.",
+      "ASMC works in trade job-management systems and GoHighLevel. Completed work includes a CRM migration between two trade systems, an end-to-end GoHighLevel build for a home-improvement company, and a GoHighLevel rebuild of an installer's operation, tested end to end. ASMC also offers D'Workbench, its own job-centred system for trade businesses.",
     services: ["crm-implementation", "operations-systems", "speed-to-lead", "gohighlevel"],
     cases: ["us-home-improvement", "uk-installer-migrations", "speed-to-lead-demo"],
     faq: [

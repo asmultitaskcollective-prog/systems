@@ -438,7 +438,7 @@ export const SHOWCASES: Showcase[] = [
       { id: "sort", tier: "engine", name: "Sorting and drafting", platforms: "Claude, n8n", role: "Enquiries classified as quote, repair, complaint, invoice or spam, with replies drafted for review.", status: "prototype" },
       { id: "audit", tier: "engine", name: "Daily checks", platforms: "Supervised AI sessions", role: "Records checked against the procedure each day: missing owners, overdue steps and inconsistent notes.", status: "live" },
       { id: "approve", tier: "out", name: "Approval queue", platforms: "Drafts, tasks", role: "Drafts and proposed changes held for approval before anything is sent or updated.", status: "live" },
-      { id: "dwb", tier: "out", name: "Job-centred workspace", platforms: "D'Workbench (alpha)", role: "ASMC's own job-centred ERP, where every conversation is linked to its customer and job and the assistant works within your rules.", status: "prototype" },
+      { id: "dwb", tier: "out", name: "Job-centred workspace", platforms: "D'Workbench", role: "ASMC's own job-centred ERP, where every conversation is linked to its customer and job.", status: "tested" },
       { id: "log", tier: "oversight", name: "Audit trail", platforms: "Change log, notes on the record", role: "A record of what was done, by whom and why, stored where you can review it.", status: "live" },
     ],
     preview: {
@@ -476,7 +476,7 @@ export const SHOWCASES: Showcase[] = [
     alternatives: [
       { layer: "AI assistant", flagship: "Claude", options: "ChatGPT, or other models your business already uses" },
       { layer: "Knowledge base", flagship: "Notion", options: "Google Workspace, SharePoint" },
-      { layer: "Workspace", flagship: "Your CRM", options: "D'Workbench, once it leaves alpha" },
+      { layer: "Workspace", flagship: "Your CRM", options: "D'Workbench" },
     ],
     services: ["workflow-automation", "operations-systems"],
     cases: ["ai-operations-pilot", "payments-knowledge-base"],
@@ -564,8 +564,8 @@ export const PLATFORM_MATRIX: { layer: string; flagship: string[]; used: string[
   { layer: "Reporting", flagship: ["GoHighLevel dashboards", "Looker Studio"], used: ["Google Sheets", "Excel"], researched: ["Power BI"] },
   { layer: "Data", flagship: ["Supabase"], used: ["Google Sheets", "Excel"], researched: [] },
   { layer: "Finance and payments", flagship: ["GoHighLevel invoices and payments"], used: ["Xero"], researched: [] },
-  { layer: "Job and operations management", flagship: ["GoHighLevel pipelines", "D'Workbench (alpha)"], used: ["Trade job-management systems"], researched: ["ServiceTitan"] },
-  { layer: "ERP", flagship: ["D'Workbench, our own job-centred ERP (alpha, in use at ASMC)"], used: [], researched: ["SAP"] },
+  { layer: "Job and operations management", flagship: ["GoHighLevel pipelines", "D'Workbench"], used: ["Trade job-management systems"], researched: ["ServiceTitan"] },
+  { layer: "ERP", flagship: ["D'Workbench, our own job-centred ERP, in use at ASMC"], used: [], researched: ["SAP"] },
   { layer: "Knowledge and procedures", flagship: ["Notion"], used: ["Google Workspace", "Obsidian", "Help-centre platforms"], researched: [] },
   { layer: "AI-assisted work", flagship: ["Claude, with approval checkpoints"], used: ["Claude Code", "ChatGPT", "Codex"], researched: [] },
 ];

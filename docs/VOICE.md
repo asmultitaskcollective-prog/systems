@@ -56,7 +56,7 @@ Wording to use:
 - Australia is a market ASMC welcomes. ASMC has no Australian clients yet.
 - Implementation status stays accurate. On the solution pages, the badges are: Delivered, Built and tested, In development, Built to order. Don't describe a tested or demonstration build as a live client deployment.
 - Case studies describe completed work in the past tense. Don't claim ongoing client work unless the record says it's ongoing.
-- D'Workbench is ASMC's own job-centred ERP: alpha, in use for ASMC's own enquiries (23 December 2026) and bookings (24 December 2026), and not for sale.
+- D'Workbench is ASMC's own product, launched on this website by the owner's direction (30 December 2026): no alpha or beta wording. Trades is available now. Retail, salon and restaurant say "Launching next" until each is live in the product (`live` in `src/data/dworkbench.ts`). ASMC runs its own enquiries and bookings on it. Claim no customers and publish no price.
 - Campaign management (running ad campaigns) isn't advertised as a service until Aaron confirms it. Don't publish a blanket statement excluding it either: describe the marketing infrastructure ASMC builds.
 - British English.
 

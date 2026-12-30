@@ -1,0 +1,122 @@
+---
+// D'Workbench: the product page. A visitor picks their kind of business, and each has its own page
+// (src/data/dworkbench.ts). No prices, no client names, and what each route can do today is `live` there.
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import DwDemo from "../../components/DwDemo.astro";
+import FaqList from "../../components/FaqList.astro";
+import { DW_ROUTES, dwPath, dwStatus } from "../../data/dworkbench";
+import { faqPage } from "../../lib/seo";
+
+const qa = [
+  { q: "Which businesses can use D'Workbench?", a: "D'Workbench for trades and installers is available now. Shops, salons and restaurants launch next, and we're arranging demonstrations for all four." },
+  { q: "Can we keep our email?", a: "Yes. D'Workbench reads the mailboxes you already use, including Outlook and Gmail. Archive or move an email in D'Workbench and it moves in your mailbox too." },
+  { q: "Can you bring our existing records across?", a: "Yes. Contacts import from a spreadsheet, and we go through your job and product records with you during setup." },
+  { q: "Does every employee see everything?", a: "The owner decides. Each person gets the screens their role needs, and every change records who made it and when." },
+  { q: "Can we switch off the parts we don't need?", a: "Yes. The optional features are switched on and off for each business, so your team sees the ones you use." },
+];
+---
+<Base path="/dworkbench/" crumbs={[{ name: "D'Workbench", path: "/dworkbench/" }]} schema={[faqPage(Astro.site, "/dworkbench/", qa)]}>
+<PageHero
+  eyebrow="D'Workbench"
+  title="Stop running your business from six different places"
+  lede="Customers, jobs, calendar, messages and money, together in D'Workbench. Your team opens one screen and sees who needs attention and what to do next. Versions with a till, a chair calendar and a table plan launch next."
+  primary={{ label: "Request a demonstration", href: "#demo" }}
+  secondary={{ label: "Choose your business", href: "#businesses" }}
+>
+  <figure class="shot">
+    <img src="/screens/dw-trades-today.webp" width="1680" height="1050" alt="D'Workbench Today screen: the customer waiting longest on the left, the team's workload in the middle, and a list of priority work, visits and follow-ups with the next step for each." loading="eager" fetchpriority="high">
+    <figcaption>Demonstration data. The new Today screen, arriving in the next release.</figcaption>
+  </figure>
+</PageHero>
+
+<section class="section" id="businesses">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Choose your business</h2>
+      <p>Each has its own screens, words and daily routine.</p>
+    </div>
+    <div class="dw-routes">
+      {DW_ROUTES.map((route) => (
+        <a class="dw-route" href={dwPath(route)}>
+          <img src={route.hero.src} width="1680" height="1050" alt="" loading="lazy">
+          <span class="dw-status" data-live={route.live}>{dwStatus(route)}</span>
+          <h3>{route.name}</h3>
+          <p>{route.card}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="feature">
+      <div>
+        <h2 class="h2">One inbox for the whole team</h2>
+        <ul>
+          <li>Several mailboxes side by side, each labelled</li>
+          <li>A status and an owner on every conversation, so everyone sees who is answering</li>
+          <li>Saved views for the ones that matter, such as every message with a PDF</li>
+        </ul>
+      </div>
+      <figure class="shot">
+    <img src="/screens/dw-trades-inbox.webp" width="1680" height="1050" alt="D'Workbench inbox: a drafted reply to a customer on the left, their job, visit and payments beside it, and the other waiting conversations on the right." loading="lazy">
+    <figcaption>Demonstration data. The new inbox, arriving in the next release.</figcaption>
+  </figure>
+    </div>
+    <div class="feature feature-flip">
+      <div>
+        <h2 class="h2">The customer's whole story</h2>
+        <ul>
+          <li>Emails, texts, WhatsApp messages, calls and notes in one history</li>
+          <li>Their job one click away, with its visits, quotes and invoices</li>
+          <li>Every change shows who made it, when, and what it replaced</li>
+        </ul>
+      </div>
+      <figure class="shot">
+    <img src="/screens/dw-salon-client.webp" width="1680" height="1050" alt="A salon client's record in D'Workbench: contact details, colour formula, allergy test date, upcoming visits and what they bought before." loading="lazy">
+    <figcaption>Demonstration data. A client's record in D'Workbench for salons, launching next.</figcaption>
+  </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Marketing, sales and operations in the same place</h2>
+      <p>ASMC runs its own enquiries and bookings on D'Workbench. The form at the end of this page goes straight into it.</p>
+    </div>
+    <div class="honesty">
+      <div>
+        <h3>Bring in the work</h3>
+        <ul>
+          <li>Website forms and a booking calendar in each visitor's own time zone</li>
+          <li>Landing pages, email campaigns and review requests</li>
+          <li>Every lead with its source, so you can see which campaign brought it</li>
+          <li>Automations that create the follow-up task when a lead hasn't booked</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Run the business</h3>
+        <ul>
+          <li>Calendar, tasks and the team's workload</li>
+          <li>Quotes, invoices, payments and what's still owed</li>
+          <li>Suppliers, purchase orders and stock</li>
+          <li>Automations for the steps your team repeats every day</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<DwDemo ask="Tell us what kind of business you run, how many people work in it, and what you use today." subject="D'Workbench demonstration" />
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Questions</h2></div>
+    <FaqList items={qa} />
+  </div>
+</section>
+</Base>

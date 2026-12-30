@@ -1,0 +1,81 @@
+---
+// One page for each kind of business, all from src/data/dworkbench.ts.
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import DwDemo from "../../components/DwDemo.astro";
+import JobPath from "../../components/JobPath.astro";
+import { DW_ROUTES, dwPath, dwStatus, type DwRoute } from "../../data/dworkbench";
+
+export function getStaticPaths() {
+  return DW_ROUTES.map((route) => ({ params: { slug: route.slug }, props: { route } }));
+}
+const { route } = Astro.props as { route: DwRoute };
+const ask = route.live ? "Request a demonstration" : "Ask for early access";
+const others = DW_ROUTES.filter((row) => row.slug !== route.slug);
+---
+<Base path={dwPath(route)} crumbs={[{ name: "D'Workbench", path: "/dworkbench/" }, { name: route.name, path: dwPath(route) }]}>
+<PageHero
+  eyebrow={`D'Workbench for ${route.forWho} · ${dwStatus(route)}`}
+  title={route.h1}
+  lede={route.lede}
+  primary={{ label: ask, href: "#demo" }}
+  secondary={{ label: route.live ? "See what it does" : "See what's coming", href: "#features" }}
+>
+  <figure class="shot">
+    <img src={route.hero.src} width="1680" height="1050" alt={route.hero.alt} loading="eager" fetchpriority="high">
+    <figcaption>{route.hero.caption}</figcaption>
+  </figure>
+</PageHero>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{route.live ? `What changes for ${route.forWho}` : `What will change for ${route.forWho}`}</h2></div>
+    <dl class="dw-fixes">
+      {route.fixes.map((row) => <div><dt>{row.problem}</dt><dd>{row.fix}</dd></div>)}
+    </dl>
+    <p><a class="btn btn-primary" href="#demo">{ask}</a></p>
+  </div>
+</section>
+
+<section class="section tint" id="features">
+  <div class="wrap">
+    <div class="section-head"><h2>{route.live ? `What it does for ${route.forWho}` : `What's coming for ${route.forWho}`}</h2></div>
+    <div class="dw-parts">
+      {route.parts.map((part) => (
+        <div><h3>{part.heading}</h3><ul class="check">{part.points.map((point) => <li>{point}</li>)}</ul></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{route.secondHeading}</h2>
+      <p>{route.secondText}</p>
+    </div>
+    <figure class="shot">
+      <img src={route.second.src} width="1680" height="1050" alt={route.second.alt} loading="lazy">
+      <figcaption>{route.second.caption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <div class="section-head"><h2>From start to finish</h2></div>
+    <JobPath stages={route.day} label={`D'Workbench for ${route.forWho}, step by step`} />
+  </div>
+</section>
+
+<DwDemo heading={ask} ask={route.ask} subject={`D'Workbench for ${route.forWho}`} />
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Other businesses</h2></div>
+    <div class="card-grid">
+      {others.map((row) => <a class="card" href={dwPath(row)}><h3>{row.name}</h3><p>{row.card}</p></a>)}
+    </div>
+  </div>
+</section>
+</Base>

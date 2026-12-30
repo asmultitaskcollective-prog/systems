@@ -616,3 +616,21 @@ body { line-height: 1.68; }
 .consent-actions .btn { flex: 1; }
 .link-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 @media print { .consent { display: none; } }
+
+/* D'Workbench: one card for each kind of business, its three parts, and what happens after the form */
+.dw-routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+.dw-route { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 0 0 1.4rem; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; color: var(--ink); text-decoration: none; }
+.dw-route:hover, .dw-route:focus-visible { border-color: var(--accent); color: var(--ink); }
+.dw-route img { width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.dw-route > :not(img) { margin-inline: 1.25rem; }
+.dw-route h3 { font-size: 1.25rem; font-weight: 750; }
+.dw-route p { color: var(--muted); font-size: 0.98rem; }
+.dw-status { margin-top: 0.4rem; font-size: 0.82rem; font-weight: 650; color: var(--muted); }
+.dw-status[data-live="true"] { color: var(--accent); }
+.dw-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.dw-parts h3 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 750; }
+.dw-next { display: grid; gap: 0.8rem; margin: 1.5rem 0; padding-left: 1.25rem; color: var(--ink-2); }
+.dw-fixes { display: grid; margin: 0 0 2rem; }
+.dw-fixes > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.5rem 3rem; padding: 1.4rem 0; border-top: 1px solid var(--line-md); }
+.dw-fixes dt { color: var(--muted); font-size: 1.08rem; }
+.dw-fixes dd { margin: 0; color: var(--ink); font-size: 1.15rem; font-weight: 650; }
