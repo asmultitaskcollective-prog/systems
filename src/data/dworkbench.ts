@@ -161,5 +161,8 @@ export const DW_ROUTES: DwRoute[] = [
   },
 ];
 
+/** The official logo for dark backgrounds, made by the logo script in the design package. */
+export const DW_LOGO = { src: "/brand/dworkbench-on-dark.svg", width: 575, height: 134, alt: "D'Workbench" };
+
 export const dwPath = (route: DwRoute) => `/dworkbench/${route.slug}/`;
 export const dwStatus = (route: DwRoute) => (route.live ? "Available now" : "Launching next");

@@ -4,7 +4,7 @@ import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import DwDemo from "../../components/DwDemo.astro";
 import JobPath from "../../components/JobPath.astro";
-import { DW_ROUTES, dwPath, dwStatus, type DwRoute } from "../../data/dworkbench";
+import { DW_LOGO, DW_ROUTES, dwPath, dwStatus, type DwRoute } from "../../data/dworkbench";
 
 export function getStaticPaths() {
   return DW_ROUTES.map((route) => ({ params: { slug: route.slug }, props: { route } }));
@@ -15,7 +15,8 @@ const others = DW_ROUTES.filter((row) => row.slug !== route.slug);
 ---
 <Base path={dwPath(route)} crumbs={[{ name: "D'Workbench", path: "/dworkbench/" }, { name: route.name, path: dwPath(route) }]}>
 <PageHero
-  eyebrow={`D'Workbench for ${route.forWho} · ${dwStatus(route)}`}
+  logo={DW_LOGO}
+  eyebrow={`For ${route.forWho} · ${dwStatus(route)}`}
   title={route.h1}
   lede={route.lede}
   primary={{ label: ask, href: "#demo" }}

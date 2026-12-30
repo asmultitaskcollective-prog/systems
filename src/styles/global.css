@@ -618,6 +618,7 @@ body { line-height: 1.68; }
 @media print { .consent { display: none; } }
 
 /* D'Workbench: one card for each kind of business, its three parts, and what happens after the form */
+.hero-logo { display: block; width: min(100%, 21rem); height: auto; margin-bottom: 1.6rem; }
 .dw-routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
 .dw-route { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 0 0 1.4rem; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; color: var(--ink); text-decoration: none; }
 .dw-route:hover, .dw-route:focus-visible { border-color: var(--accent); color: var(--ink); }
