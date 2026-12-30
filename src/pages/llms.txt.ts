@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site }) => {
 
 Key facts:
 - ${SITE.status}
-- Based in ${SITE.location} (${SITE.timezone}). ${SITE.hours}.
+- Based in the ${SITE.location} (${SITE.timezone}). ${SITE.hours}.
 - Pricing: ${SITE.pricing}${OFFER.open ? ` One published plan: GoHighLevel upkeep at US$${OFFER.monthly} a month, with the setup free for the first five clients on it (${link("/free-setup/")}).` : ""}
 - Clients are never named in public case studies.
 - Contact: ${SITE.email}, or book a consultation at ${link("/contact/")}.

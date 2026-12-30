@@ -32,6 +32,8 @@ const RULES = [
   // Sales wording.
   [/free call/i, "say 'consultation', not 'free call'"],
   [/made-up/i, "say 'demonstration data'"],
+  // Owner, 30 December 2026: the location is the country only.
+  [/\bcity,? *(ph\b|philippines)|addressLocality/i, "names a city; the location is only 'Philippines'"],
 ];
 
 const files = [];
