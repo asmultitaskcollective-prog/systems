@@ -22,7 +22,7 @@ export function baseGraph(site: URL | undefined) {
       description:
         "Business systems implementation and technical consultancy: CRM and GoHighLevel implementation, automation and integration, marketing infrastructure, migration and reporting for service businesses, and Shopify for shops.",
       slogan: "Every enquiry answered. Every job followed through.",
-      address: { "@type": "PostalAddress", addressLocality: "Valencia City", addressCountry: SITE.country },
+      address: { "@type": "PostalAddress", addressCountry: SITE.country },
       areaServed: SITE.areaServed.map((name) => ({ "@type": "Country", name })),
       knowsAbout: [
         "Customer relationship management",

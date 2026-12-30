@@ -20,7 +20,7 @@ export const SITE = {
   disciplines: "CRM · Automation · Marketing and sales operations",
   short: "ASMC",
   email: "asmultitaskcollective@gmail.com",
-  location: "Valencia City, Philippines",
+  location: "Philippines",
   country: "PH",
   timezone: "UTC+8",
   hours: "Covering UK, US and Australian business hours",
