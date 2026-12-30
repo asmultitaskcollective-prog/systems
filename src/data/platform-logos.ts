@@ -1,5 +1,6 @@
 // Descriptive platform marks. Keep text visible and logos decorative for screen readers.
 const logos = {
+  "D'Workbench": "dworkbench.svg",
   "GoHighLevel": "gohighlevel.png",
   "Salesforce": "salesforce.png",
   "Keap": "keap.svg",
@@ -31,13 +32,13 @@ const aliases: Record<string, keyof typeof logos> = {
 };
 
 export const homePlatforms = [
-  "GoHighLevel", "Salesforce", "Keap", "n8n", "Zapier", "Make", "Google Apps Script", "Looker Studio",
+  "D'Workbench", "GoHighLevel", "Salesforce", "Keap", "n8n", "Zapier", "Make", "Google Apps Script", "Looker Studio",
   "Google Analytics 4", "Meta lead forms", "Supabase", "Excel", "Google Sheets", "Xero", "Notion",
 ];
 
 export function platformLogo(platform: string) {
   const key = aliases[platform] ?? (Object.keys(logos) as (keyof typeof logos)[]).find((name) =>
-    platform === name || (["GoHighLevel", "Claude"].includes(name) && (platform.startsWith(name + " ") || platform.startsWith(name + ",")))
+    platform === name || (["GoHighLevel", "Claude", "D'Workbench"].includes(name) && (platform.startsWith(name + " ") || platform.startsWith(name + ",")))
   );
   return key ? "/platform-logos/" + logos[key] : undefined;
 }

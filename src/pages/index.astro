@@ -195,7 +195,7 @@ const schema = [
       <p>Our approach is platform-independent. Whether you are implementing your first CRM, improving an existing Salesforce environment, integrating accounting software or moving operations off spreadsheets, we assess the requirements and design the solution that fits. Where your current software can do the job, we improve and connect it.</p>
     </div>
     <ul class="platform-grid" role="list" aria-label="Platforms we implement and integrate">
-      {homePlatforms.map((p) => <li><PlatformMark name={p} /></li>)}
+      {homePlatforms.map((p) => <li>{p === "D'Workbench" ? <a class="platform-link" href="/dworkbench/"><PlatformMark name={p} /></a> : <PlatformMark name={p} />}</li>)}
     </ul>
     <p class="more-link"><a href="/solutions/#platforms">See the full platform matrix <span aria-hidden="true">→</span></a></p>
   </div>
