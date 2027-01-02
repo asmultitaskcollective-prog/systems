@@ -1,0 +1,135 @@
+---
+import { SITE } from "../data/site";
+
+// The player includes the channel's uploads playlist. The five editorial picks
+// use local posters so that browsing the page makes no request to YouTube.
+const uploads = "UUrk7Vdm4iAKwbv4vmgqph5w";
+const episodes = [
+  { id: "0ymslNXEzF8", title: "From enquiry to paid in eight stages", length: "5:00" },
+  { id: "Y6xZHYLBc-4", title: "How to follow up on a quote without being a pest", length: "5:05" },
+  { id: "jz2QforICfE", title: "Follow one enquiry from website form to booking", length: "6:02" },
+  { id: "F5kXaVt4P4g", title: "Which Facebook ad brings paying jobs?", length: "5:26" },
+  { id: "OACNgo7r9bE", title: "Seven checks before you pay for business software", length: "5:01" },
+];
+const watch = (id: string) => `https://www.youtube.com/watch?v=${id}&list=${uploads}`;
+const feature = episodes[0]!;
+---
+
+<section class="operator" id="videos" aria-labelledby="operator-title" data-uploads={uploads}>
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="eyebrow">ASMC on YouTube</span>
+        <h2 id="operator-title">The Operator</h2>
+        <p>See how to trace a lost enquiry, follow up on a quote and keep a job moving.</p>
+      </div>
+      <a class="channel" href={SITE.youtube}>
+        <svg width="23" height="17" viewBox="0 0 24 17" aria-hidden="true">
+          <rect width="24" height="17" rx="5" fill="#ff0033" /><path d="M10 5v7l6-3.5z" fill="white" />
+        </svg>
+        Visit our channel <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="stage">
+      <div class="featured-episode">
+        <div class="screen" data-screen>
+          <a class="cover" data-episode={feature.id} href={watch(feature.id)} aria-label={`Play ${feature.title}, ${feature.length}`}>
+            <img src={`/images/operator/${feature.id}.jpg`} width="1280" height="720" loading="lazy" alt="" />
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="29" height="29"><path fill="currentColor" d="M6 3.5v17L21 12z"/></svg></span>
+            <span class="duration">{feature.length}</span>
+          </a>
+        </div>
+        <div class="caption">
+          <h3 aria-live="polite" data-title>{feature.title}</h3>
+          <a data-direct href={watch(feature.id)}>Watch on YouTube <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <nav class="episodes" aria-label="More episodes of The Operator">
+        <h3>More episodes</h3>
+        {episodes.map(({ id, title, length }, index) => (
+          <a class="episode" data-episode={id} data-name={title} href={watch(id)} hidden={index === 0}>
+            <span class="thumb">
+              <img src={`/images/operator/${id}.jpg`} width="320" height="180" loading="lazy" alt="" />
+              <span class="duration">{length}</span>
+            </span>
+            <span>{title}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+    <p class="notice">Choosing a video loads the <a href="/privacy/#videos">YouTube player</a>.</p>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>("#videos[data-uploads]");
+  if (section) {
+    const screen = section.querySelector<HTMLElement>("[data-screen]")!;
+    const heading = section.querySelector<HTMLElement>("[data-title]")!;
+    const link = section.querySelector<HTMLAnchorElement>("[data-direct]")!;
+    const choices = Array.from(section.querySelectorAll<HTMLAnchorElement>(".episode"));
+    section.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[data-episode]");
+      if (!target) return;
+      const pick = choices.find(item => item.dataset.episode === target.dataset.episode);
+      if (!pick) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      const url = new URL("https://www.youtube-nocookie.com/embed/" + pick.dataset.episode);
+      url.searchParams.set("list", section.dataset.uploads!);
+      url.searchParams.set("autoplay", "1");
+      url.searchParams.set("playsinline", "1");
+      url.searchParams.set("rel", "0");
+      player.src = url.href;
+      player.title = "The Operator — " + pick.dataset.name;
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      screen.replaceChildren(player);
+      heading.textContent = pick.dataset.name!;
+      link.href = pick.href;
+      for (const item of choices) item.hidden = item === pick;
+      player.focus({ preventScroll: true });
+      if (target === pick) screen.scrollIntoView({ block: "nearest" });
+    });
+  }
+</script>
+
+<style>
+  .operator { background: var(--dark); color: var(--dark-ink); padding-block: clamp(2.75rem, 6vw, 5rem); }
+  .operator a { color: inherit; text-decoration: none; }
+  .operator a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+  .intro, .caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .intro { margin-bottom: 2rem; }
+  .eyebrow { color: var(--teal); }
+  .intro h2 { margin: .45rem 0 .7rem; font-size: clamp(2rem,4vw,3.25rem); letter-spacing: -.04em; }
+  .intro p { color: #c9d6e6; max-width: 64ch; line-height: 1.55; }
+  .operator .channel { display: inline-flex; align-items: center; gap: .65rem; border: 1px solid #516277; border-radius: .65rem; padding: .7rem 1rem; font-weight: 600; font-size: .95rem; }
+  .channel:hover { background: var(--dark-2); border-color: var(--teal); }
+  .stage { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); gap: clamp(1.5rem,3vw,3rem); }
+  .screen, .thumb { display: block; position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: .85rem; background: #020617; }
+  .screen { width: 100%; scroll-margin-top: 6rem; }
+  .cover, .operator img, .screen :global(iframe) { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+  .operator .cover:focus-visible { outline-offset: -4px; }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: clamp(3rem,5.6vw,4.7rem); aspect-ratio: 1; background: #071422e8; color: white; border-radius: 50%; border: 2px solid white; }
+  .cover:hover .play, .cover:focus-visible .play { background: var(--accent); }
+  .duration { position: absolute; bottom: .3rem; right: .3rem; background: #020617e8; padding: .1rem .36rem; border-radius: .25rem; font: 600 .75rem/1.4 var(--sans); color: white; font-variant-numeric: tabular-nums; }
+  .caption { margin-top: 1rem; gap: .55rem; }
+  .caption h3 { font-size: 1.15rem; line-height: 1.4; }
+  .operator .caption a { color: var(--teal); font-size: .88rem; font-weight: 600; }
+  .episodes h3 { font-size: 1.15rem; margin: 0 0 .35rem; }
+  .episode:not([hidden]) { display: grid; grid-template-columns: 35% 1fr; align-items: center; gap: 1rem; padding-block: .85rem; font-weight: 600; font-size: clamp(.9rem,1.2vw,1rem); line-height: 1.4; }
+  .episode[hidden] { display: none; }
+  .episode:not([hidden]) ~ .episode { border-top: 1px solid #29374c; }
+  .operator .episode:hover { color: var(--teal); }
+  .thumb { border-radius: .45rem; }
+  .notice { font-size: .82rem; margin-top: .85rem; color: var(--dark-muted); }
+  .notice a, .operator .caption a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 850px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .episode:not([hidden]) { grid-template-columns: min(36%, 10rem) 1fr; }
+    .screen:has(iframe) { min-height: 200px; }
+    .intro { margin-bottom: 1.4rem; }
+  }
+</style>
