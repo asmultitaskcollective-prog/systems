@@ -4,7 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import { ANALYTICS, FORMS, SITE, formsOn } from "../data/site";
 ---
 <Base path="/privacy/" crumbs={[{ name: "Privacy", path: "/privacy/" }]}>
-<PageHero compact eyebrow="Privacy" title="Privacy policy" lede="How AS Multi-Task Collective (ASMC) handles the information you send through this website. Last updated 27 December 2026." />
+<PageHero compact eyebrow="Privacy" title="Privacy policy" lede="How AS Multi-Task Collective (ASMC) handles the information you send through this website. Last updated 2 January 2027." />
 <section class="section">
   <div class="wrap narrow prose">
     <h2>Who we are</h2>
@@ -31,6 +31,8 @@ import { ANALYTICS, FORMS, SITE, formsOn } from "../data/site";
     <p>We keep enquiry details only as long as we need them to deal with your enquiry and any work that follows, and for any records we must keep by law. You can ask us to delete them at any time.</p>
     <h2>Your rights</h2>
     <p>You can ask to see the information we hold about you, correct it, delete it, or object to how we use it. Email us and we'll respond promptly. Depending on where you are, you may also complain to your data protection authority, such as the Information Commissioner's Office in the UK or the National Privacy Commission in the Philippines.</p>
+    <h2 id="videos">YouTube videos</h2>
+    <p>We host the preview images here. When you choose a video, your browser connects to YouTube's privacy-enhanced player. YouTube receives your IP address and browser information and may store data on your device during playback. You can read <a href="https://policies.google.com/privacy">Google's privacy policy</a> for details. You can use the rest of this site without playing a video.</p>
     <h2 id="cookies">Cookies and visit counts</h2>
     <p>We count visits with Cloudflare Web Analytics, which doesn't use cookies and doesn't identify you: it records things like which pages are viewed and the country, not who you are. We also keep our own count in D'Workbench of how many visits this website gets and which website or link they came from. It is a number only: nothing about you or your device is kept with it. This website doesn't use advertising cookies.{formsOn ? ` The forms${FORMS.booking.url ? " and the booking calendar" : ""} don't set cookies.` : ""}</p>
     {ANALYTICS.id && <>
